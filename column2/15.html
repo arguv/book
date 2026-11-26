@@ -18,93 +18,117 @@
     <meta property="og:title" content="">
     <meta property="og:description" content="">
     <meta property="og:image" content="">
-    <title></title>
-
-    <!-- Bootstrap 4 + custom style -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/temp.css">
+    <title>Shared technologies and skills</title>
+    <link rel="stylesheet" href="../css/shared-skills.css">
 </head>
 <body>
+<main class="shared-skills">
+    <header class="page-header">
+        <h1>Shared technologies and skills</h1>
+        <p>Learn once, use in both careers</p>
+    </header>
 
-<!-- ========== FLOATING MENU (fixed position) ========== -->
-<div class="floating-menu" id="floatingMenu">
-    <div class="menu-list" id="menuList">
-        <!-- menu items are generated via JS -->
+    <div class="skills-grid">
+        <section class="skill-group">
+            <h2>Programming</h2>
+            <ul class="skill-list">
+                <li>Go</li>
+                <li>Python</li>
+                <li>Bash</li>
+                <li>Git</li>
+                <li>Software design principles</li>
+                <li>Debugging and code review</li>
+                <li>Automated testing</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Architecture and distributed systems</h2>
+            <ul class="skill-list">
+                <li>System design</li>
+                <li>REST / HTTP</li>
+                <li>OpenAPI</li>
+                <li>gRPC</li>
+                <li>Kafka</li>
+                <li>RabbitMQ</li>
+                <li>Redis / Valkey</li>
+                <li>Microservices</li>
+                <li>Caching</li>
+                <li>Timeouts and retries</li>
+                <li>Idempotency</li>
+                <li>Failure isolation</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Data</h2>
+            <ul class="skill-list">
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+                <li>SQL</li>
+                <li>Indexes and transactions</li>
+                <li>Query optimization</li>
+                <li>Database connections</li>
+                <li>Replication and backup concepts</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Operating systems and networking</h2>
+            <ul class="skill-list">
+                <li>Linux / Ubuntu</li>
+                <li>Processes and memory</li>
+                <li>Shell scripting</li>
+                <li>TCP/IP</li>
+                <li>DNS</li>
+                <li>TLS</li>
+                <li>HTTP/HTTPS</li>
+                <li>Load balancing</li>
+                <li>NGINX</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Delivery and infrastructure</h2>
+            <ul class="skill-list">
+                <li>Docker</li>
+                <li>Docker Compose</li>
+                <li>GitHub Actions</li>
+                <li>GitLab CI</li>
+                <li>Jenkins</li>
+                <li>Kubernetes fundamentals</li>
+                <li>AWS fundamentals</li>
+                <li>Terraform fundamentals</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Observability</h2>
+            <ul class="skill-list">
+                <li>OpenTelemetry</li>
+                <li>Prometheus</li>
+                <li>Grafana</li>
+                <li>Logging</li>
+                <li>Metrics</li>
+                <li>Distributed tracing</li>
+                <li>Alerting fundamentals</li>
+            </ul>
+        </section>
+
+        <section class="skill-group">
+            <h2>Quality and security</h2>
+            <ul class="skill-list">
+                <li>OWASP</li>
+                <li>OAuth / OIDC</li>
+                <li>IAM principles</li>
+                <li>Secrets management</li>
+                <li>Trivy</li>
+                <li>CodeQL / Semgrep</li>
+                <li>Unit and integration testing</li>
+                <li>k6</li>
+            </ul>
+        </section>
     </div>
-</div>
-
-<!-- ========== MAIN CONTENT ========== -->
-<div class="container" id="mainContent">
-    <h5>WEEK GOAL</h5>
-
-    <div class="qa-card" id="q1">
-        <div class="question-text"><span class="highlight-q">Check Python and Git</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>python3 --version</li>
-                <li>git --version</li>
-            </ul>
-            <ul>
-                <li>Python 3.12.x</li>
-                <li>git version 2.x.x</li>
-            </ul>
-            <ul>
-                <li>sudo apt update</li>
-                <li>sudo apt install python3 python3-venv python3-pip git</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q2">
-        <div class="question-text"><span class="highlight-q">Create project and virtual env</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>mkdir ai-knowledge-assistant</li>
-                <li>git init</li>
-                <li>python3 -m venv .venv</li>
-                <li>source .venv/bin/activate</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q3">
-        <div class="question-text"><span class="highlight-q">Install dependencies</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>python -m pip install --upgrade pip</li>
-                <li>python -m pip install fastapi uvicorn pytest httpx</li>
-                <li></li>
-                <li>Create requirements.txt:</li>
-                <li>python -m pip freeze > requirements.txt</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q4">
-        <div class="question-text"><span class="highlight-q"></span></div>
-        <div class="answer-content">
-            <ul>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q5">
-        <div class="question-text"><span class="highlight-q"></span></div>
-        <div class="answer-content">
-            <ul>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-
-
-</div>
-
-<!-- scripts -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-<script src="../js/temp.js"></script>
+</main>
 </body>
 </html>

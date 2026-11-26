@@ -1,0 +1,111 @@
+:root {
+    color-scheme: light;
+    --ink: #172b4d;
+    --muted: #53657d;
+    --accent: #2867a5;
+    --line: #dce5ef;
+    --surface: #ffffff;
+    --page: #f3f6fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 48px 20px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+.shared-skills {
+    width: min(100%, 1040px);
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 30px;
+    padding: 30px 34px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--accent);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(23, 43, 77, 0.06);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.page-header p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.skill-group {
+    min-width: 0;
+    padding: 23px 24px 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.045);
+}
+
+.skill-group h2 {
+    margin: 0 0 17px;
+    color: #234f7c;
+    font-size: 1.13rem;
+    line-height: 1.35;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-list li {
+    padding: 6px 11px;
+    border: 1px solid #e3eaf2;
+    border-radius: 8px;
+    background: #f7f9fc;
+    color: #45566d;
+    font-size: 0.94rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .page-header {
+        margin-bottom: 18px;
+        padding: 23px 21px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .skill-group {
+        padding: 20px;
+    }
+}
