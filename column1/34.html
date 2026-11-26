@@ -23,400 +23,1553 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
-    <title></title>
+    <title>Career Path · Backend to AI Reliability</title>
 
     <!-- Bootstrap 4 + custom style -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/temp.css">
+    <link rel="stylesheet" href="../css/plan.css">
 </head>
 <body>
-<!-- ========== FLOATING MENU (fixed position) ========== -->
-<div class="floating-menu" id="floatingMenu">
-    <div class="menu-list" id="menuList">
-        <!-- menu items are generated via JS -->
-    </div>
+<main class="container py-4">
+    <h1 class="h3 mb-4">Roadmap</h1>
+    <ol class="path">
+        <li class="path-link">
+            <a href="#roadmap" class="path-anchor" aria-label="Senior Backend Engineer — go to roadmap">
+                <h2>Senior Backend Engineer</h2>
+                <p>Your existing foundation</p>
+            </a>
+        </li>
+        <li class="path-link">
+            <a href="#sre-roadmap" class="path-anchor" aria-label="Site Reliability Engineer — go to roadmap">
+                <h2>Site Reliability Engineer</h2>
+                <p>Your primary transition</p>
+            </a>
+        </li>
+        <li>
+            <h2>Platform / Reliability Engineer</h2>
+            <p>Your advanced specialization</p>
+        </li>
+        <li>
+            <h2>AI Infrastructure / AI Reliability Engineer</h2>
+            <p>Your long-term opportunity</p>
+        </li>
+    </ol>
+
+    <hr class="my-5">
+    <h1 id="roadmap" class="h3 mb-3">Senior Backend Engineer</h1>
+    <nav class="roadmap-toc" aria-label="Roadmap contents"><strong>Contents</strong><ol><li><a href="#r1">What are we trying to accomplish?</a></li><li><a href="#r2">The six competency areas</a></li><li><a href="#r3">How deeply should you know each technology?</a></li><li><a href="#r4">Detailed technical requirements</a><ul class="cols"><li><a href="#a1">Area 1 — Ownership and delivery</a></li><li><a href="#a2">Area 2 — Architecture and technical craft</a></li><li><a href="#a3">Area 3 — Production experience</a></li><li><a href="#a4">Area 4 — Security and testing</a></li><li><a href="#a5">Area 5 — Leadership and influence</a></li><li><a href="#a6">Area 6 — AI-era engineering judgment</a></li></ul></li><li><a href="#r5">Consolidated technology stack</a></li><li><a href="#r6">What should you actually be able to build?</a></li></ol></nav>
+    <h2 id="r1" class="roadmap-h2">1. What are we trying to accomplish?</h2>
+    <p class="lead">A Senior Backend Engineer should be able to:</p>
+    <ol><li>Understand an unclear business requirement and turn it into a technical solution.</li><li>Design the architecture of an entire backend service.</li><li>Choose appropriate technologies and explain their trade-offs.</li><li>Write, review, test and maintain high-quality code.</li><li>Understand how databases, queues, caches and external services interact.</li><li>Protect applications against failures, security vulnerabilities and unexpected traffic.</li><li>Deliver applications to production safely.</li><li>Understand production behavior and take responsibility for the services they build.</li><li>Influence technical decisions, mentor developers and improve team practices.</li><li>Use AI tools effectively without sacrificing engineering quality.</li></ol>
+    <div class="callout goal"><strong>The real objective:</strong> to own a system from the initial requirement through design, implementation, deployment and ongoing operation.</div>
+    <p class="note">The source document makes the same distinction between ownership, technical craft and multiplication (improving the capabilities of the team).</p>
+    <h2 id="r2" class="roadmap-h2">2. The six competency areas</h2>
+    <p>We will organize the requirements into six areas: Senior Backend Engineer — our agreed assessment structure.</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>#</th><th>Area</th><th>Description</th><th>Weight</th></tr></thead><tbody><tr><td>01</td><td>Ownership and delivery</td><td>Take responsibility for projects from unclear requirements to production.</td><td class="weight-cell">15%</td></tr><tr><td>02</td><td>Architecture and technical craft</td><td>Design reliable systems and demonstrate deep engineering skills.</td><td class="weight-cell">42%</td></tr><tr><td>03</td><td>Production experience</td><td>Deploy, monitor, troubleshoot and operate backend services.</td><td class="weight-cell">10%</td></tr><tr><td>04</td><td>Security and testing</td><td>Build secure systems and establish effective verification practices.</td><td class="weight-cell">15%</td></tr><tr><td>05</td><td>Leadership and influence</td><td>Improve technical decisions, standards and the capabilities of other engineers.</td><td class="weight-cell">15%</td></tr><tr><td>06</td><td>AI-era engineering judgment</td><td>Direct AI coding tools, verify their output and understand AI integrations.</td><td class="weight-cell">3%</td></tr><tr class="total"><td></td><td>Total</td><td></td><td class="weight-cell">100%</td></tr></tbody></table></div>
+    <p class="note">The percentages are the proposed assessment weights from the underlying 11-competency model, grouped into six areas. They are not universal industry standards.</p>
+    <h2 id="r3" class="roadmap-h2">3. How deeply should you know each technology?</h2>
+    <p>We need to avoid an important mistake: assuming a Senior Backend Engineer must master every technology in the ecosystem. I suggest using three proficiency levels, following the uploaded research.</p>
+    <div class="row levels"><div class="col-md-4"><div class="level master"><h5>MASTER</h5><em>Deep expertise</em><p>You understand the internals, can explain architectural trade-offs, troubleshoot difficult problems and have operated the technology in real projects.</p></div></div><div class="col-md-4"><div class="level use"><h5>USE</h5><em>Practical proficiency</em><p>You can configure, integrate, use and debug the technology independently.</p></div></div><div class="col-md-4"><div class="level recognize"><h5>RECOGNIZE</h5><em>Working knowledge</em><p>You understand what it does, when to use it, when not to use it and its main alternatives.</p></div></div></div>
+    <p class="note">For example, you should master one relational database rather than master PostgreSQL, MySQL, MongoDB, Cassandra and DynamoDB simultaneously. The same principle applies to message brokers, clouds, CI/CD platforms and AI frameworks.</p>
+    <h2 id="r4" class="roadmap-h2">4. Detailed technical requirements</h2>
+    <section class="area area-1">
+    <h3 id="a1" class="roadmap-h3">Area 1 — Ownership and delivery</h3>
+    <p class="weight">15% of our assessment</p>
+    <div class="callout goal"><strong>Main objective:</strong> Independently turn an unclear requirement into a technically sound solution and deliver it successfully.</div>
+    <p class="note">A Senior Backend Engineer must not wait for a manager to describe every implementation detail.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.1</span> Knowledge you must have</h4>
+    <p class="lead sub"><strong class="term">A. Requirements analysis</strong> — you need to understand:</p>
+    <ul class=""><li><strong class="term">Functional requirements</strong>: what the system must do.</li><li><strong class="term">Non-functional requirements</strong>: performance, availability, security and scalability.</li><li><strong class="term">Business objectives</strong>: why the feature exists.</li><li><strong class="term">Constraints</strong>: budget, deadline, existing architecture and technical limitations.</li><li><strong class="term">Acceptance criteria</strong>: how we determine whether the result is successful.</li></ul>
+    <p class="lead">You should be able to transform something vague, such as: &quot;Build a notification system that supports millions of users.&quot; Into concrete questions:</p>
+    <ul class=""><li>How many notifications per second?</li><li>Are notifications delivered immediately or asynchronously?</li><li>Can notifications be lost?</li><li>Can the same notification be delivered twice?</li><li>What is the acceptable delivery delay?</li><li>How long must notifications be retained?</li><li>What will infrastructure cost?</li></ul>
+    <p class="lead sub"><strong class="term">B. Technical documentation</strong> — you should understand these formats:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Documentation</th><th>Purpose</th></tr></thead><tbody><tr><td>RFC</td><td>Propose and discuss an engineering change</td></tr><tr><td>Design Document</td><td>Describe the complete technical solution</td></tr><tr><td>ADR</td><td>Record an important architectural decision</td></tr><tr><td>C4 diagrams</td><td>Visualize system architecture</td></tr><tr><td>Runbook</td><td>Explain how to perform operational tasks</td></tr><tr><td>Technical specification</td><td>Define system behavior and requirements</td></tr></tbody></table></div>
+    <p class="lead">You should know:</p>
+    <ul class=""><li>Google-style Design Documents.</li><li>MADR (Markdown Architectural Decision Records).</li><li>C4 Model.</li><li>Mermaid diagrams or Structurizr DSL.</li><li>Markdown / AsciiDoc documentation stored in Git.</li></ul>
+    <div class="callout key"><strong>Principle:</strong> documentation should explain decisions, not just describe code.</div>
+    <p class="lead sub"><strong class="term">C. Project planning</strong> — you should understand:</p>
+    <ul class="cols"><li>Breaking large projects into milestones.</li><li>Identifying dependencies.</li><li>Risk assessment.</li><li>Technical debt management.</li><li>Estimation and prioritization.</li><li>Incremental delivery.</li><li>Migration planning.</li><li>Rollback planning.</li></ul>
+    <p class="lead">Useful methodologies and references:</p>
+    <ul class=""><li>Shape Up.</li><li>Agile / Scrum.</li><li>Kanban.</li><li>Strangler Fig pattern for legacy modernization.</li></ul>
+    <p class="lead sub"><strong class="term">D. Engineering metrics</strong> — you should understand the five DORA delivery metrics:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Metric</th><th>What it measures</th></tr></thead><tbody><tr><td>Change lead time</td><td>Time from a code change to production</td></tr><tr><td>Deployment frequency</td><td>How frequently changes are deployed</td></tr><tr><td>Failed deployment recovery time</td><td>How quickly service is recovered after a failed deployment</td></tr><tr><td>Change fail rate</td><td>Percentage of deployments causing failures</td></tr><tr><td>Deployment rework rate</td><td>Percentage of deployments requiring unplanned rework</td></tr></tbody></table></div>
+    <p class="note">Also understand engineering productivity, business impact, technical debt and cost per request.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.2</span> Technologies and tools</h4>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Technology / Tool</th><th>Priority</th><th>What to learn</th></tr></thead><tbody><tr><td>Git / GitHub</td><td><span class="prio master">Master</span></td><td>Version control, PRs, branching</td></tr><tr><td>Markdown</td><td><span class="prio master">Master</span></td><td>Technical documentation</td></tr><tr><td>RFCs / ADRs</td><td><span class="prio master">Master</span></td><td>Technical decision-making</td></tr><tr><td>C4 / Mermaid</td><td><span class="prio use">Use</span></td><td>Architecture diagrams</td></tr><tr><td>Structurizr DSL</td><td><span class="prio use">Use</span></td><td>Architecture as code</td></tr><tr><td>Jira / Linear</td><td><span class="prio use">Use</span></td><td>Planning and tracking</td></tr><tr><td>DORA metrics</td><td><span class="prio use">Use</span></td><td>Engineering performance</td></tr><tr><td>OpenFeature</td><td><span class="prio recognize">Recognize</span> / <span class="prio use">Use</span></td><td>Standardized feature flags</td></tr><tr><td>Unleash / LaunchDarkly / PostHog</td><td><span class="prio recognize">Recognize</span> / <span class="prio use">Use</span> one</td><td>Feature flag implementations</td></tr><tr><td>FinOps concepts</td><td><span class="prio use">Use</span></td><td>Infrastructure and service costs</td></tr></tbody></table></div>
+    <h4 class="roadmap-h4"><span class="secnum">4.3</span> Abilities you must demonstrate</h4>
+    <p class="lead">You should be able to take a project from an initial business request to a production release. Your deliverables should include:</p>
+    <ul class="cols"><li>A design document.</li><li>Goals and non-goals.</li><li>Architecture diagram.</li><li>Technical alternatives and trade-offs.</li><li>Cost estimate.</li><li>Milestone plan.</li><li>Risk register.</li><li>Deployment and rollback strategy.</li><li>Post-release measurements.</li></ul>
+    <div class="callout success"><strong>Definition of success:</strong> You can independently lead a meaningful backend project, make decisions and explain why your approach is appropriate.</div>
+    </section>
+    <section class="area area-2">
+    <h3 id="a2" class="roadmap-h3">Area 2 — Architecture and technical craft</h3>
+    <p class="weight">42% of our assessment. This is the largest technical area.</p>
+    <div class="callout goal"><strong>Main objective:</strong> Design and implement backend systems that are maintainable, reliable, secure and capable of evolving as business requirements change.</div>
+    <p class="note">I would divide it into seven technical domains.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.4</span> Programming languages and runtime internals</h4>
+    <p class="lead">A senior backend developer should know one programming language deeply. The relevant knowledge includes:</p>
+    <ul class="cols"><li>OOP and composition.</li><li>SOLID principles.</li><li>Clean Code and separation of concerns.</li><li>Design patterns.</li><li>Dependency Injection.</li><li>Error handling.</li><li>Memory management.</li><li>Concurrency and parallelism.</li><li>Runtime behavior.</li><li>Profiling and debugging.</li><li>Code readability and maintainability.</li></ul>
+    <p class="lead">The source document proposes the following stack:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Language</th><th>Priority</th><th>Purpose</th></tr></thead><tbody><tr><td>Go</td><td><span class="prio master">Master</span> in its proposed greenfield path</td><td>Backend services, microservices, infrastructure tooling</td></tr><tr><td>Python</td><td><span class="prio use">Use</span></td><td>Automation, FastAPI and later AI/LLM tooling</td></tr><tr><td>Java / Spring Boot</td><td><span class="prio recognize">Recognize</span></td><td>Enterprise backend alternatives</td></tr><tr><td>TypeScript / Node.js</td><td><span class="prio recognize">Recognize</span></td><td>Alternative backend ecosystem</td></tr><tr><td>Rust</td><td><span class="prio recognize">Recognize</span></td><td>Systems programming and performance-critical tooling</td></tr></tbody></table></div>
+    <p class="lead">For Go, you should understand:</p>
+    <ul class="cols"><li>Goroutines.</li><li>Channels.</li><li>context cancellation.</li><li>Mutexes and synchronization.</li><li>Race conditions.</li><li>Memory model.</li><li>Garbage collection.</li><li>CPU and memory profiling.</li><li>Goroutine leaks.</li></ul>
+    <p class="lead">Tools:</p>
+    <p class="tools"><span class="tag">Go standard library</span><span class="tag">net/http</span><span class="tag">chi or Gin</span><span class="tag">pgx</span><span class="tag">pprof</span><span class="tag">go test</span><span class="tag">golangci-lint</span></p>
+    <div class="callout note"><strong>Important for your career:</strong> PHP/Symfony remains your established professional backend stack. You do not need to abandon it to prove Senior-level backend competence. The document&#x27;s Go recommendation is a forward-looking stack choice for the combined backend-to-reliability path. We can build Go proficiency alongside your existing PHP expertise.</div>
+    <p class="note">For PHP, the corresponding technologies to retain include:</p>
+    <p class="tools"><span class="tag">PHP 8.x</span><span class="tag">Symfony</span><span class="tag">Laravel</span><span class="tag">Composer</span><span class="tag">PHPUnit/Pest</span><span class="tag">PHP-FPM</span><span class="tag">OPcache</span><span class="tag">Doctrine</span><span class="tag">Xdebug</span></p>
+    <h4 class="roadmap-h4"><span class="secnum">4.5</span> Software architecture</h4>
+    <p class="lead">You should understand the following architectural approaches:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Architecture</th><th>What you should understand</th></tr></thead><tbody><tr><td>Layered Architecture</td><td>Separation of controllers, services, repositories and infrastructure</td></tr><tr><td>Modular Monolith</td><td>Independent modules within one deployable application</td></tr><tr><td>Microservices</td><td>Independently deployable services</td></tr><tr><td>Event-Driven Architecture</td><td>Communication through events</td></tr><tr><td>Hexagonal Architecture</td><td>Ports and adapters</td></tr><tr><td>Clean Architecture</td><td>Separating business rules from infrastructure</td></tr><tr><td>Domain-Driven Design</td><td>Bounded contexts, aggregates and domain models</td></tr></tbody></table></div>
+    <p class="lead">You must understand:</p>
+    <ul class="cols"><li>Coupling and cohesion.</li><li>Module boundaries.</li><li>Service boundaries.</li><li>Dependency management.</li><li>Database ownership.</li><li>Synchronous versus asynchronous communication.</li><li>Fault isolation.</li><li>Independent scaling.</li><li>Architectural evolution.</li></ul>
+    <div class="callout key"><strong>Senior-level judgment:</strong> Do not introduce microservices simply because a system is growing. You should be able to justify when a modular monolith is sufficient and when independent services are necessary.</div>
+    <p class="lead">Useful tools:</p>
+    <ul class=""><li>C4 Model.</li><li>Structurizr.</li><li>Mermaid.</li><li>PlantUML.</li><li>ADRs.</li><li>Architecture fitness tests such as ArchUnit for Java or appropriate dependency rules in your chosen language.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.6</span> Database engineering — PostgreSQL: <span class="prio master">Master</span></h4>
+    <p>Your primary database should be PostgreSQL in the proposed target stack. You should know the following in depth.</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Topic</th><th>Required knowledge</th></tr></thead><tbody><tr><td>SQL</td><td>Joins, CTEs, window functions, aggregation</td></tr><tr><td>Indexes</td><td>B-tree, GIN, GiST, BRIN, partial and covering indexes</td></tr><tr><td>Query optimization</td><td>EXPLAIN, EXPLAIN ANALYZE, BUFFERS</td></tr><tr><td>Transactions</td><td>ACID, isolation levels, concurrency</td></tr><tr><td>MVCC</td><td>How PostgreSQL handles concurrent transactions</td></tr><tr><td>Locking</td><td>Row locks, table locks, deadlocks</td></tr><tr><td>Replication</td><td>Primary/replica, replication lag</td></tr><tr><td>Partitioning</td><td>Range, list and hash partitioning</td></tr><tr><td>Connection pooling</td><td>PgBouncer and connection management</td></tr><tr><td>Migrations</td><td>Expand/contract and zero-downtime migrations</td></tr><tr><td>Backups</td><td>Backup strategies and restoration</td></tr><tr><td>Performance</td><td>Slow query analysis, bloat, vacuum</td></tr></tbody></table></div>
+    <p class="lead">Tools:</p>
+    <p class="tools"><span class="tag">PostgreSQL</span><span class="tag">psql</span><span class="tag">EXPLAIN ANALYZE</span><span class="tag">pg_stat_activity</span><span class="tag">pg_stat_statements</span><span class="tag">PgBouncer</span><span class="tag">Flyway, Liquibase, Atlas or pgroll</span><span class="tag">Database monitoring tools</span></p>
+    <p class="lead">You should also recognize:</p>
+    <p class="tools"><span class="tag">MySQL</span><span class="tag">DynamoDB</span><span class="tag">MongoDB</span><span class="tag">Cassandra</span><span class="tag">ClickHouse</span><span class="tag">Apache Iceberg</span></p>
+    <p class="note">You do not need to master every database. Understand data-access patterns and know why you would choose one database over another.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.7</span> Cache engineering — Valkey / Redis: <span class="prio use">Use</span></h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Cache-aside.</li><li>Read-through and write-through caching.</li><li>Cache invalidation.</li><li>TTL.</li><li>Cache consistency.</li><li>Cache stampede.</li><li>Distributed caching.</li><li>Cache eviction strategies.</li><li>Memory limits.</li><li>Failure behavior when cache is unavailable.</li></ul>
+    <p class="lead">Technologies:</p>
+    <ul class=""><li>Redis 8.</li><li>Valkey 9.x.</li><li>Redis-compatible clients.</li><li>Redis Sentinel / Cluster concepts.</li></ul>
+    <p class="note">The source recommends Valkey as a BSD-licensed Redis-compatible alternative and highlights that cache choice can involve licensing considerations.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.8</span> Distributed systems and messaging — Kafka: <span class="prio use">Use</span></h4>
+    <p class="note">This is one of the most important areas of backend architecture. You should understand:</p>
+    <ul class="cols"><li>Synchronous versus asynchronous communication.</li><li>Message delivery guarantees.</li><li>At-most-once and at-least-once delivery.</li><li>Idempotency.</li><li>Event ordering.</li><li>Eventual consistency.</li><li>Consumer groups.</li><li>Dead-letter queues.</li><li>Poison messages.</li><li>Backpressure.</li><li>Retry policies.</li><li>Transactional outbox.</li><li>CDC (Change Data Capture).</li><li>Schema evolution.</li></ul>
+    <p class="lead">Technology stack:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Technology</th><th>Priority</th><th>Use case</th></tr></thead><tbody><tr><td>Apache Kafka 4.x</td><td><span class="prio use">Use</span></td><td>High-volume event streaming</td></tr><tr><td>RabbitMQ</td><td><span class="prio recognize">Recognize</span></td><td>Traditional message queues</td></tr><tr><td>AWS SQS</td><td><span class="prio recognize">Recognize</span> / <span class="prio use">Use</span></td><td>Managed queue service</td></tr><tr><td>SNS / EventBridge</td><td><span class="prio recognize">Recognize</span></td><td>Event distribution and routing</td></tr><tr><td>NATS</td><td><span class="prio recognize">Recognize</span></td><td>Lightweight messaging</td></tr><tr><td>Temporal</td><td><span class="prio use">Use</span></td><td>Durable long-running workflows</td></tr></tbody></table></div>
+    <p class="lead">Kafka concepts to master for event-driven systems include:</p>
+    <ul class="cols"><li>Partitions.</li><li>Offsets.</li><li>Consumer groups.</li><li>Rebalancing.</li><li>Replication.</li><li>Consumer lag.</li><li>KRaft architecture.</li><li>Kafka transactions and their limitations.</li></ul>
+    <p class="key-point">You should know that Kafka&#x27;s exactly-once guarantees do not automatically make external database or API side effects exactly once. Idempotency and deduplication remain important.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.9</span> Resilience engineering</h4>
+    <p class="lead">Your backend services must handle partial failures. Knowledge required:</p>
+    <ul class="cols"><li>Timeouts.</li><li>Retry policies.</li><li>Exponential backoff.</li><li>Jitter.</li><li>Idempotency keys.</li><li>Circuit breakers.</li><li>Bulkheads.</li><li>Rate limiting.</li><li>Graceful degradation.</li><li>Load shedding.</li><li>Connection pooling.</li><li>Failure isolation.</li></ul>
+    <p class="key-point">You should understand retry amplification and cascading failures. For example, if an external service is unavailable, your backend should not keep retrying indefinitely and exhaust all available workers.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.10</span> API and integration design</h4>
+    <p class="lead">Your expertise should cover:</p>
+    <ul class="cols"><li>REST principles.</li><li>HTTP methods and status codes.</li><li>API versioning.</li><li>Backward compatibility.</li><li>Pagination.</li><li>Filtering and sorting.</li><li>Authentication and authorization.</li><li>Rate limiting.</li><li>Idempotency.</li><li>Error response standards.</li><li>Request correlation IDs.</li><li>API documentation.</li><li>Third-party integration failures.</li></ul>
+    <p class="lead">Tools and specifications:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Technology</th><th>Priority</th></tr></thead><tbody><tr><td>REST / HTTP</td><td><span class="prio master">Master</span></td></tr><tr><td>OpenAPI 3.2</td><td><span class="prio use">Use</span></td></tr><tr><td>Swagger UI</td><td><span class="prio use">Use</span></td></tr><tr><td>gRPC</td><td><span class="prio use">Use</span></td></tr><tr><td>Protocol Buffers</td><td><span class="prio use">Use</span></td></tr><tr><td>Buf</td><td><span class="prio recognize">Recognize</span> / <span class="prio use">Use</span></td></tr><tr><td>GraphQL</td><td><span class="prio recognize">Recognize</span></td></tr><tr><td>AsyncAPI</td><td><span class="prio recognize">Recognize</span></td></tr><tr><td>MCP</td><td><span class="prio recognize">Recognize</span> / later use</td></tr></tbody></table></div>
+    <p class="note">For public APIs, REST and OpenAPI are strong defaults. For internal service-to-service communication, understand when gRPC is appropriate. You should also understand webhooks, signing and verification, delivery retries and duplicate event handling.</p>
+    </section>
+    <section class="area area-3">
+    <h3 id="a3" class="roadmap-h3">Area 3 — Production experience</h3>
+    <p class="weight">10% of our assessment</p>
+    <div class="callout goal"><strong>Main objective:</strong> Know how to deploy, monitor, troubleshoot and maintain the applications you develop.</div>
+    <p class="note">Writing code that works locally is not enough. You must understand what happens when that code runs in a real production environment. This area is particularly important because it creates the strongest connection between Senior Backend Engineering and your future SRE career.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.11</span> Linux and operating systems — Linux: <span class="prio master">Master</span></h4>
+    <p class="lead">You should be comfortable working with Linux servers, not just using the terminal to run application commands. Knowledge required:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Topic</th><th>What you should understand</th></tr></thead><tbody><tr><td>Processes</td><td>Creation, termination, signals, process trees</td></tr><tr><td>CPU</td><td>Utilization, load average, CPU saturation</td></tr><tr><td>Memory</td><td>RAM, virtual memory, swap, OOM</td></tr><tr><td>Filesystem</td><td>Permissions, ownership, mounts, disk usage</td></tr><tr><td>Services</td><td>systemd, service management</td></tr><tr><td>Networking</td><td>Interfaces, sockets, ports</td></tr><tr><td>Logs</td><td>System logs, journalctl</td></tr><tr><td>Shell</td><td>Bash scripting, pipes, redirection</td></tr><tr><td>Resource limits</td><td>ulimit, file descriptors</td></tr><tr><td>Troubleshooting</td><td>Identify CPU, memory, disk and process bottlenecks</td></tr></tbody></table></div>
+    <p class="lead">Tools you should use:</p>
+    <p class="tools"><span class="tag">top</span><span class="tag">htop</span><span class="tag">ps</span><span class="tag">free</span><span class="tag">vmstat</span><span class="tag">iostat</span><span class="tag">df</span><span class="tag">du</span><span class="tag">lsof</span><span class="tag">ss</span><span class="tag">journalctl</span><span class="tag">systemctl</span><span class="tag">strace</span></p>
+    <p class="lead">For deeper performance investigations:</p>
+    <ul class=""><li>perf</li><li>bpftrace</li><li>eBPF-based profiling tools.</li></ul>
+    <p>You should be able to investigate why a server is slow, why a process was terminated, why an application cannot open a network connection or why disk space is exhausted.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.12</span> Containers and orchestration — Docker: <span class="prio master">Master</span>, Kubernetes: <span class="prio use">Use</span> → <span class="prio master">Master</span></h4>
+    <p class="lead sub"><strong class="term">Docker</strong> — you should understand:</p>
+    <ul class="cols"><li>Images and layers.</li><li>Dockerfiles.</li><li>Multi-stage builds.</li><li>Containers and processes.</li><li>Volumes.</li><li>Networking.</li><li>Environment variables.</li><li>Container resource limits.</li><li>Health checks.</li><li>Container security.</li><li>Docker Compose.</li></ul>
+    <p>You should know how to build production-ready container images, not simply run existing images.</p>
+    <p class="lead sub"><strong class="term">Kubernetes</strong> — you should understand:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Component</th><th>Purpose</th></tr></thead><tbody><tr><td>Pod</td><td>Smallest deployable workload</td></tr><tr><td>Deployment</td><td>Manages application replicas</td></tr><tr><td>Service</td><td>Provides stable networking</td></tr><tr><td>Ingress / Gateway API</td><td>Manages external HTTP access</td></tr><tr><td>ConfigMap</td><td>Application configuration</td></tr><tr><td>Secret</td><td>Sensitive configuration</td></tr><tr><td>Namespace</td><td>Logical resource separation</td></tr><tr><td>PersistentVolume</td><td>Persistent storage</td></tr><tr><td>HPA</td><td>Horizontal autoscaling</td></tr><tr><td>RBAC</td><td>Access control</td></tr><tr><td>NetworkPolicy</td><td>Network restrictions</td></tr></tbody></table></div>
+    <p class="lead">Further knowledge:</p>
+    <ul class="cols"><li>Requests and limits.</li><li>CPU throttling.</li><li>OOMKilled containers.</li><li>Liveness, readiness and startup probes.</li><li>Rolling deployments.</li><li>PodDisruptionBudgets.</li><li>Scheduling.</li><li>Node failures.</li><li>Cluster upgrades.</li><li>Network troubleshooting.</li><li>Workload identity.</li><li>Helm and Kustomize.</li></ul>
+    <p class="lead">Tools:</p>
+    <p class="tools"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Kubernetes</span><span class="tag">kubectl</span><span class="tag">Helm</span><span class="tag">Kustomize</span><span class="tag">Gateway API</span><span class="tag">kind or minikube for local practice</span></p>
+    <p class="note">The target is not just knowing Kubernetes commands. You should understand how an application behaves inside a cluster and how to investigate failures.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.13</span> Cloud infrastructure — AWS: <span class="prio use">Use</span></h4>
+    <p class="lead">For your target stack, the report selects AWS. You should understand:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>AWS service / concept</th><th>What you need to know</th></tr></thead><tbody><tr><td>IAM</td><td>Roles, policies, permissions</td></tr><tr><td>VPC</td><td>Virtual private networks</td></tr><tr><td>Subnets</td><td>Public and private networks</td></tr><tr><td>Route tables</td><td>Network routing</td></tr><tr><td>NAT Gateway</td><td>Outbound connectivity</td></tr><tr><td>Security Groups</td><td>Network access rules</td></tr><tr><td>EC2</td><td>Virtual machines</td></tr><tr><td>EKS</td><td>Managed Kubernetes</td></tr><tr><td>ECS</td><td>Container orchestration</td></tr><tr><td>RDS / Aurora</td><td>Managed relational databases</td></tr><tr><td>S3</td><td>Object storage</td></tr><tr><td>SQS</td><td>Managed message queues</td></tr><tr><td>SNS</td><td>Notifications and pub/sub</td></tr><tr><td>CloudWatch</td><td>Metrics, logs and alarms</td></tr><tr><td>Route 53</td><td>DNS management</td></tr><tr><td>ALB / NLB</td><td>Load balancing</td></tr><tr><td>KMS</td><td>Encryption key management</td></tr><tr><td>Secrets Manager</td><td>Secret storage</td></tr></tbody></table></div>
+    <ul class="cols"><li>High availability.</li><li>Multi-AZ deployments.</li><li>Fault domains.</li><li>Disaster recovery.</li><li>Backup and restore.</li><li>Autoscaling.</li><li>Cloud networking.</li><li>Infrastructure costs.</li><li>IAM least privilege.</li><li>Service quotas.</li></ul>
+    <p class="note">You should recognize equivalent services in Azure and GCP, but you do not need to master three clouds.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.14</span> Infrastructure as Code — Terraform / OpenTofu: <span class="prio use">Use</span></h4>
+    <p class="lead">You should be able to describe infrastructure using code instead of manually configuring resources. Required concepts:</p>
+    <ul class="cols"><li>Declarative infrastructure.</li><li>Providers.</li><li>Resources.</li><li>Variables and outputs.</li><li>Modules.</li><li>Remote state.</li><li>State locking.</li><li>Environment separation.</li><li>Drift detection.</li><li>Resource dependencies.</li><li>Safe infrastructure changes.</li></ul>
+    <p class="lead">Tools:</p>
+    <p class="tools"><span class="tag">Terraform</span><span class="tag">OpenTofu</span><span class="tag">HCL</span><span class="tag">AWS provider</span><span class="tag">Terraform modules</span><span class="tag">Terraform plan and apply</span><span class="tag">Policy-as-code concepts</span></p>
+    <p class="note">A Senior Backend Engineer should at least understand how the application&#x27;s infrastructure is created, configured and changed. You do not need to be an expert Terraform module maintainer at this stage.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.15</span> CI/CD and release management — one CI platform: <span class="prio master">Master</span></h4>
+    <p class="lead">Your experience with Jenkins and GitLab CI is relevant here. You should understand the entire delivery pipeline:</p>
+    <ol class="flow"><li><strong class="term">Source code</strong> — Git commit and Pull Request</li><li><strong class="term">Build</strong> — compile, package and build container images</li><li><strong class="term">Verification</strong> — unit, integration, security and quality tests</li><li><strong class="term">Artifact</strong> — versioned image, metadata and SBOM</li><li><strong class="term">Deployment</strong> — deploy to staging and production</li><li><strong class="term">Verification after release</strong> — health checks, metrics and rollback</li></ol>
+    <p class="lead">Technologies:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Tool</th><th>Priority</th><th>Purpose</th></tr></thead><tbody><tr><td>GitHub Actions</td><td><span class="prio master">Master</span></td><td>CI pipelines</td></tr><tr><td>GitLab CI</td><td><span class="prio master">Master</span> / existing alternative</td><td>CI/CD</td></tr><tr><td>Jenkins</td><td><span class="prio use">Use</span> / existing alternative</td><td>Automation</td></tr><tr><td>Argo CD</td><td><span class="prio use">Use</span></td><td>GitOps deployment</td></tr><tr><td>Argo Rollouts</td><td><span class="prio use">Use</span></td><td>Progressive delivery</td></tr><tr><td>Helm</td><td><span class="prio use">Use</span></td><td>Kubernetes application packaging</td></tr><tr><td>Feature flags</td><td><span class="prio use">Use</span></td><td>Separate deployment from release</td></tr></tbody></table></div>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Continuous Integration.</li><li>Continuous Delivery.</li><li>Continuous Deployment.</li><li>GitOps.</li><li>Canary releases.</li><li>Blue-green releases.</li><li>Rolling updates.</li><li>Automated rollback.</li><li>Pipeline security.</li><li>Environment promotion.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.16</span> Monitoring and observability — OpenTelemetry: <span class="prio master">Master</span>, Prometheus / Grafana: <span class="prio master">Master</span></h4>
+    <p class="lead">This is an essential part of a production-oriented backend engineer&#x27;s skill set. You need to distinguish:</p>
+    <ul class=""><li><strong class="term">Monitoring</strong>: Is something wrong?</li><li><strong class="term">Observability</strong>: Can we understand why something is wrong?</li></ul>
+    <p class="lead">The three main signals are:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Signal</th><th>What it tells you</th><th>Example</th></tr></thead><tbody><tr><td>Metrics</td><td>Numerical system behavior</td><td>CPU, latency, error rate</td></tr><tr><td>Logs</td><td>Individual application events</td><td>Exceptions, failures</td></tr><tr><td>Traces</td><td>The path of a request</td><td>API → service → database</td></tr></tbody></table></div>
+    <p class="lead">Technologies:</p>
+    <ul class="cols"><li>OpenTelemetry SDK.</li><li>OpenTelemetry Collector.</li><li>Prometheus.</li><li>PromQL.</li><li>Grafana.</li><li>Loki.</li><li>Tempo.</li><li>Mimir.</li><li>Jaeger.</li><li>Datadog / New Relic (recognize).</li></ul>
+    <p class="lead">Important concepts:</p>
+    <ul class="cols"><li><strong class="term">RED</strong>: Rate, Errors, Duration.</li><li><strong class="term">USE</strong>: Utilization, Saturation, Errors.</li><li>Trace-context propagation.</li><li>Correlation IDs.</li><li>Structured logging.</li><li>Metric cardinality.</li><li>Dashboards.</li><li>Alert thresholds.</li><li>Distributed tracing.</li></ul>
+    <p>You should be able to follow one request across multiple services and identify where time is being spent or where it fails.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.17</span> Reliability and service-level objectives</h4>
+    <p class="lead">You should understand:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Concept</th><th>Meaning</th></tr></thead><tbody><tr><td>SLA</td><td>Contractual service commitment</td></tr><tr><td>SLI</td><td>Actual measured indicator</td></tr><tr><td>SLO</td><td>Target for an indicator</td></tr><tr><td>Error budget</td><td>Allowed unreliability within the SLO window</td></tr><tr><td>Availability</td><td>Percentage of successful service availability</td></tr><tr><td>Latency</td><td>How long a request takes</td></tr><tr><td>Burn rate</td><td>How quickly an error budget is being consumed</td></tr></tbody></table></div>
+    <div class="callout key"><strong>Example:</strong> Suppose your service has a 99.9% availability SLO over 30 days. That means it has an error budget of 0.1% over that period. You should understand how to measure the actual service behavior and how to make the data actionable.</div>
+    <p class="lead">Tools:</p>
+    <ul class="cols"><li>Prometheus.</li><li>Grafana.</li><li>Sloth or Pyrra.</li><li>PagerDuty or incident.io.</li><li>Runbooks.</li><li>Alerting integrations.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.18</span> Performance and load testing</h4>
+    <p class="lead">A senior engineer should understand how an application behaves under increasing traffic. Knowledge:</p>
+    <ul class="cols"><li>Response-time distributions.</li><li>p50, p95 and p99 latency.</li><li>Throughput.</li><li>Concurrency.</li><li>Saturation.</li><li>Queue depth.</li><li>Connection pools.</li><li>CPU and memory profiling.</li><li>Database bottlenecks.</li><li>Capacity planning.</li></ul>
+    <p class="lead">Tools:</p>
+    <ul class="cols"><li>k6.</li><li>Apache JMeter.</li><li>Gatling.</li><li>Locust.</li><li>Go pprof.</li><li>Xdebug / Blackfire for PHP.</li><li>JFR / async-profiler for Java.</li></ul>
+    <p>You should be able to load-test an API, identify its saturation point and explain which component becomes the bottleneck.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.19</span> Incident and production management</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Incident classification and severity.</li><li>Incident escalation.</li><li>Incident communication.</li><li>Root-cause analysis.</li><li>Blameless postmortems.</li><li>Runbooks.</li><li>Recovery procedures.</li><li>Backup restoration.</li><li>Disaster recovery.</li><li>Change management.</li></ul>
+    <p class="lead">Tools:</p>
+    <ul class=""><li>PagerDuty.</li><li>incident.io.</li><li>Rootly.</li><li>Jira Service Management.</li></ul>
+    <div class="callout success"><strong>Definition of success:</strong> You can build an application, deploy it, measure its health, identify problems and safely recover from failures.</div>
+    </section>
+    <section class="area area-4">
+    <h3 id="a4" class="roadmap-h3">Area 4 — Security and testing</h3>
+    <p class="weight">15% of our assessment</p>
+    <div class="callout goal"><strong>Main objective:</strong> Ensure that the software behaves correctly and protects data, users, infrastructure and business operations.</div>
+    <p>Security and testing should not be activities that happen only before release. They should be part of the development process.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.20</span> Application and API security</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Authentication.</li><li>Authorization.</li><li>Access control.</li><li>Session management.</li><li>Password storage.</li><li>Token security.</li><li>Input validation.</li><li>Output encoding.</li><li>SQL injection.</li><li>XSS.</li><li>CSRF.</li><li>SSRF.</li><li>IDOR / BOLA.</li><li>Rate limiting.</li><li>Resource exhaustion.</li><li>Secure error handling.</li></ul>
+    <p class="lead">Important standards:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Standard</th><th>Purpose</th></tr></thead><tbody><tr><td>OWASP Top 10</td><td>Common application security risks</td></tr><tr><td>OWASP API Security Top 10</td><td>API-specific security risks</td></tr><tr><td>CWE Top 25</td><td>Common dangerous software weaknesses</td></tr><tr><td>OWASP ASVS</td><td>Application security verification requirements</td></tr><tr><td>STRIDE</td><td>Threat modeling methodology</td></tr></tbody></table></div>
+    <h4 class="roadmap-h4"><span class="secnum">4.21</span> Identity and access management</h4>
+    <p>You should understand the distinction between authentication and authorization.</p>
+    <ul class=""><li><strong class="term">Authentication</strong>: Who are you?</li><li><strong class="term">Authorization</strong>: What are you allowed to do?</li></ul>
+    <p class="lead">Technologies:</p>
+    <ul class="cols"><li>OAuth 2.0.</li><li>OpenID Connect (OIDC).</li><li>JWT.</li><li>RBAC.</li><li>ABAC.</li><li>ReBAC.</li><li>WebAuthn / passkeys.</li><li>Keycloak.</li><li>Amazon Cognito.</li><li>Microsoft Entra ID.</li><li>Auth0.</li></ul>
+    <p class="lead">For authorization policies, recognize:</p>
+    <ul class=""><li>Open Policy Agent (OPA).</li><li>OpenFGA.</li><li>Cedar.</li><li>Cerbos.</li><li>Zanzibar-style authorization.</li></ul>
+    <p>You should be able to design a multi-tenant application where one customer cannot access another customer&#x27;s information simply by changing an object ID.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.22</span> Secrets and cryptography</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Hashing versus encryption.</li><li>Symmetric and asymmetric cryptography.</li><li>TLS.</li><li>Certificate management.</li><li>Password hashing.</li><li>Secret rotation.</li><li>Encryption at rest.</li><li>Encryption in transit.</li><li>Key management.</li><li>Least privilege.</li><li>Short-lived credentials.</li></ul>
+    <p class="lead">Tools:</p>
+    <p class="tools"><span class="tag">AWS KMS</span><span class="tag">AWS Secrets Manager</span><span class="tag">HashiCorp Vault</span><span class="tag">OpenBao</span><span class="tag">SOPS</span><span class="tag">External Secrets Operator</span></p>
+    <div class="callout warn"><strong>Rule:</strong> Never place production credentials directly into source code or Git repositories.</div>
+    <h4 class="roadmap-h4"><span class="secnum">4.23</span> Supply-chain security</h4>
+    <p class="note">A modern application depends on external packages, container images, CI/CD actions and build systems. You should understand:</p>
+    <ul class="cols"><li>Dependency vulnerabilities.</li><li>Software supply-chain attacks.</li><li>Container image scanning.</li><li>Software Bill of Materials (SBOM).</li><li>Artifact signing.</li><li>Dependency pinning.</li><li>CI/CD pipeline permissions.</li><li>Secret scanning.</li><li>Vulnerability remediation.</li></ul>
+    <p class="lead">Tools:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody><tr><td>Semgrep / CodeQL</td><td>Static code analysis</td></tr><tr><td>Trivy / Grype</td><td>Vulnerability scanning</td></tr><tr><td>OSV-Scanner</td><td>Dependency vulnerability checking</td></tr><tr><td>gitleaks / TruffleHog</td><td>Secret detection</td></tr><tr><td>Syft</td><td>SBOM generation</td></tr><tr><td>Cosign</td><td>Artifact signing</td></tr><tr><td>SLSA</td><td>Build provenance framework</td></tr><tr><td>Renovate / Dependabot</td><td>Dependency updates</td></tr><tr><td>ZAP</td><td>Dynamic security testing</td></tr></tbody></table></div>
+    <h4 class="roadmap-h4"><span class="secnum">4.24</span> Software testing — testing strategy: <span class="prio master">Master</span></h4>
+    <p>You should understand when and why to use different testing approaches.</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Testing type</th><th>What it verifies</th></tr></thead><tbody><tr><td>Unit testing</td><td>Individual functions and components</td></tr><tr><td>Integration testing</td><td>Multiple components working together</td></tr><tr><td>Contract testing</td><td>Compatibility between services</td></tr><tr><td>End-to-end testing</td><td>Complete business workflows</td></tr><tr><td>Regression testing</td><td>Previously working functionality</td></tr><tr><td>Load testing</td><td>Performance under traffic</td></tr><tr><td>Stress testing</td><td>Behavior beyond normal capacity</td></tr><tr><td>Security testing</td><td>Application vulnerabilities</td></tr><tr><td>Mutation testing</td><td>Whether tests detect incorrect behavior</td></tr><tr><td>Property-based testing</td><td>System invariants across generated inputs</td></tr><tr><td>Fuzz testing</td><td>Unexpected and malformed inputs</td></tr></tbody></table></div>
+    <p class="lead">Tools:</p>
+    <ul class=""><li>PHPUnit / Pest for PHP.</li><li>Go standard testing package.</li><li>Testify.</li><li>Pytest.</li><li>JUnit.</li><li>Testcontainers.</li><li>Pact.</li><li>Schemathesis.</li><li>WireMock.</li><li>LocalStack.</li><li>k6.</li><li>Mutation testing tools such as Infection for PHP.</li></ul>
+    <p>You should learn to use real dependencies in integration tests when appropriate. For example, a PostgreSQL integration test should exercise PostgreSQL behavior rather than relying exclusively on a mock database.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.25</span> Testing architecture and quality</h4>
+    <p class="lead">A senior engineer should be responsible for the overall testing strategy. You need to know:</p>
+    <ul class="cols"><li>Test isolation.</li><li>Test data management.</li><li>Test fixtures.</li><li>Mocks versus fakes versus real dependencies.</li><li>Flaky tests.</li><li>CI execution time.</li><li>Coverage limitations.</li><li>Regression prevention.</li><li>Test maintainability.</li></ul>
+    <p class="key-point">One important distinction: high test coverage does not automatically mean good tests. Mutation testing helps determine whether your tests detect deliberately introduced defects.</p>
+    <div class="callout success"><strong>Definition of success:</strong> You can design a secure application and create an automated testing and security pipeline that catches meaningful problems before production.</div>
+    </section>
+    <section class="area area-5">
+    <h3 id="a5" class="roadmap-h3">Area 5 — Leadership and influence</h3>
+    <p class="weight">15% of our assessment</p>
+    <div class="callout goal"><strong>Main objective:</strong> Improve the quality of engineering decisions and the capabilities of your team, even when you are not the team&#x27;s manager.</div>
+    <p class="key-point">A Senior Engineer should not simply complete assigned tasks. Other developers should benefit from their technical judgment.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.26</span> Code review</h4>
+    <p class="lead">You should understand how to review code professionally. Important subjects:</p>
+    <ul class="cols"><li>Code readability.</li><li>Architecture consistency.</li><li>Security.</li><li>Performance.</li><li>Test quality.</li><li>Error handling.</li><li>Maintainability.</li><li>Technical debt.</li><li>Backward compatibility.</li><li>AI-generated code verification.</li></ul>
+    <p>You should be able to explain why a change is problematic, not simply request modifications.</p>
+    <p class="lead">Tools and practices:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Tool / Practice</th><th>Purpose</th></tr></thead><tbody><tr><td>GitHub Pull Requests</td><td>Code review workflow</td></tr><tr><td>GitLab Merge Requests</td><td>Code review workflow</td></tr><tr><td>CODEOWNERS</td><td>Ownership rules</td></tr><tr><td>Conventional Comments</td><td>Consistent review comments</td></tr><tr><td>SonarQube</td><td>Code quality analysis</td></tr><tr><td>CodeRabbit</td><td>AI-assisted review</td></tr><tr><td>GitHub Copilot Review</td><td>AI-assisted review</td></tr><tr><td>Greptile</td><td>AI code review</td></tr></tbody></table></div>
+    <h4 class="roadmap-h4"><span class="secnum">4.27</span> Technical communication</h4>
+    <p class="lead">You should be able to communicate technical concepts to different audiences. Knowledge and abilities:</p>
+    <ul class="cols"><li>Writing technical proposals.</li><li>Explaining architectural decisions.</li><li>Presenting trade-offs.</li><li>Documenting incidents.</li><li>Discussing risks.</li><li>Giving constructive feedback.</li><li>Running technical meetings.</li><li>Communicating with product managers.</li><li>Explaining technical debt in business terms.</li></ul>
+    <p class="note">For remote engineering teams, written communication is particularly important. Your colleagues should be able to understand a technical decision without needing a meeting with you.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.28</span> Mentoring and team development</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Knowledge sharing.</li><li>Pair programming.</li><li>Technical mentoring.</li><li>Delegation.</li><li>Developer onboarding.</li><li>Setting engineering standards.</li><li>Giving constructive feedback.</li><li>Helping developers grow independently.</li></ul>
+    <p class="note">A good senior developer does not solve every difficult problem personally. They help other developers become capable of solving those problems.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.29</span> Technical leadership</h4>
+    <p class="lead">You should be able to:</p>
+    <ul class=""><li>Lead technical architecture discussions.</li><li>Make decisions when opinions differ.</li><li>Identify unnecessary complexity.</li><li>Improve development workflows.</li><li>Coordinate work across teams.</li><li>Lead a technical project.</li><li>Establish coding standards.</li><li>Improve code review practices.</li><li>Take an incident coordination role when appropriate.</li></ul>
+    <p class="lead">Useful frameworks and practices:</p>
+    <ul class="cols"><li>Team Topologies.</li><li>RFC-driven development.</li><li>ADRs.</li><li>Async-first communication.</li><li>Diátaxis documentation.</li><li>Incident Command System principles.</li></ul>
+    <p class="lead">Useful tools:</p>
+    <ul class=""><li>GitHub / GitLab.</li><li>Jira / Linear.</li><li>Slack / Microsoft Teams.</li><li>Markdown documentation.</li><li>Notion / Confluence.</li><li>PagerDuty or incident.io for incident coordination.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.30</span> AI-era team leadership</h4>
+    <p class="lead">You should also know how to establish effective rules for AI-assisted development. Examples:</p>
+    <ul class=""><li>How developers should use coding agents.</li><li>What generated code requires manual review.</li><li>Which security checks must be mandatory.</li><li>How to use AI review tools.</li><li>How agents should follow repository instructions.</li><li>Which actions require human approval.</li></ul>
+    <p>An AGENTS.md file can establish shared development instructions and expectations for coding agents.</p>
+    <div class="callout success"><strong>Definition of success:</strong> Your technical decisions improve the team, developers trust your reviews, and you can lead projects without relying on formal management authority.</div>
+    </section>
+    <section class="area area-6">
+    <h3 id="a6" class="roadmap-h3">Area 6 — AI-era engineering judgment</h3>
+    <p class="weight">3% of our assessment</p>
+    <div class="callout goal"><strong>Main objective:</strong> Use AI to increase engineering productivity while maintaining responsibility for code quality, security and system behavior.</div>
+    <p>This competency has two parts: (1) using AI to develop software, and (2) integrating AI capabilities into backend applications. The first is increasingly a baseline engineering skill. The second is an emerging specialization.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.31</span> AI coding assistants and agents</h4>
+    <p class="lead">You should understand how to use:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Tool</th><th>Main purpose</th></tr></thead><tbody><tr><td>OpenAI Codex</td><td>Coding agents and software development</td></tr><tr><td>Claude Code</td><td>Agentic coding</td></tr><tr><td>GitHub Copilot</td><td>Code assistance and agents</td></tr><tr><td>Cursor</td><td>AI-powered development environment</td></tr><tr><td>Gemini Code Assist</td><td>AI coding assistance</td></tr></tbody></table></div>
+    <p class="key-point">You do not need to master every tool. Become proficient with two, preferably using different agent ecosystems. Important concepts:</p>
+    <ul class="cols"><li>Context engineering.</li><li>Prompt and specification design.</li><li>Agent instructions.</li><li>Repository understanding.</li><li>Task delegation.</li><li>Agent permissions.</li><li>Sandboxing.</li><li>Tool calling.</li><li>Multi-agent workflows.</li><li>Human approval.</li><li>Code review.</li><li>Test verification.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.32</span> Repository instructions and agent configuration</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>AGENTS.md.</li><li>CLAUDE.md.</li><li>Repository-specific instructions.</li><li>Skills.</li><li>Hooks.</li><li>Agent permissions.</li><li>Context management.</li><li>Tool permissions.</li><li>Agent execution boundaries.</li></ul>
+    <p>A good engineering repository should explain its architecture, development commands, coding conventions, testing requirements and important restrictions. However, instructions alone are not sufficient. Critical requirements must be enforced through automated tests, security scanners, branch protection and CI pipelines.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.33</span> LLM integration</h4>
+    <p class="lead">A Senior Backend Engineer should understand how to integrate AI capabilities into an application. Knowledge:</p>
+    <ul class="cols"><li>LLM APIs.</li><li>Requests and responses.</li><li>System and user messages.</li><li>Structured output.</li><li>Function and tool calling.</li><li>Streaming responses.</li><li>Tokenization.</li><li>Context windows.</li><li>Rate limits.</li><li>Latency.</li><li>Model selection.</li><li>Cost management.</li><li>Fallback strategies.</li></ul>
+    <p class="lead">Technologies:</p>
+    <ul class="cols"><li>OpenAI APIs.</li><li>Anthropic APIs.</li><li>Google Gemini APIs.</li><li>Python.</li><li>FastAPI.</li><li>Pydantic.</li><li>Provider SDKs.</li></ul>
+    <p class="key-point">You should understand how to treat an LLM as an external dependency, similar to a payment provider or another remote service. That means handling timeouts, unavailable providers, invalid output, rate limits and cost controls.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.34</span> RAG and vector databases</h4>
+    <p class="lead">You should understand the fundamentals of Retrieval-Augmented Generation. Basic RAG architecture:</p>
+    <ol class="flow"><li>User question</li><li>Generate query embedding</li><li>Vector / hybrid retrieval</li><li>Retrieve relevant documents</li><li>LLM generates grounded response</li></ol>
+    <p class="lead">Topics:</p>
+    <ul class="cols"><li>Embeddings.</li><li>Document chunking.</li><li>Vector similarity.</li><li>Semantic search.</li><li>Hybrid search.</li><li>Reranking.</li><li>Metadata filtering.</li><li>Retrieval evaluation.</li><li>Hallucinations.</li><li>Context construction.</li></ul>
+    <p class="lead">Technologies:</p>
+    <ul class="cols"><li>PostgreSQL.</li><li>pgvector.</li><li>Qdrant.</li><li>Weaviate.</li><li>Pinecone.</li><li>Embedding models.</li><li>LangChain / LangGraph (recognize).</li></ul>
+    <p class="note">The research document recommends starting with pgvector in an existing PostgreSQL database rather than introducing a separate vector database without a clear need.</p>
+    <h4 class="roadmap-h4"><span class="secnum">4.35</span> AI evaluation and observability</h4>
+    <p class="lead">You should understand how to evaluate AI application quality. Topics:</p>
+    <ul class="cols"><li>Evaluation datasets.</li><li>Golden datasets.</li><li>Regression testing.</li><li>Answer correctness.</li><li>Retrieval quality.</li><li>Hallucination detection.</li><li>Prompt regression.</li><li>Model version changes.</li><li>Token usage.</li><li>Latency.</li><li>Cost per request.</li></ul>
+    <p class="lead">Tools:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody><tr><td>Promptfoo</td><td>LLM evaluation and red-team testing</td></tr><tr><td>DeepEval</td><td>LLM testing</td></tr><tr><td>Ragas</td><td>RAG evaluation</td></tr><tr><td>Langfuse</td><td>LLM observability</td></tr><tr><td>Arize Phoenix</td><td>AI tracing and evaluation</td></tr><tr><td>OpenTelemetry GenAI conventions</td><td>Standardized AI telemetry</td></tr></tbody></table></div>
+    <h4 class="roadmap-h4"><span class="secnum">4.36</span> AI security and guardrails</h4>
+    <p class="lead">You should understand:</p>
+    <ul class="cols"><li>Prompt injection.</li><li>Insecure tool execution.</li><li>Excessive agent permissions.</li><li>Untrusted model output.</li><li>Data leakage.</li><li>Token exhaustion.</li><li>Model rate limiting.</li><li>Human approval.</li><li>Output validation.</li><li>Agent sandboxing.</li></ul>
+    <p class="lead">Tools and approaches:</p>
+    <ul class="cols"><li>Pydantic or Zod for schema validation.</li><li>Least-privilege tool permissions.</li><li>AI gateways such as LiteLLM.</li><li>NeMo Guardrails.</li><li>Llama Guard.</li><li>Audit logs.</li><li>Rate limits and token budgets.</li></ul>
+    <h4 class="roadmap-h4"><span class="secnum">4.37</span> MCP and agent integration</h4>
+    <p class="lead">You should understand Model Context Protocol (MCP) at a conceptual level:</p>
+    <ul class="cols"><li>MCP clients and servers.</li><li>Tools and resources.</li><li>Authentication.</li><li>Authorization.</li><li>Tool schemas.</li><li>Request validation.</li><li>Service security.</li><li>Monitoring.</li><li>Rate limiting.</li></ul>
+    <p>You should eventually be able to build an MCP server that exposes selected functionality from a backend system. For the Senior Backend role, this is an emerging capability, not a mandatory requirement.</p>
+    <div class="callout success"><strong>Definition of success:</strong> You can direct AI agents to perform development work, independently verify their results, and build a basic production-quality AI integration.</div>
+    </section>
+    <h2 id="r5" class="roadmap-h2">5. Consolidated technology stack</h2>
+    <p>Now let&#x27;s combine all six areas into one technology profile. I don&#x27;t want you learning five different languages, four clouds and seven message brokers at the same time. Your uploaded research recommends this default stack for the longer-term backend-to-reliability path, with your existing PHP experience retained.</p>
+    <h4 class="roadmap-h4">Recommended technical stack</h4>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Layer</th><th>Technologies</th></tr></thead><tbody><tr><td>Programming</td><td>PHP / Symfony — existing core; Go — proposed systems language; Python — secondary; Java / TypeScript — recognize</td></tr><tr><td>Database and messaging</td><td>PostgreSQL; Valkey / Redis; Kafka; Temporal</td></tr><tr><td>Application architecture</td><td>REST; OpenAPI; gRPC / Protobuf; GraphQL</td></tr><tr><td>Containers and cloud</td><td>Docker; Kubernetes; AWS; Terraform / OpenTofu</td></tr><tr><td>Delivery and observability</td><td>GitHub Actions; Argo CD; OpenTelemetry; Prometheus; Grafana</td></tr><tr><td>Security and testing</td><td>OWASP; OIDC; Semgrep / CodeQL; Trivy; Testcontainers; Pact</td></tr><tr><td>AI development</td><td>Codex; Claude Code; AGENTS.md; MCP; pgvector; Promptfoo</td></tr></tbody></table></div>
+    <p class="key-point">There is one important distinction for your own learning:</p>
+    <ul class=""><li><strong class="term">PHP/Symfony</strong>: Maintain your existing professional expertise and use it to demonstrate your actual senior backend experience.</li><li><strong class="term">Go</strong>: Build deeper expertise as an additional backend/systems language and use it for your long-term technical direction.</li><li><strong class="term">Python</strong>: Learn enough to automate tasks and develop AI integrations.</li><li><strong class="term">PostgreSQL</strong>: Make this your primary database depth area.</li><li><strong class="term">Docker, AWS and Kubernetes</strong>: Build practical skills, but don&#x27;t attempt to master all infrastructure concepts before completing your backend foundations.</li></ul>
+    <p class="key-point">You do not need to replace your existing PHP career with Go to qualify as a Senior Backend Engineer.</p>
+    <h2 id="r6" class="roadmap-h2">6. What should you actually be able to build?</h2>
+    <p class="note">Knowing technologies individually is not enough. We need one integrated engineering project that demonstrates the six competencies. I propose using one production-style backend application as our practical reference project.</p>
+    <h4 class="roadmap-h4">Senior Backend Engineering Project — a production-ready Task Management Platform</h4>
+    <p class="lead">Core application:</p>
+    <ul class="cols"><li>REST API.</li><li>User authentication and authorization.</li><li>Projects, tasks and teams.</li><li>PostgreSQL database.</li><li>Redis-compatible cache.</li><li>Asynchronous notifications.</li><li>Background workers.</li><li>External API integrations.</li></ul>
+    <p class="lead">Engineering requirements:</p>
+    <ul class="cols"><li>Modular architecture.</li><li>Database migrations.</li><li>API documentation.</li><li>Automated tests.</li><li>Security controls.</li><li>Containerization.</li><li>CI/CD pipeline.</li><li>Production deployment.</li><li>Logs, metrics and traces.</li><li>Performance and load tests.</li><li>Operational documentation.</li><li>AI-assisted development workflow.</li></ul>
+    <p class="lead">Evidence we should produce:</p>
+    <div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr><th>Area</th><th>Deliverable</th></tr></thead><tbody><tr><td>Ownership</td><td>Design document, ADRs, delivery plan</td></tr><tr><td>Architecture</td><td>C4 diagrams, design decisions</td></tr><tr><td>Production</td><td>Deployed service, monitoring and runbooks</td></tr><tr><td>Security and testing</td><td>Security gates, integration tests</td></tr><tr><td>Leadership</td><td>Code-review standards and documentation</td></tr><tr><td>AI judgment</td><td>AGENTS.md, verified AI-generated changes</td></tr></tbody></table></div>
+<hr class="my-5">
+<section class="sre-roadmap">
+<h2 id="sre-roadmap" class="roadmap-h2"><strong>Site Reliability Engineer (SRE)</strong></h2>
+<nav class="roadmap-toc" aria-label="SRE roadmap contents"><strong>Contents</strong>
+    <ol>
+        <li><a href="#sre-r1">1. First, understand what an SRE actually does</a></li>
+        <li><a href="#sre-r2">2. SRE competency framework</a></li>
+        <li><a href="#sre-r3">3. Detailed SRE technical requirements</a>
+            <ul>
+                <li><a href="#sre-area-1">Area 1 — Reliability engineering and SRE principles</a></li>
+                <li><a href="#sre-area-2">Area 2 — Linux and operating systems</a></li>
+                <li><a href="#sre-area-3">Area 3 — Networking and traffic management</a></li>
+                <li><a href="#sre-area-4">Area 4 — Cloud infrastructure and architecture</a></li>
+                <li><a href="#sre-area-5">Area 5 — Infrastructure as Code and configuration management</a></li>
+                <li><a href="#sre-area-6">Area 6 — Containers and Kubernetes operations</a></li>
+                <li><a href="#sre-area-7">Area 7 — Observability, monitoring and alerting</a></li>
+                <li><a href="#sre-area-8">Area 8 — Incident response and problem management</a></li>
+                <li><a href="#sre-area-9">Area 9 — Automation and SRE software engineering</a></li>
+                <li><a href="#sre-area-10">Area 10 — Performance, capacity, resilience and disaster recovery</a></li>
+                <li><a href="#sre-area-11">Area 11 — Security, governance and cost management</a></li>
+            </ul>
+        </li>
+        <li><a href="#sre-r5">5. Recommended SRE technology stack</a></li>
+        <li><a href="#sre-r6">6. How deeply should you learn each technology?</a></li>
+        <li><a href="#sre-r7">7. Certifications that support the SRE career</a></li>
+        <li><a href="#sre-r8">8. What should you be able to build as an SRE?</a></li>
+        <li><a href="#sre-r9">9. Your SRE learning sequence</a></li>
+        <li><a href="#sre-r10">10. Final recommendation and agreed learning direction</a></li>
+    </ol>
+</nav>
+<p>Career target: Site Reliability Engineer 2027+ career direction</p>
+<p>We will use the same approach as our Senior Backend Engineer roadmap: define the responsibilities, break them into competencies, identify the required knowledge and technologies, explain the practical abilities, and establish measurable completion criteria.</p>
+<p>The objective is to prepare you to work as a professional Site Reliability Engineer, not simply to pass an AWS or Kubernetes certification.</p>
+<p>I have compared three important sources for defining this role:</p>
+<ol><li><strong>Google SRE:</strong> The foundational principles and practices of Site Reliability Engineering.</li><li><strong>GitLab SRE career framework:</strong> Actual expectations for SRE and Senior SRE engineers.</li><li><strong>Dropbox Reliability Engineer career framework:</strong> Systems fluency, reliability design, technical ownership and engineering expectations.</li></ol>
+<p>These frameworks have an important common principle: SRE applies software engineering to production operations to build systems that are reliable, scalable, efficient and sustainable.</p>
+<p>Google Cloud Blog+2</p>
+<h3 id="sre-r1" class="roadmap-h2"><strong>1. First, understand what an SRE actually does</strong></h3>
+<p>A Site Reliability Engineer is responsible for making sure production systems operate reliably and efficiently.</p>
+<p>Imagine a company operates an application with:</p>
+<ul><li>100,000 daily users.</li><li>Several backend services.</li><li>PostgreSQL databases.</li><li>Redis caching.</li><li>Asynchronous messaging.</li><li>AWS infrastructure.</li><li>Docker containers.</li><li>Kubernetes.</li><li>External integrations.</li></ul>
+<p>The development team writes and delivers application features.</p>
+<p>The SRE team ensures that the infrastructure and applications can support those features safely and reliably.</p>
+<p>An SRE asks questions such as:</p>
+<ul><li>Is the application available?</li><li>How quickly does it respond?</li><li>How often do requests fail?</li><li>What happens if a database becomes unavailable?</li><li>Can the system handle ten times more traffic?</li><li>Can we recover after a production incident?</li><li>Are deployments introducing failures?</li><li>Is infrastructure being used efficiently?</li><li>Can repetitive operational work be automated?</li></ul>
+<h5 class="roadmap-h4"><strong>The main responsibility areas</strong></h5>
+<h4 class="roadmap-h3"><strong>What an SRE owns</strong></h4>
+<p class="lead"><strong>Reliability</strong></p>
+<p>Availability, latency, error budgets and reliability targets.</p>
+<p class="lead"><strong>Infrastructure</strong></p>
+<p>Linux, networks, cloud, storage, compute and Kubernetes.</p>
+<p class="lead"><strong>Observability</strong></p>
+<p>Metrics, logs, traces, monitoring and actionable alerts.</p>
+<p class="lead"><strong>Incident management</strong></p>
+<p>On-call, troubleshooting, incident coordination and postmortems.</p>
+<p class="lead"><strong>Automation</strong></p>
+<p>Infrastructure as Code, automation, deployment and toil reduction.</p>
+<p class="lead"><strong>Performance and efficiency</strong></p>
+<p>Capacity planning, load testing, recovery and infrastructure cost.</p>
+<p>One important distinction: SRE is not simply a systems administrator who monitors servers and restarts services.</p>
+<p>A professional SRE should use software engineering to automate and eliminate repetitive operational work. Google explicitly emphasizes engineering projects alongside operational responsibilities. Its guidance uses a 50% ceiling for operational work as an organizational model, not a universal requirement for every SRE team.</p>
+<p>Operational Efficiency: Eliminating Toil+1</p>
+<h3 id="sre-r2" class="roadmap-h2"><strong>2. SRE competency framework</strong></h3>
+<p>I propose 11 competencies for our SRE preparation.</p>
+<p>These weights are my proposed learning and assessment priorities, not an official industry scoring system.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>#</th>
+<th>Competency</th>
+<th>Weight</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Reliability engineering and SRE principles</td><td>12%</td></tr>
+<tr><td>2</td><td>Linux and operating systems</td><td>10%</td></tr>
+<tr><td>3</td><td>Networking and traffic management</td><td>8%</td></tr>
+<tr><td>4</td><td>Cloud infrastructure and architecture</td><td>11%</td></tr>
+<tr><td>5</td><td>Infrastructure as Code and configuration management</td><td>8%</td></tr>
+<tr><td>6</td><td>Containers and Kubernetes operations</td><td>11%</td></tr>
+<tr><td>7</td><td>Observability, monitoring and alerting</td><td>11%</td></tr>
+<tr><td>8</td><td>Incident response and problem management</td><td>9%</td></tr>
+<tr><td>9</td><td>Automation and SRE software engineering</td><td>8%</td></tr>
+<tr><td>10</td><td>Performance, capacity, resilience and disaster recovery</td><td>7%</td></tr>
+<tr><td>11</td><td>Security, governance and cost management</td><td>5%</td></tr>
+<tr><td></td><td><strong>Total</strong></td><td><strong>100%</strong></td></tr>
+</tbody></table></div>
+<p>Why this structure?</p>
+<p>GitLab&#x27;s published Senior SRE expectations require general knowledge across most technical areas, with deep knowledge in two. They explicitly include cloud, Terraform, CI/CD, Kubernetes, monitoring, Linux, storage and networking. Senior engineers are also expected to improve service reliability, capacity planning, cost efficiency and architecture.</p>
+<p>The GitLab Handbook+1</p>
+<p>That gives us a good direction:</p>
+<ul><li>Broad knowledge across all 11 areas.</li><li>Deep technical knowledge in at least two.</li><li>Practical production experience.</li><li>The ability to write software and automate operations.</li><li>Responsibility for reliability outcomes.</li></ul>
+<h3 id="sre-r3" class="roadmap-h2"><strong>3. Detailed SRE technical requirements</strong></h3>
+<section class="area area-1">
+<h4 id="sre-area-1" class="roadmap-h3"><strong>Area 1 — Reliability engineering and SRE principles</strong></h4>
+<p class="weight">12% of our assessment</p>
+<div class="callout goal"><strong>Main objective:</strong> Understand how reliability is defined, measured, managed and improved.</div>
+<p>This is the foundation of SRE.</p>
+<p>Before learning Kubernetes or AWS, you need to understand what you are actually trying to achieve with infrastructure and operations.</p>
+<h5 class="roadmap-h4"><strong>3.1 Service Level Indicators (SLIs)</strong></h5>
+<p>An SLI is a measurement that tells us how well a service is performing.</p>
+<p>Examples:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>SLI</th>
+<th>What it measures</th>
+</tr></thead><tbody>
+<tr><td>Availability</td><td>Percentage of successful requests</td></tr>
+<tr><td>Latency</td><td>How long requests take</td></tr>
+<tr><td>Error rate</td><td>Percentage of failed requests</td></tr>
+<tr><td>Throughput</td><td>Requests processed per second</td></tr>
+<tr><td>Durability</td><td>Whether data remains safe</td></tr>
+<tr><td>Freshness</td><td>How quickly information becomes available</td></tr>
+</tbody></table></div>
+<p>For example, consider an API.</p>
+<p>It receives 1,000,000 valid requests during a measurement period.</p>
+<p>Of those, 999,000 succeed.</p>
+<p>The request-based availability is 99.9%.</p>
+<p>You should know how to select meaningful measurements based on actual user experience rather than just monitoring whether a server responds to a health check.</p>
+<h5 class="roadmap-h4"><strong>3.2 Service Level Objectives (SLOs)</strong></h5>
+<p>An SLO is the reliability target for a service.</p>
+<p>Example:</p>
+<ul><li>API availability: 99.9%.</li><li>95% of requests complete within 300 milliseconds.</li><li>99% of requests complete within 800 milliseconds.</li></ul>
+<p>You need to know:</p>
+<ul class="cols"><li>How to define an SLO.</li><li>How to select relevant SLIs.</li><li>Rolling versus calendar-based measurement windows.</li><li>Request-based versus time-based SLOs.</li><li>How to calculate error budgets.</li><li>How dependencies affect reliability targets.</li><li>How to revise an SLO when service behavior changes.</li></ul>
+<h5 class="roadmap-h4"><strong>3.3 Service Level Agreements (SLAs)</strong></h5>
+<p>An SLA is a contractual commitment between a service provider and a customer.</p>
+<p>For example:</p>
+<p>An SLA might promise 99.9% monthly availability and define what happens when the commitment is not met.</p>
+<p>You must understand the distinction:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Concept</th>
+<th>Main purpose</th>
+</tr></thead><tbody>
+<tr><td>SLI</td><td>What we measure</td></tr>
+<tr><td>SLO</td><td>What target we aim to achieve</td></tr>
+<tr><td>SLA</td><td>What we contractually promise</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>3.4 Error budgets</strong></h5>
+<p>An error budget represents how much unreliability is allowed under an SLO.</p>
+<p class="lead"><strong>Example: 99.9% availability SLO</strong></p>
+<p class="key-point"><strong><strong>0.1%</strong></strong></p>
+<p>Allowed unreliability</p>
+<p>99.9% reliability target</p>
+<p>0.1% budget</p>
+<p>You need to understand how an error budget influences deployment decisions, incident priorities and reliability improvements.</p>
+<p>For example, if the service consumes its error budget too quickly, the engineering team may slow down risky releases and concentrate on reliability improvements.</p>
+<p>Google&#x27;s SRE Workbook explains how to define SLOs, calculate error budgets and establish policies around them.</p>
+<p>Continuous Improvement To Get Reliability+1</p>
+<h5 class="roadmap-h4"><strong>3.5 Toil and automation</strong></h5>
+<p>Toil is repetitive operational work that does not create lasting engineering value.</p>
+<p>Examples:</p>
+<ul class="cols"><li>Manually restarting services.</li><li>Repeatedly investigating the same alerts.</li><li>Creating infrastructure manually.</li><li>Manually deploying applications.</li><li>Repeating the same recovery procedure.</li><li>Manually maintaining configuration across many servers.</li></ul>
+<p>An SRE should identify such work and eliminate it through automation or better system design.</p>
+<h5 class="roadmap-h4"><strong>3.6 Reliability engineering concepts</strong></h5>
+<p>You should also understand:</p>
+<ul class="cols"><li>High availability.</li><li>Fault tolerance.</li><li>Resilience.</li><li>Redundancy.</li><li>Fault domains.</li><li>Graceful degradation.</li><li>Failure isolation.</li><li>Single points of failure.</li><li>Dependency reliability.</li><li>Mean Time to Detect (MTTD).</li><li>Mean Time to Recover (MTTR).</li><li>Reliability risk management.</li></ul>
+<h5 class="roadmap-h4"><strong>3.7 Technologies and tools</strong></h5>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Technology / Tool</th>
+<th>Priority</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Prometheus</td><td>Master</td><td>Collect and query metrics</td></tr>
+<tr><td>Grafana</td><td>Master</td><td>Reliability dashboards</td></tr>
+<tr><td>Sloth / Pyrra</td><td>Use</td><td>SLO management and burn-rate alerts</td></tr>
+<tr><td>OpenSLO</td><td>Recognize</td><td>SLO specification</td></tr>
+<tr><td>PagerDuty</td><td>Use</td><td>On-call and alert management</td></tr>
+<tr><td>Google SRE Workbook</td><td>Master the concepts</td><td>SRE practices</td></tr>
+<tr><td>DORA metrics</td><td>Use</td><td>Delivery performance and stability</td></tr>
+<tr><td>Jira / Linear</td><td>Use</td><td>Reliability improvement tracking</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>3.8 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Define meaningful SLIs and SLOs.</li><li>Calculate an error budget.</li><li>Explain whether a service is meeting its reliability objectives.</li><li>Build an SLO dashboard.</li><li>Identify rapidly increasing error-budget consumption.</li><li>Recommend when to prioritize reliability over feature releases.</li><li>Identify repetitive work and automate it.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can define, measure and improve reliability using evidence rather than subjective opinions.</div>
+</section>
+<section class="area area-2">
+<h4 id="sre-area-2" class="roadmap-h3"><strong>Area 2 — Linux and operating systems</strong></h4>
+<p class="weight">10% of our assessment</p>
+<p class="note">Priority: MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Understand what happens inside a computer or server and be able to investigate operating-system problems independently.</div>
+<p>This is one of the most important transitions from backend development to SRE.</p>
+<p>A backend developer might see an API returning HTTP 500.</p>
+<p>An SRE should be able to investigate whether the problem comes from:</p>
+<ul class="cols"><li>CPU exhaustion.</li><li>Memory exhaustion.</li><li>Out-of-memory termination.</li><li>Disk capacity.</li><li>Disk I/O.</li><li>Too many open file descriptors.</li><li>Process crashes.</li><li>Kernel or system configuration.</li><li>Network sockets.</li><li>Application resource consumption.</li></ul>
+<h5 class="roadmap-h4"><strong>4.1 Linux fundamentals</strong></h5>
+<p>You should understand:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Topic</th>
+<th>Required knowledge</th>
+</tr></thead><tbody>
+<tr><td>Linux architecture</td><td>Kernel, userspace, system calls</td></tr>
+<tr><td>Processes</td><td>Process lifecycle, PID, signals</td></tr>
+<tr><td>Threads</td><td>Scheduling, concurrency</td></tr>
+<tr><td>CPU</td><td>Scheduling, load average, CPU saturation</td></tr>
+<tr><td>Memory</td><td>Virtual memory, RAM, swap, OOM</td></tr>
+<tr><td>Filesystem</td><td>Files, directories, mounts, permissions</td></tr>
+<tr><td>Disk</td><td>Block devices, partitions, I/O</td></tr>
+<tr><td>Users and groups</td><td>Permissions, ownership, sudo</td></tr>
+<tr><td>Services</td><td>systemd and service management</td></tr>
+<tr><td>Logging</td><td>journald, syslog</td></tr>
+<tr><td>Networking</td><td>Interfaces, routing tables, sockets</td></tr>
+<tr><td>Security</td><td>Linux capabilities, permissions, namespaces</td></tr>
+<tr><td>Resource management</td><td>cgroups, limits and quotas</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.2 Process and resource troubleshooting</strong></h5>
+<p>You must understand how to investigate:</p>
+<ul class="cols"><li>A process consuming 100% CPU.</li><li>A service consuming too much memory.</li><li>A process that unexpectedly exits.</li><li>A system running out of RAM.</li><li>Disk I/O saturation.</li><li>A full filesystem.</li><li>A service that cannot open additional connections.</li><li>Too many open files.</li><li>A process blocked waiting for I/O.</li></ul>
+<h5 class="roadmap-h4"><strong>4.3 Linux commands and tools</strong></h5>
+<p>Master the command line</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td><code>ps</code></td><td>Process information</td></tr>
+<tr><td><code>top</code> / <code>htop</code></td><td>Real-time process monitoring</td></tr>
+<tr><td><code>free</code></td><td>Memory utilization</td></tr>
+<tr><td><code>vmstat</code></td><td>System performance statistics</td></tr>
+<tr><td><code>iostat</code></td><td>Disk I/O statistics</td></tr>
+<tr><td><code>df</code> / <code>du</code></td><td>Disk utilization</td></tr>
+<tr><td><code>lsblk</code></td><td>Block devices</td></tr>
+<tr><td><code>lsof</code></td><td>Open files</td></tr>
+<tr><td><code>strace</code></td><td>System call tracing</td></tr>
+<tr><td><code>ss</code></td><td>Socket information</td></tr>
+<tr><td><code>journalctl</code></td><td>System logs</td></tr>
+<tr><td><code>systemctl</code></td><td>Service management</td></tr>
+<tr><td><code>dmesg</code></td><td>Kernel messages</td></tr>
+<tr><td><code>uptime</code></td><td>Load average and uptime</td></tr>
+<tr><td><code>ulimit</code></td><td>Resource limits</td></tr>
+<tr><td><code>find</code></td><td>File searching</td></tr>
+</tbody></table></div>
+<p>For advanced troubleshooting:</p>
+<ul class="cols"><li><code>perf</code>.</li><li><code>bpftrace</code>.</li><li>eBPF-based tools.</li><li>Flame graphs.</li><li><code>sar</code>.</li><li><code>pidstat</code>.</li></ul>
+<h5 class="roadmap-h4"><strong>4.4 Linux networking internals</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Network interfaces.</li><li>IP configuration.</li><li>Routing.</li><li>ARP and neighbor discovery.</li><li>TCP connections.</li><li>Listening ports.</li><li>Network namespaces.</li><li>Firewall rules.</li><li>Connection states.</li><li>Socket queues.</li></ul>
+<p>Tools:</p>
+<pre><code>ip addr
+ip route
+ss -tulpn
+ss -s
+ping
+traceroute
+tcpdump</code></pre>
+<h5 class="roadmap-h4"><strong>4.5 Linux distributions</strong></h5>
+<p>I recommend the following priorities:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Distribution</th>
+<th>Priority</th>
+<th>Why</th>
+</tr></thead><tbody>
+<tr><td>Ubuntu Server LTS</td><td>Master</td><td>Suitable practical starting environment</td></tr>
+<tr><td>Debian</td><td>Use</td><td>Closely related to Ubuntu</td></tr>
+<tr><td>RHEL</td><td>Recognize / Use</td><td>Enterprise infrastructure</td></tr>
+<tr><td>Rocky Linux / AlmaLinux</td><td>Recognize</td><td>RHEL-compatible alternatives</td></tr>
+<tr><td>Amazon Linux</td><td>Use</td><td>AWS EC2 environment</td></tr>
+</tbody></table></div>
+<p>You do not need to master every Linux distribution.</p>
+<p>You should master Linux fundamentals that transfer between distributions.</p>
+<h5 class="roadmap-h4"><strong>4.6 Virtualization and operating-system infrastructure</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Virtual machines.</li><li>Hypervisors.</li><li>CPU and memory allocation.</li><li>Virtual networking.</li><li>Snapshots.</li><li>Storage volumes.</li><li>Resource isolation.</li></ul>
+<p>Recognize:</p>
+<ul><li>KVM.</li><li>QEMU.</li><li>VMware.</li><li>Proxmox.</li><li>Xen.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> Given an unfamiliar Linux server with a production problem, you can systematically investigate the operating system and identify the cause rather than randomly restarting services.</div>
+</section>
+<section class="area area-3">
+<h4 id="sre-area-3" class="roadmap-h3"><strong>Area 3 — Networking and traffic management</strong></h4>
+<p class="weight">8% of our assessment</p>
+<p class="note">Priority: MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Understand how traffic moves between users, applications, servers, databases and external services.</div>
+<p>This is a critical competency because many production problems that appear to be application failures are actually networking problems.</p>
+<h5 class="roadmap-h4"><strong>4.7 Networking fundamentals</strong></h5>
+<p>You should understand:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Topic</th>
+<th>Knowledge required</th>
+</tr></thead><tbody>
+<tr><td>OSI model</td><td>Seven layers and their responsibilities</td></tr>
+<tr><td>TCP/IP</td><td>Network communication fundamentals</td></tr>
+<tr><td>IPv4 / IPv6</td><td>Addressing</td></tr>
+<tr><td>CIDR</td><td>Subnet calculations</td></tr>
+<tr><td>TCP</td><td>Connection establishment, termination and retransmissions</td></tr>
+<tr><td>UDP</td><td>Connectionless communication</td></tr>
+<tr><td>DNS</td><td>Resolution, records, caching, propagation</td></tr>
+<tr><td>DHCP</td><td>IP configuration</td></tr>
+<tr><td>ARP</td><td>Address resolution</td></tr>
+<tr><td>NAT</td><td>Network address translation</td></tr>
+<tr><td>Routing</td><td>How packets reach destinations</td></tr>
+<tr><td>Firewalls</td><td>Traffic filtering</td></tr>
+<tr><td>VPN</td><td>Secure network connectivity</td></tr>
+<tr><td>TLS / SSL</td><td>Encrypted connections</td></tr>
+<tr><td>HTTP / HTTPS</td><td>Application communication</td></tr>
+<tr><td>HTTP/2 and HTTP/3</td><td>Modern HTTP transport behavior</td></tr>
+</tbody></table></div>
+<p>You should understand TCP handshakes, connection timeouts, retransmissions, TIME_WAIT, keep-alive and connection pooling.</p>
+<h5 class="roadmap-h4"><strong>4.8 Network architecture</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Public and private networks.</li><li>Subnets.</li><li>Route tables.</li><li>Internet gateways.</li><li>NAT gateways.</li><li>Network ACLs.</li><li>Security groups.</li><li>Load balancers.</li><li>Reverse proxies.</li><li>CDNs.</li><li>WAF.</li><li>Private endpoints.</li><li>VPN connections.</li><li>Network segmentation.</li></ul>
+<h5 class="roadmap-h4"><strong>4.9 Load balancing</strong></h5>
+<p>You should distinguish:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Type</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Layer 4</td><td>Distributes TCP/UDP traffic</td></tr>
+<tr><td>Layer 7</td><td>Distributes HTTP/HTTPS traffic</td></tr>
+</tbody></table></div>
+<p>Algorithms and approaches:</p>
+<ul class="cols"><li>Round Robin.</li><li>Least Connections.</li><li>Weighted distribution.</li><li>IP Hash.</li><li>Health-check-based routing.</li><li>Active-active routing.</li><li>Failover.</li></ul>
+<p>Technologies:</p>
+<ul class="cols"><li>NGINX.</li><li>HAProxy.</li><li>Envoy.</li><li>AWS Application Load Balancer.</li><li>AWS Network Load Balancer.</li><li>Cloudflare.</li><li>AWS Route 53.</li></ul>
+<h5 class="roadmap-h4"><strong>4.10 DNS and TLS troubleshooting</strong></h5>
+<p>You should be able to investigate:</p>
+<ul class="cols"><li>DNS resolution failures.</li><li>Incorrect DNS records.</li><li>DNS caching.</li><li>Expired TLS certificates.</li><li>Certificate-chain issues.</li><li>TLS handshake failures.</li><li>Reverse-proxy configuration problems.</li><li>Connection timeouts.</li><li>Incorrect routing.</li></ul>
+<p>Tools:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td><code>dig</code></td><td>DNS investigation</td></tr>
+<tr><td><code>nslookup</code></td><td>DNS queries</td></tr>
+<tr><td><code>curl</code></td><td>HTTP and connection troubleshooting</td></tr>
+<tr><td><code>openssl</code></td><td>TLS and certificate inspection</td></tr>
+<tr><td><code>traceroute</code></td><td>Network path investigation</td></tr>
+<tr><td><code>mtr</code></td><td>Combined network diagnostics</td></tr>
+<tr><td><code>tcpdump</code></td><td>Packet inspection</td></tr>
+<tr><td>Wireshark</td><td>Network protocol analysis</td></tr>
+<tr><td><code>nmap</code></td><td>Network discovery and port analysis</td></tr>
+<tr><td><code>iperf3</code></td><td>Network throughput testing</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.11 Cloud networking</strong></h5>
+<p>For AWS, understand:</p>
+<ul class="cols"><li>VPC.</li><li>Public and private subnets.</li><li>Route tables.</li><li>Internet Gateway.</li><li>NAT Gateway.</li><li>Security Groups.</li><li>Network ACLs.</li><li>VPC Peering.</li><li>Transit Gateway.</li><li>VPC Endpoints.</li><li>Route 53.</li><li>VPC Flow Logs.</li></ul>
+<p>AWS specifically recommends deliberate subnet, route-table and security-group design. Private subnets are a standard option for resources that should not be directly reachable from the internet.</p>
+<p>Amazon Virtual Private Cloud+2</p>
+<h5 class="roadmap-h4"><strong>4.12 Abilities you must demonstrate</strong></h5>
+<p>You should be able to trace a user request through:</p>
+<p class="lead"><strong>Production request troubleshooting</strong></p>
+<p>Client / Browser</p>
+<p>DNS</p>
+<p>TCP connection</p>
+<p>TLS handshake</p>
+<p>CDN / WAF</p>
+<p>Load Balancer</p>
+<p>Reverse Proxy / Gateway</p>
+<p>Application / Kubernetes Service</p>
+<p>Database / Cache</p>
+<p>For example, you should be able to determine whether a request is failing because of DNS, TLS, network routing, the load balancer or the application itself.</p>
+<div class="callout success"><strong>Definition of success:</strong> You can investigate network problems from the client to the backend infrastructure and explain exactly where the failure occurs.</div>
+</section>
+<section class="area area-4">
+<h4 id="sre-area-4" class="roadmap-h3"><strong>Area 4 — Cloud infrastructure and architecture</strong></h4>
+<p class="weight">11% of our assessment</p>
+<p class="note">Priority: USE → MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Design, provision, operate and troubleshoot cloud infrastructure.</div>
+<p>My recommendation is to use AWS as your primary cloud provider.</p>
+<p>Not because AWS is the only important cloud, but because one cloud mastered properly is much more valuable than three clouds studied superficially.</p>
+<h5 class="roadmap-h4"><strong>4.13 Cloud fundamentals</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>IaaS, PaaS and SaaS.</li><li>Regions and Availability Zones.</li><li>Virtual machines.</li><li>Object, block and file storage.</li><li>Managed databases.</li><li>Load balancing.</li><li>Autoscaling.</li><li>High availability.</li><li>Multi-region architecture.</li><li>Cloud networking.</li><li>Cloud security.</li><li>Infrastructure costs.</li><li>Service quotas.</li></ul>
+<h5 class="roadmap-h4"><strong>4.14 AWS services you should understand</strong></h5>
+<p>Primary cloud: AWS</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Service</th>
+<th>What you must learn</th>
+</tr></thead><tbody>
+<tr><td>IAM</td><td>Roles, policies, permissions</td></tr>
+<tr><td>VPC</td><td>Cloud networking</td></tr>
+<tr><td>EC2</td><td>Virtual machines</td></tr>
+<tr><td>EBS</td><td>Block storage</td></tr>
+<tr><td>EFS</td><td>Managed file storage</td></tr>
+<tr><td>S3</td><td>Object storage</td></tr>
+<tr><td>ALB / NLB</td><td>Load balancing</td></tr>
+<tr><td>Auto Scaling Groups</td><td>Automatic capacity</td></tr>
+<tr><td>Route 53</td><td>DNS and routing</td></tr>
+<tr><td>RDS</td><td>Managed databases</td></tr>
+<tr><td>Aurora</td><td>Managed relational database</td></tr>
+<tr><td>EKS</td><td>Managed Kubernetes</td></tr>
+<tr><td>ECS</td><td>Container orchestration</td></tr>
+<tr><td>ECR</td><td>Container image registry</td></tr>
+<tr><td>CloudWatch</td><td>Monitoring, logs and alarms</td></tr>
+<tr><td>CloudTrail</td><td>Audit events</td></tr>
+<tr><td>AWS Config</td><td>Resource configuration tracking</td></tr>
+<tr><td>KMS</td><td>Encryption key management</td></tr>
+<tr><td>Secrets Manager</td><td>Secret storage</td></tr>
+<tr><td>SQS / SNS</td><td>Managed messaging</td></tr>
+<tr><td>AWS Backup</td><td>Backup management</td></tr>
+<tr><td>Systems Manager</td><td>Infrastructure operations</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.15 AWS architecture</strong></h5>
+<p>You should be able to design architectures using multiple AWS services.</p>
+<p>For example:</p>
+<p class="lead"><strong>Example: Highly available AWS application</strong></p>
+<p>Users</p>
+<p>Route 53 / CloudFront / WAF</p>
+<p>Application Load Balancer</p>
+<p class="lead"><strong>Availability Zone A</strong></p>
+<p>EC2 / EKS nodes</p>
+<p class="lead"><strong>Availability Zone B</strong></p>
+<p>EC2 / EKS nodes</p>
+<p class="lead"><strong>RDS Multi-AZ / S3 / ElastiCache</strong></p>
+<p>Persistent data and application dependencies</p>
+<p>CloudWatch / OpenTelemetry / Prometheus</p>
+<p>You should understand why each component exists, what happens if it fails, and what the recovery strategy is.</p>
+<h5 class="roadmap-h4"><strong>4.16 Other cloud providers</strong></h5>
+<p>You should recognize their equivalent services.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>AWS</th>
+<th>Azure</th>
+<th>GCP</th>
+</tr></thead><tbody>
+<tr><td>EC2</td><td>Virtual Machines</td><td>Compute Engine</td></tr>
+<tr><td>EKS</td><td>AKS</td><td>GKE</td></tr>
+<tr><td>RDS</td><td>Azure SQL / Database services</td><td>Cloud SQL</td></tr>
+<tr><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr>
+<tr><td>IAM</td><td>Entra ID / Azure RBAC</td><td>Cloud IAM</td></tr>
+<tr><td>CloudWatch</td><td>Azure Monitor</td><td>Cloud Monitoring</td></tr>
+<tr><td>VPC</td><td>Virtual Network</td><td>VPC</td></tr>
+</tbody></table></div>
+<p>You do not need to become an expert in all three.</p>
+<h5 class="roadmap-h4"><strong>4.17 Cloud security and governance</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Least privilege.</li><li>IAM policies.</li><li>Role assumptions.</li><li>Multi-account strategy.</li><li>Resource tagging.</li><li>Audit logging.</li><li>Encryption.</li><li>Network boundaries.</li><li>Service quotas.</li><li>Cloud configuration standards.</li></ul>
+<p>AWS Well-Architected provides six useful pillars for reviewing production architectures: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.</p>
+<p>AWS Well-Architected+1</p>
+<h5 class="roadmap-h4"><strong>4.18 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Deploy a production-style application on AWS.</li><li>Design public and private network architectures.</li><li>Configure IAM and permissions securely.</li><li>Create high-availability architectures.</li><li>Configure load balancers and autoscaling.</li><li>Configure backups.</li><li>Monitor cloud infrastructure.</li><li>Investigate service failures.</li><li>Identify unnecessary infrastructure costs.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can design and operate an AWS environment without depending on someone else to configure every service.</div>
+</section>
+<section class="area area-5">
+<h4 id="sre-area-5" class="roadmap-h3"><strong>Area 5 — Infrastructure as Code and configuration management</strong></h4>
+<p class="weight">8% of our assessment</p>
+<p class="note">Priority: USE</p>
+<div class="callout goal"><strong>Main objective:</strong> Build, change and maintain infrastructure through version-controlled and repeatable configurations.</div>
+<p>An SRE should not manually create hundreds of servers, security rules and infrastructure components.</p>
+<p>Infrastructure should be reproducible.</p>
+<h5 class="roadmap-h4"><strong>4.19 Infrastructure as Code</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Declarative infrastructure.</li><li>Providers.</li><li>Resources.</li><li>Variables.</li><li>Outputs.</li><li>Data sources.</li><li>Modules.</li><li>Resource dependencies.</li><li>State management.</li><li>Remote backends.</li><li>State locking.</li><li>Drift detection.</li><li>Infrastructure planning.</li><li>Safe provisioning and destruction.</li></ul>
+<h5 class="roadmap-h4"><strong>4.20 Terraform</strong></h5>
+<p>Recommended primary IaC tool Technologies:</p>
+<ul class="cols"><li>Terraform.</li><li>HCL.</li><li>AWS provider.</li><li>Terraform Registry.</li><li>Remote state.</li><li>Terraform modules.</li></ul>
+<p>Important commands:</p>
+<pre><code>terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform destroy
+terraform state list
+terraform import</code></pre>
+<p>You must understand the difference between:</p>
+<ul><li>Desired infrastructure state.</li><li>Current infrastructure state.</li><li>Terraform state.</li><li>Planned infrastructure changes.</li><li>Actual infrastructure changes.</li></ul>
+<p>The standard workflow is Write → Plan → Apply. The plan must be inspected before applying potentially destructive changes.</p>
+<p>HashiCorp Developer</p>
+<h5 class="roadmap-h4"><strong>4.21 OpenTofu</strong></h5>
+<p>Recognize OpenTofu as an alternative.</p>
+<p>It shares the Terraform ecosystem and HCL configuration approach. The choice between Terraform and OpenTofu may be driven by licensing, organizational standards or the employer&#x27;s existing infrastructure.</p>
+<p>You should become proficient with one rather than maintaining two separate learning tracks.</p>
+<h5 class="roadmap-h4"><strong>4.22 Configuration management</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Ansible.</li><li>Playbooks.</li><li>Roles.</li><li>Inventory.</li><li>Templates.</li><li>Variables.</li><li>Idempotency.</li><li>Configuration drift.</li><li>Package installation.</li><li>Service configuration.</li><li>Server provisioning.</li></ul>
+<p>Other tools to recognize:</p>
+<ul><li>Chef.</li><li>Puppet.</li><li>Salt.</li></ul>
+<h5 class="roadmap-h4"><strong>4.23 Infrastructure automation tools</strong></h5>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Technology</th>
+<th>Priority</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Terraform</td><td>Use → Master</td><td>Infrastructure provisioning</td></tr>
+<tr><td>OpenTofu</td><td>Recognize / Use</td><td>IaC alternative</td></tr>
+<tr><td>Ansible</td><td>Use</td><td>Configuration management</td></tr>
+<tr><td>Packer</td><td>Recognize</td><td>Machine image creation</td></tr>
+<tr><td>AWS CloudFormation</td><td>Recognize</td><td>AWS-native IaC</td></tr>
+<tr><td>AWS CDK</td><td>Recognize</td><td>Infrastructure through programming</td></tr>
+<tr><td>Crossplane</td><td>Recognize</td><td>Cloud resources managed through Kubernetes</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.24 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Provision an AWS environment using Terraform.</li><li>Create reusable infrastructure modules.</li><li>Manage remote state.</li><li>Review Terraform plans.</li><li>Detect and correct configuration drift.</li><li>Deploy changes safely.</li><li>Automate Linux server configuration.</li><li>Recreate an environment from a repository.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can reproduce an infrastructure environment without relying on undocumented manual configuration.</div>
+</section>
+<section class="area area-6">
+<h4 id="sre-area-6" class="roadmap-h3"><strong>Area 6 — Containers and Kubernetes operations</strong></h4>
+<p class="weight">11% of our assessment</p>
+<p class="note">Priority: USE → MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Operate containerized applications and understand how orchestration systems maintain application availability.</div>
+<p>Kubernetes is particularly important because it manages workloads, networking, storage and application recovery.</p>
+<p>The CNCF research cited in our earlier career analysis showed strong production adoption of Kubernetes, including AI inference workloads. But SRE skills should not be restricted to Kubernetes: you must also understand the Linux, cloud and networking layers underneath it.</p>
+<h5 class="roadmap-h4"><strong>4.25 Docker and containerization</strong></h5>
+<p>Before Kubernetes, master Docker.</p>
+<p>You should understand:</p>
+<ul class="cols"><li>Containers versus virtual machines.</li><li>Images and layers.</li><li>Dockerfiles.</li><li>Multi-stage builds.</li><li>Container registries.</li><li>Container networking.</li><li>Volumes.</li><li>Resource limits.</li><li>Health checks.</li><li>Container security.</li><li>Image versioning.</li><li>Container lifecycle.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>Docker Engine.</li><li>Docker CLI.</li><li>Docker Compose.</li><li>Docker BuildKit.</li><li>Docker Hub.</li><li>Amazon ECR.</li><li>containerd.</li><li>Podman (alternative).</li></ul>
+<p>You should be able to investigate a container that:</p>
+<ul class="cols"><li>Cannot start.</li><li>Continuously restarts.</li><li>Runs out of memory.</li><li>Cannot connect to PostgreSQL.</li><li>Cannot access a required filesystem.</li><li>Has incorrect environment configuration.</li></ul>
+<h5 class="roadmap-h4"><strong>4.26 Kubernetes architecture</strong></h5>
+<p>Core technology You should understand the Kubernetes architecture, not merely memorize <code>kubectl</code> commands.</p>
+<p><a href="https://images.openai.com/static-rsc-4/7MwxSw-ddj5mc4UpcX6Qc32v82D8JQzUBYD8rxP1ZMajtsQT7xfuvHBLIqp25Zq2xL7YPQ5G0E5CFgqhWTZoTctXIqG7iaZdT1oIAOu9FzjSSm3BdY-f1tPLPpnTU_us3A7n0SIKRvRtGzprJb9z4dDApV34znktzpbDwwN9eHs?purpose=inline" target="_blank" rel="noopener noreferrer">Kubernetes Data Plane | StackState</a></p>
+<p><a href="https://www.stackstate.com/blog/kubernetes-architecture-part-3-data-plane-components/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">stackstate.com</a></p>
+<p class="lead"><strong>Control Plane</strong></p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr></thead><tbody>
+<tr><td>API Server</td><td>Main Kubernetes API</td></tr>
+<tr><td>etcd</td><td>Cluster state storage</td></tr>
+<tr><td>Scheduler</td><td>Assigns Pods to nodes</td></tr>
+<tr><td>Controller Manager</td><td>Reconciles desired state</td></tr>
+<tr><td>Cloud Controller Manager</td><td>Cloud infrastructure integration</td></tr>
+</tbody></table></div>
+<p class="lead"><strong>Worker Node</strong></p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr></thead><tbody>
+<tr><td>Kubelet</td><td>Manages Pods on a node</td></tr>
+<tr><td>Container Runtime</td><td>Runs containers</td></tr>
+<tr><td>Kube-proxy / Service dataplane</td><td>Implements Service networking, depending on cluster implementation</td></tr>
+<tr><td>CNI plugin</td><td>Container networking</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.27 Kubernetes resources</strong></h5>
+<p>You should understand these Kubernetes objects:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Resource</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Pod</td><td>Application workload</td></tr>
+<tr><td>Deployment</td><td>Stateless workload management</td></tr>
+<tr><td>StatefulSet</td><td>Stateful workload management</td></tr>
+<tr><td>DaemonSet</td><td>Workload on selected nodes</td></tr>
+<tr><td>Job</td><td>One-time execution</td></tr>
+<tr><td>CronJob</td><td>Scheduled execution</td></tr>
+<tr><td>Service</td><td>Stable network endpoint</td></tr>
+<tr><td>Ingress</td><td>HTTP/HTTPS routing through an ingress controller</td></tr>
+<tr><td>Gateway API</td><td>Modern Kubernetes traffic management</td></tr>
+<tr><td>ConfigMap</td><td>Application configuration</td></tr>
+<tr><td>Secret</td><td>Sensitive configuration</td></tr>
+<tr><td>PersistentVolume</td><td>Persistent storage</td></tr>
+<tr><td>PersistentVolumeClaim</td><td>Storage request</td></tr>
+<tr><td>StorageClass</td><td>Storage provisioning policy</td></tr>
+<tr><td>Namespace</td><td>Resource isolation</td></tr>
+<tr><td>ServiceAccount</td><td>Workload identity</td></tr>
+<tr><td>RBAC</td><td>Permissions</td></tr>
+<tr><td>NetworkPolicy</td><td>Network restrictions</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.28 Kubernetes scheduling and resource management</strong></h5>
+<p>You need to know:</p>
+<ul class="cols"><li>CPU requests and limits.</li><li>Memory requests and limits.</li><li>CPU throttling.</li><li>OOMKilled containers.</li><li>Pod scheduling.</li><li>Node affinity.</li><li>Taints and tolerations.</li><li>Horizontal Pod Autoscaler.</li><li>Cluster autoscaling.</li><li>PodDisruptionBudget.</li><li>ResourceQuota.</li><li>LimitRange.</li><li>PriorityClasses.</li></ul>
+<p>You should understand the difference between an application being unhealthy and the node running it being unhealthy.</p>
+<h5 class="roadmap-h4"><strong>4.29 Kubernetes networking</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Pod networking.</li><li>Services.</li><li>ClusterIP.</li><li>NodePort.</li><li>LoadBalancer.</li><li>DNS inside Kubernetes.</li><li>CoreDNS.</li><li>CNI plugins.</li><li>NetworkPolicies.</li><li>Ingress controllers.</li><li>Gateway API.</li><li>Service-to-service communication.</li></ul>
+<p>Technologies to recognize:</p>
+<ul class="cols"><li>Cilium.</li><li>Calico.</li><li>Flannel.</li><li>CoreDNS.</li><li>Envoy.</li><li>NGINX.</li></ul>
+<h5 class="roadmap-h4"><strong>4.30 Kubernetes storage</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Persistent Volumes.</li><li>Persistent Volume Claims.</li><li>StorageClasses.</li><li>CSI drivers.</li><li>Dynamic provisioning.</li><li>Volume attachment.</li><li>Storage failure.</li><li>Persistent data recovery.</li></ul>
+<p>Storage reliability is particularly important for stateful services such as PostgreSQL.</p>
+<h5 class="roadmap-h4"><strong>4.31 Kubernetes security</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>RBAC.</li><li>ServiceAccounts.</li><li>Pod Security Standards.</li><li>NetworkPolicies.</li><li>Secrets management.</li><li>Security contexts.</li><li>Container image security.</li><li>Admission controllers.</li><li>Resource restrictions.</li><li>Workload identity.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>Kyverno.</li><li>OPA Gatekeeper.</li><li>Trivy.</li><li>Falco.</li><li>cert-manager.</li><li>External Secrets Operator.</li></ul>
+<h5 class="roadmap-h4"><strong>4.32 Kubernetes management tools</strong></h5>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Priority</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td><code>kubectl</code></td><td>Master</td><td>Cluster management</td></tr>
+<tr><td>Helm</td><td>Use</td><td>Application packaging</td></tr>
+<tr><td>Kustomize</td><td>Use</td><td>Configuration customization</td></tr>
+<tr><td>kind</td><td>Use</td><td>Local Kubernetes</td></tr>
+<tr><td>minikube</td><td>Use</td><td>Local Kubernetes</td></tr>
+<tr><td>EKS</td><td>Use</td><td>Managed AWS Kubernetes</td></tr>
+<tr><td>Argo CD</td><td>Use</td><td>GitOps</td></tr>
+<tr><td>K9s</td><td>Recognize / Use</td><td>Terminal cluster management</td></tr>
+<tr><td>kubeadm</td><td>Recognize</td><td>Cluster bootstrap</td></tr>
+<tr><td>Cilium</td><td>Recognize</td><td>Networking and security</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.33 Kubernetes troubleshooting</strong></h5>
+<p>You should know how to investigate:</p>
+<ul class="cols"><li>Pods stuck in Pending.</li><li>CrashLoopBackOff.</li><li>ImagePullBackOff.</li><li>OOMKilled.</li><li>Failed readiness probes.</li><li>Failed liveness probes.</li><li>DNS resolution failures.</li><li>Service connectivity issues.</li><li>Node NotReady.</li><li>Disk pressure.</li><li>CPU pressure.</li><li>Persistent volume failures.</li><li>Failed deployments.</li></ul>
+<p>Useful commands:</p>
+<pre><code>kubectl get pods -A
+kubectl describe pod &lt;pod&gt;
+kubectl logs &lt;pod&gt;
+kubectl logs &lt;pod&gt; --previous
+kubectl get nodes
+kubectl describe node &lt;node&gt;
+kubectl get events -A
+kubectl get services -A
+kubectl get endpoints
+kubectl top nodes
+kubectl top pods
+kubectl rollout status deployment/&lt;name&gt;</code></pre>
+<h5 class="roadmap-h4"><strong>4.34 Production Kubernetes</strong></h5>
+<p>You must understand:</p>
+<ul class="cols"><li>Multi-node clusters.</li><li>High-availability control planes.</li><li>Worker node maintenance.</li><li>Cluster upgrades.</li><li>etcd backup and recovery.</li><li>Multi-zone deployments.</li><li>Pod availability.</li><li>Autoscaling.</li><li>Kubernetes monitoring.</li><li>Cluster networking.</li><li>Capacity allocation.</li></ul>
+<p>Kubernetes documentation explicitly separates a production-quality cluster from a learning cluster. Production operations need resilience, access control, adequate capacity, maintenance and recovery planning.</p>
+<p>Kubernetes+1</p>
+<div class="callout success"><strong>Definition of success:</strong> You can deploy and operate applications on Kubernetes, investigate cluster and workload failures, and understand the infrastructure required to keep workloads available.</div>
+</section>
+<section class="area area-1">
+<h4 id="sre-area-7" class="roadmap-h3"><strong>Area 7 — Observability, monitoring and alerting</strong></h4>
+<p class="weight">11% of our assessment</p>
+<p class="note">Priority: MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Make production systems observable, identify problems quickly and provide actionable information to engineers.</div>
+<p>This is one of the most important SRE specializations.</p>
+<h5 class="roadmap-h4"><strong>4.35 Monitoring versus observability</strong></h5>
+<p>Monitoring tells you whether a known condition is happening.</p>
+<p>Observability helps you investigate why an unknown condition is happening.</p>
+<p>You need both.</p>
+<h5 class="roadmap-h4"><strong>4.36 The four Golden Signals</strong></h5>
+<p>Google&#x27;s SRE framework identifies four essential signals for monitoring user-facing services.</p>
+<p>sre.google</p>
+<h4 class="roadmap-h3"><strong>The Four Golden Signals</strong></h4>
+<p class="lead"><strong>Latency</strong></p>
+<p>How long requests take to complete.</p>
+<p class="lead"><strong>Traffic</strong></p>
+<p>How much demand is placed on the service.</p>
+<p class="lead"><strong>Errors</strong></p>
+<p>How many requests fail.</p>
+<p class="lead"><strong>Saturation</strong></p>
+<p>How close a constrained resource is to capacity.</p>
+<h5 class="roadmap-h4"><strong>4.37 Metrics</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Counters.</li><li>Gauges.</li><li>Histograms.</li><li>Summary metrics.</li><li>Percentiles.</li><li>Metric labels.</li><li>Cardinality.</li><li>Aggregation.</li><li>Recording rules.</li></ul>
+<p>Important metrics:</p>
+<ul class="cols"><li>CPU usage.</li><li>Memory usage.</li><li>Disk utilization.</li><li>Network traffic.</li><li>HTTP request count.</li><li>Request latency.</li><li>Error rate.</li><li>Database connections.</li><li>Queue depth.</li><li>Cache hit ratio.</li><li>Kubernetes Pod restarts.</li><li>Node capacity.</li></ul>
+<h5 class="roadmap-h4"><strong>4.38 Prometheus</strong></h5>
+<p>MASTER Prometheus is a central technology in many cloud-native monitoring environments.</p>
+<p>You should learn:</p>
+<ul class="cols"><li>Prometheus architecture.</li><li>Scraping.</li><li>Service discovery.</li><li>Exporters.</li><li>PromQL.</li><li>Labels.</li><li>Histograms.</li><li>Recording rules.</li><li>Alerting rules.</li><li>Retention.</li><li>Federation.</li><li>Remote write.</li><li>High availability.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>Prometheus server.</li><li>PromQL.</li><li>Node Exporter.</li><li>Blackbox Exporter.</li><li>Alertmanager.</li><li><code>promtool</code>.</li></ul>
+<p>Prometheus supports recording rules and alerting rules, while Alertmanager groups, routes, deduplicates, silences and inhibits notifications.</p>
+<p>Prometheus+2</p>
+<h5 class="roadmap-h4"><strong>4.39 Grafana</strong></h5>
+<p>MASTER Understand:</p>
+<ul class="cols"><li>Dashboards.</li><li>Panels.</li><li>Data sources.</li><li>Variables.</li><li>Alert rules.</li><li>Dashboard templating.</li><li>Provisioning.</li><li>Access control.</li><li>Dashboard as Code.</li></ul>
+<p>You should be able to create dashboards for:</p>
+<ul class="cols"><li>Application health.</li><li>Infrastructure health.</li><li>Kubernetes clusters.</li><li>Database performance.</li><li>Networking.</li><li>SLO compliance.</li><li>Error budget consumption.</li></ul>
+<h5 class="roadmap-h4"><strong>4.40 OpenTelemetry</strong></h5>
+<p>MASTER OpenTelemetry is a vendor-neutral observability framework.</p>
+<p>You should understand its components:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>API</td><td>Instrumentation interface</td></tr>
+<tr><td>SDK</td><td>Telemetry generation and processing</td></tr>
+<tr><td>Collector</td><td>Receives and exports telemetry</td></tr>
+<tr><td>Instrumentation</td><td>Adds telemetry to applications</td></tr>
+<tr><td>Semantic Conventions</td><td>Standardized attribute naming</td></tr>
+<tr><td>Context Propagation</td><td>Connects telemetry across services</td></tr>
+</tbody></table></div>
+<p>The three primary signals are:</p>
+<ul><li>Metrics.</li><li>Logs.</li><li>Traces.</li></ul>
+<p>Profiles are another important signal for understanding application performance.</p>
+<p>The OpenTelemetry Collector can receive, process and export telemetry through configurable pipelines.</p>
+<p>OpenTelemetry+2</p>
+<h5 class="roadmap-h4"><strong>4.41 Distributed tracing</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Trace IDs.</li><li>Span IDs.</li><li>Parent-child spans.</li><li>Trace propagation.</li><li>Sampling.</li><li>Span attributes.</li><li>Service maps.</li><li>Cross-service latency.</li></ul>
+<p>Example:</p>
+<p>A customer submits a request.</p>
+<p>The request travels through:</p>
+<ol><li>API Gateway.</li><li>PHP or Go backend.</li><li>Redis.</li><li>PostgreSQL.</li><li>External payment provider.</li></ol>
+<p>A distributed trace should help identify which component is responsible for most of the latency.</p>
+<h5 class="roadmap-h4"><strong>4.42 Logging</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Structured logging.</li><li>JSON logs.</li><li>Log levels.</li><li>Log rotation.</li><li>Log retention.</li><li>Centralized logging.</li><li>Correlation IDs.</li><li>Trace IDs.</li><li>Sensitive data filtering.</li><li>Log aggregation.</li></ul>
+<p>Technologies:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Loki</td><td>Log aggregation</td></tr>
+<tr><td>Elasticsearch</td><td>Search and log storage</td></tr>
+<tr><td>OpenSearch</td><td>Search and analytics</td></tr>
+<tr><td>Fluent Bit</td><td>Log collection</td></tr>
+<tr><td>Fluentd</td><td>Log aggregation</td></tr>
+<tr><td>Grafana Alloy</td><td>Telemetry collection</td></tr>
+<tr><td>Vector</td><td>Log and telemetry processing</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.43 Observability platforms</strong></h5>
+<p>Understand the following alternatives:</p>
+<ul class="cols"><li>Datadog.</li><li>New Relic.</li><li>Dynatrace.</li><li>Splunk.</li><li>Elastic Observability.</li><li>Grafana Cloud.</li><li>Honeycomb.</li></ul>
+<p>You do not need to master all of them. Understand their concepts and become proficient with one open-source stack.</p>
+<h5 class="roadmap-h4"><strong>4.44 Alerting engineering</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Alert conditions.</li><li>Threshold-based alerts.</li><li>Anomaly detection.</li><li>SLO-based alerting.</li><li>Error-budget burn-rate alerts.</li><li>Multi-window alerting.</li><li>Alert deduplication.</li><li>Alert grouping.</li><li>Alert routing.</li><li>Alert fatigue.</li><li>Escalation policies.</li></ul>
+<p>An important principle: An alert should normally require a meaningful human response. A dashboard notification is not automatically an incident.</p>
+<h5 class="roadmap-h4"><strong>4.45 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Instrument an application with OpenTelemetry.</li><li>Collect metrics using Prometheus.</li><li>Build Grafana dashboards.</li><li>Aggregate application and infrastructure logs.</li><li>Trace requests across multiple services.</li><li>Create actionable alerts.</li><li>Identify the source of production problems.</li><li>Monitor SLO compliance.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can answer what happened, where it happened, when it happened and how it affected users using production telemetry.</div>
+</section>
+<section class="area area-2">
+<h4 id="sre-area-8" class="roadmap-h3"><strong>Area 8 — Incident response and problem management</strong></h4>
+<p class="weight">9% of our assessment</p>
+<p class="note">Priority: USE → MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Respond to production incidents, minimize customer impact, coordinate recovery and prevent recurring failures.</div>
+<p>An SRE must be comfortable investigating real production failures.</p>
+<p>This is not just a technical activity. Incident management also involves coordination, communication, prioritization and decision-making under pressure.</p>
+<h5 class="roadmap-h4"><strong>4.46 Incident management fundamentals</strong></h5>
+<p>You should understand:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Concept</th>
+<th>What you need to know</th>
+</tr></thead><tbody>
+<tr><td>Incident</td><td>An event affecting service reliability</td></tr>
+<tr><td>Severity</td><td>How serious the incident is</td></tr>
+<tr><td>Priority</td><td>How urgently it requires action</td></tr>
+<tr><td>Escalation</td><td>Involving additional people or teams</td></tr>
+<tr><td>Mitigation</td><td>Reducing immediate impact</td></tr>
+<tr><td>Recovery</td><td>Restoring service</td></tr>
+<tr><td>Root cause analysis</td><td>Understanding contributing technical and organizational conditions</td></tr>
+<tr><td>Postmortem</td><td>Documenting and learning from the incident</td></tr>
+<tr><td>Corrective action</td><td>Preventing similar failures</td></tr>
+</tbody></table></div>
+<p>Understand incident severity levels such as:</p>
+<ul><li>SEV-1: Critical service outage.</li><li>SEV-2: Major degradation.</li><li>SEV-3: Limited impact.</li></ul>
+<p>The exact definitions must be agreed upon within each company.</p>
+<h5 class="roadmap-h4"><strong>4.47 Incident response process</strong></h5>
+<p>You should understand the complete incident lifecycle.</p>
+<p class="lead"><strong>1</strong></p>
+<p class="lead"><strong>Detection</strong></p>
+<p>An alert or customer report identifies a problem.</p>
+<p class="lead"><strong>2</strong></p>
+<p class="lead"><strong>Triage</strong></p>
+<p>Determine severity, impact and affected services.</p>
+<p class="lead"><strong>3</strong></p>
+<p class="lead"><strong>Incident declaration</strong></p>
+<p>Activate the appropriate response process.</p>
+<p class="lead"><strong>4</strong></p>
+<p class="lead"><strong>Mitigation</strong></p>
+<p>Reduce customer impact and stabilize the system.</p>
+<p class="lead"><strong>5</strong></p>
+<p class="lead"><strong>Recovery</strong></p>
+<p>Restore normal operation and validate the service.</p>
+<p class="lead"><strong>6</strong></p>
+<p class="lead"><strong>Postmortem</strong></p>
+<p>Analyze what happened and why.</p>
+<p class="lead"><strong>7</strong></p>
+<p class="lead"><strong>Corrective actions</strong></p>
+<p>Implement and verify long-term improvements.</p>
+<h5 class="roadmap-h4"><strong>4.48 Incident command</strong></h5>
+<p>You should understand the responsibilities of different participants during a large incident.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr></thead><tbody>
+<tr><td>Incident Commander</td><td>Coordinates the response</td></tr>
+<tr><td>Operations Lead</td><td>Directs technical investigation and mitigation</td></tr>
+<tr><td>Communications Lead</td><td>Updates stakeholders and customers</td></tr>
+<tr><td>Scribe</td><td>Maintains the event timeline</td></tr>
+<tr><td>Subject Matter Experts</td><td>Investigate specific technical areas</td></tr>
+</tbody></table></div>
+<p>The Incident Commander should not attempt to personally solve every technical problem.</p>
+<p>Google&#x27;s incident-management model specifically separates coordination, operational mitigation and communication responsibilities.</p>
+<p>Root Cause Analysis for Probing Incident+1</p>
+<h5 class="roadmap-h4"><strong>4.49 On-call engineering</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>On-call rotations.</li><li>Primary and secondary responders.</li><li>Alert escalation.</li><li>Handoffs.</li><li>Incident severity.</li><li>Response expectations.</li><li>Runbooks.</li><li>After-hours support.</li><li>Incident documentation.</li></ul>
+<p>You should also understand how to operate a healthy on-call process.</p>
+<p>This includes reasonable rotation sizes, alert quality, escalation paths, handoffs and protection against excessive operational interruptions.</p>
+<h5 class="roadmap-h4"><strong>4.50 Troubleshooting and root cause analysis</strong></h5>
+<p>You need systematic troubleshooting skills.</p>
+<p>Common scenarios:</p>
+<ul class="cols"><li>Application returns HTTP 500.</li><li>CPU suddenly reaches 100%.</li><li>Database connections are exhausted.</li><li>Redis becomes unavailable.</li><li>Kubernetes Pods keep restarting.</li><li>A queue has increasing consumer lag.</li><li>DNS stops resolving.</li><li>TLS certificates expire.</li><li>A deployment causes latency to increase.</li><li>One region becomes unavailable.</li></ul>
+<p>Learn:</p>
+<ul class="cols"><li>Five Whys as an investigation technique.</li><li>Fault-tree analysis.</li><li>Timeline reconstruction.</li><li>Dependency analysis.</li><li>Log and trace correlation.</li><li>Change analysis.</li><li>Blameless incident reviews.</li></ul>
+<p>A postmortem should identify the conditions that allowed the incident to occur and the improvements necessary to reduce its recurrence.</p>
+<h5 class="roadmap-h4"><strong>4.51 Incident management tools</strong></h5>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Priority</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>PagerDuty</td><td>Use</td><td>Alerting and on-call</td></tr>
+<tr><td>incident.io</td><td>Use</td><td>Incident management</td></tr>
+<tr><td>Rootly</td><td>Recognize</td><td>Incident workflows</td></tr>
+<tr><td>Jira Service Management</td><td>Recognize / Use</td><td>Incident tracking</td></tr>
+<tr><td>Slack / Microsoft Teams</td><td>Use</td><td>Incident communication</td></tr>
+<tr><td>Grafana Alerting</td><td>Master</td><td>Monitoring notifications</td></tr>
+<tr><td>Prometheus Alertmanager</td><td>Master</td><td>Alert routing</td></tr>
+<tr><td>Confluence / Markdown</td><td>Use</td><td>Incident documentation</td></tr>
+</tbody></table></div>
+<h5 class="roadmap-h4"><strong>4.52 Chaos engineering and game days</strong></h5>
+<p>You should understand the concept of deliberately introducing failures to test resilience.</p>
+<p>Examples:</p>
+<ul class="cols"><li>Terminate an application instance.</li><li>Stop a database connection.</li><li>Block network communication.</li><li>Increase latency.</li><li>Kill a Kubernetes Pod.</li><li>Fill disk capacity in a controlled environment.</li><li>Simulate an availability-zone failure.</li></ul>
+<p>Tools to recognize:</p>
+<ul><li>Chaos Mesh.</li><li>LitmusChaos.</li><li>AWS Fault Injection Service.</li><li>Toxiproxy.</li></ul>
+<p>You do not need to become an expert in all chaos platforms.</p>
+<p>You should know how to formulate a hypothesis, inject a controlled failure, observe the system and record what you learned.</p>
+<h5 class="roadmap-h4"><strong>4.53 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Participate in an on-call rotation.</li><li>Investigate and classify an incident.</li><li>Identify affected components.</li><li>Mitigate an outage safely.</li><li>Communicate technical status.</li><li>Lead an incident simulation.</li><li>Write a blameless postmortem.</li><li>Track corrective actions to completion.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can manage a production incident systematically, minimize its impact and use the experience to improve system reliability.</div>
+</section>
+<section class="area area-3">
+<h4 id="sre-area-9" class="roadmap-h3"><strong>Area 9 — Automation and SRE software engineering</strong></h4>
+<p class="weight">8% of our assessment</p>
+<p class="note">Priority: MASTER in one language</p>
+<div class="callout goal"><strong>Main objective:</strong> Use software engineering to eliminate repetitive operations, improve reliability and build tools for operating systems at scale.</div>
+<p>This is what separates a software-oriented SRE from someone who mainly performs manual infrastructure operations.</p>
+<h5 class="roadmap-h4"><strong>4.54 Programming languages</strong></h5>
+<p>I recommend the following language priorities.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Language</th>
+<th>Priority</th>
+<th>Why</th>
+</tr></thead><tbody>
+<tr><td>Go</td><td>Master / Use</td><td>Infrastructure tools, automation and Kubernetes ecosystem</td></tr>
+<tr><td>Python</td><td>Master / Use</td><td>Automation, APIs and operational scripts</td></tr>
+<tr><td>Bash</td><td>Master</td><td>Linux administration and shell automation</td></tr>
+<tr><td>PHP</td><td>Recognize / retain</td><td>Your existing application engineering expertise</td></tr>
+<tr><td>Java</td><td>Recognize</td><td>Enterprise operational environments</td></tr>
+<tr><td>Rust</td><td>Recognize</td><td>Performance-sensitive systems tools</td></tr>
+</tbody></table></div>
+<p>You do not need to become an expert in every language.</p>
+<p>For your direction, I recommend Go and Python alongside your existing PHP knowledge.</p>
+<p class="lead"><strong>Go</strong></p>
+<p>Understand:</p>
+<ul class="cols"><li>Goroutines.</li><li>Channels.</li><li>Context cancellation.</li><li>Concurrency.</li><li>Synchronization.</li><li>Error handling.</li><li>HTTP clients and servers.</li><li>REST APIs.</li><li>CLI applications.</li><li>Profiling.</li><li>Testing.</li></ul>
+<p>Useful packages and tools:</p>
+<ul class="cols"><li>Go standard library.</li><li><code>net/http</code>.</li><li>Cobra.</li><li><code>pgx</code>.</li><li><code>prometheus/client_golang</code>.</li><li><code>client-go</code>.</li><li><code>controller-runtime</code>.</li><li><code>pprof</code>.</li><li><code>golangci-lint</code>.</li></ul>
+<p class="lead"><strong>Python</strong></p>
+<p>Understand:</p>
+<ul class="cols"><li>Scripting.</li><li>File and process management.</li><li>Subprocesses.</li><li>HTTP clients.</li><li>APIs.</li><li>JSON/YAML.</li><li>Concurrency.</li><li>Logging.</li><li>Testing.</li><li>Automation.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>Python.</li><li><code>requests</code> / <code>httpx</code>.</li><li><code>boto3</code>.</li><li><code>pytest</code>.</li><li>FastAPI.</li><li>Pydantic.</li></ul>
+<p class="lead"><strong>Bash</strong></p>
+<p>Understand:</p>
+<ul class="cols"><li>Shell scripting.</li><li>Variables.</li><li>Functions.</li><li>Pipes.</li><li>Redirection.</li><li>Exit codes.</li><li>Signals.</li><li>Process management.</li><li>Cron jobs.</li><li>Error handling.</li><li>Shell safety.</li></ul>
+<h5 class="roadmap-h4"><strong>4.55 SRE automation examples</strong></h5>
+<p>You should eventually be able to write programs that:</p>
+<ul class="cols"><li>Check service health.</li><li>Validate infrastructure configuration.</li><li>Automatically collect diagnostic information.</li><li>Detect resource exhaustion.</li><li>Rotate or validate certificates.</li><li>Verify backups.</li><li>Inspect Kubernetes resources.</li><li>Automate recovery procedures.</li><li>Identify unused infrastructure.</li><li>Detect abnormal traffic patterns.</li></ul>
+<p>Automation must include safeguards. A script with production administrator permissions can cause an outage just as easily as a human operator.</p>
+<p>Google&#x27;s SRE guidance emphasizes defensive automation, validation and safe fallbacks when automated actions encounter unexpected conditions.</p>
+<p>Operational Efficiency: Eliminating Toil</p>
+<h5 class="roadmap-h4"><strong>4.56 CI/CD and deployment automation</strong></h5>
+<p>Understand the complete release process.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Technology</th>
+<th>Priority</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>GitHub Actions</td><td>Master</td><td>CI/CD automation</td></tr>
+<tr><td>GitLab CI/CD</td><td>Master / existing alternative</td><td>CI/CD</td></tr>
+<tr><td>Jenkins</td><td>Use / recognize</td><td>Automation</td></tr>
+<tr><td>Argo CD</td><td>Use</td><td>Kubernetes GitOps</td></tr>
+<tr><td>Argo Rollouts</td><td>Use</td><td>Progressive delivery</td></tr>
+<tr><td>Helm</td><td>Use</td><td>Application packaging</td></tr>
+<tr><td>Terraform</td><td>Use</td><td>Infrastructure provisioning</td></tr>
+<tr><td>Ansible</td><td>Use</td><td>Configuration automation</td></tr>
+</tbody></table></div>
+<p>You should know:</p>
+<ul class="cols"><li>Build pipelines.</li><li>Automated testing.</li><li>Infrastructure deployment.</li><li>Container image publishing.</li><li>Artifact management.</li><li>Deployment strategies.</li><li>Rollbacks.</li><li>Configuration management.</li><li>Secret management.</li><li>Pipeline permissions.</li></ul>
+<h5 class="roadmap-h4"><strong>4.57 GitOps</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Desired state.</li><li>Reconciliation.</li><li>Git as a source of truth.</li><li>Configuration drift.</li><li>Pull-based deployment.</li><li>Automated synchronization.</li><li>Deployment history.</li><li>Rollback.</li></ul>
+<p>Tools:</p>
+<ul><li>Argo CD.</li><li>Flux.</li></ul>
+<h5 class="roadmap-h4"><strong>4.58 Release engineering</strong></h5>
+<p>You should understand the differences between:</p>
+<ul class="cols"><li>Rolling deployments.</li><li>Blue-green deployments.</li><li>Canary deployments.</li><li>Feature flags.</li><li>Progressive delivery.</li><li>Automated rollback.</li></ul>
+<p>A canary release exposes a change to a small portion of production traffic before gradually increasing the rollout. Google describes this as a way to identify defects while limiting the user impact.</p>
+<p>Canary Release: Deployment Safety and Efficiency</p>
+<h5 class="roadmap-h4"><strong>4.59 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Write an operational script using Go or Python.</li><li>Build a small infrastructure CLI.</li><li>Automate a repetitive manual procedure.</li><li>Create and maintain a CI/CD pipeline.</li><li>Provision infrastructure automatically.</li><li>Implement GitOps deployment.</li><li>Build a safe rollback mechanism.</li><li>Test and document automation.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can solve recurring operational problems by engineering reliable tools rather than repeatedly doing manual work.</div>
+</section>
+<section class="area area-4">
+<h4 id="sre-area-10" class="roadmap-h3"><strong>Area 10 — Performance, capacity, resilience and disaster recovery</strong></h4>
+<p class="weight">7% of our assessment</p>
+<p class="note">Priority: USE → MASTER</p>
+<div class="callout goal"><strong>Main objective:</strong> Ensure that infrastructure can handle current and future demand, survive failures and recover within agreed business requirements.</div>
+<h5 class="roadmap-h4"><strong>4.60 Performance engineering</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Latency.</li><li>Throughput.</li><li>Concurrency.</li><li>CPU saturation.</li><li>Memory pressure.</li><li>Disk I/O.</li><li>Network throughput.</li><li>Database performance.</li><li>Queue processing time.</li><li>Connection pool exhaustion.</li><li>Application profiling.</li></ul>
+<p>Understand latency percentiles:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Percentile</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr><td>p50</td><td>Median request latency</td></tr>
+<tr><td>p90</td><td>90% of requests are at or below this value</td></tr>
+<tr><td>p95</td><td>95% of requests are at or below this value</td></tr>
+<tr><td>p99</td><td>99% of requests are at or below this value</td></tr>
+</tbody></table></div>
+<p>You should understand why average latency alone is insufficient for investigating performance issues.</p>
+<h5 class="roadmap-h4"><strong>4.61 Load and stress testing</strong></h5>
+<p>You should know the differences:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Test</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>Load testing</td><td>Test expected traffic</td></tr>
+<tr><td>Stress testing</td><td>Test beyond normal traffic</td></tr>
+<tr><td>Spike testing</td><td>Test sudden traffic increases</td></tr>
+<tr><td>Soak testing</td><td>Test prolonged traffic</td></tr>
+<tr><td>Scalability testing</td><td>Evaluate behavior as resources increase</td></tr>
+</tbody></table></div>
+<p>Tools:</p>
+<ul class="cols"><li>k6.</li><li>Locust.</li><li>JMeter.</li><li>Gatling.</li><li>Prometheus.</li><li>Grafana.</li></ul>
+<h5 class="roadmap-h4"><strong>4.62 Capacity planning</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Current resource utilization.</li><li>Traffic forecasting.</li><li>Organic and event-driven demand.</li><li>Resource headroom.</li><li>Scaling limits.</li><li>Storage growth.</li><li>Database capacity.</li><li>Network capacity.</li><li>Autoscaling.</li><li>Hardware and cloud quotas.</li></ul>
+<p>You should be able to estimate what will happen when demand increases by 2x, 5x or 10x.</p>
+<p>Google&#x27;s SRE guidance treats capacity planning as a proactive process that combines demand forecasting, sufficient capacity and redundancy.</p>
+<p>IT Service Management: Automate Operations+1</p>
+<h5 class="roadmap-h4"><strong>4.63 Resilience engineering</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Redundancy.</li><li>Active-active architecture.</li><li>Active-passive architecture.</li><li>Multi-AZ deployment.</li><li>Multi-region deployment.</li><li>Health checks.</li><li>Automatic failover.</li><li>Circuit breakers.</li><li>Bulkheads.</li><li>Retry with backoff and jitter.</li><li>Load shedding.</li><li>Graceful degradation.</li><li>Failure isolation.</li><li>Dependency management.</li></ul>
+<p>An important concept is cascading failure.</p>
+<p>For example:</p>
+<p class="lead"><strong>Cascading failure scenario</strong></p>
+<p>Database becomes overloaded</p>
+<p>API requests wait for database connections</p>
+<p>Application workers become exhausted</p>
+<p>Entire application becomes unavailable</p>
+<p>You should understand how to prevent and control this through:</p>
+<ul class="cols"><li>Connection limits.</li><li>Timeouts.</li><li>Circuit breakers.</li><li>Load shedding.</li><li>Graceful degradation.</li><li>Queue limits.</li><li>Appropriate retry policies.</li></ul>
+<p>Google&#x27;s production reliability guidance explicitly warns that retries can amplify failures and contribute to cascading outages.</p>
+<p>sre.google+1</p>
+<h5 class="roadmap-h4"><strong>4.64 Disaster recovery</strong></h5>
+<p>You should understand:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr><td>Backup</td><td>A recoverable copy of data</td></tr>
+<tr><td>Restore</td><td>Recover data from backup</td></tr>
+<tr><td>Replication</td><td>Maintain copies of data</td></tr>
+<tr><td>Failover</td><td>Switch to another available resource</td></tr>
+<tr><td>RTO</td><td>Maximum acceptable recovery time</td></tr>
+<tr><td>RPO</td><td>Maximum acceptable data loss measured in time</td></tr>
+<tr><td>DR</td><td>Disaster recovery</td></tr>
+</tbody></table></div>
+<p>Example:</p>
+<ul><li>RTO: 1 hour.</li><li>RPO: 15 minutes.</li></ul>
+<p>This means the recovery target is to restore the system within one hour, with no more than 15 minutes of data loss.</p>
+<p>You need to understand backup schedules, retention, restoration testing, recovery procedures and disaster simulations.</p>
+<p>AWS distinguishes normal availability from disaster recovery and treats RTO and RPO as business-defined recovery objectives.</p>
+<p>Reliability Pillar+1</p>
+<h5 class="roadmap-h4"><strong>4.65 Disaster recovery tools</strong></h5>
+<ul class="cols"><li>AWS Backup.</li><li>S3 Versioning.</li><li>S3 Replication.</li><li>RDS automated backups.</li><li>Database snapshots.</li><li>PostgreSQL Point-in-Time Recovery.</li><li>EBS snapshots.</li><li>Terraform.</li><li>Cross-region infrastructure provisioning.</li></ul>
+<h5 class="roadmap-h4"><strong>4.66 Chaos engineering</strong></h5>
+<p>You should recognize:</p>
+<ul><li>Chaos Mesh.</li><li>LitmusChaos.</li><li>AWS Fault Injection Service.</li><li>Toxiproxy.</li></ul>
+<p>The objective is to validate assumptions about failure recovery, not simply break infrastructure for the sake of it.</p>
+<h5 class="roadmap-h4"><strong>4.67 Abilities you must demonstrate</strong></h5>
+<p>You should be able to:</p>
+<ul class="cols"><li>Perform load tests.</li><li>Identify infrastructure bottlenecks.</li><li>Produce a capacity estimate.</li><li>Design redundancy.</li><li>Demonstrate graceful degradation.</li><li>Define RTO and RPO.</li><li>Restore a database from backup.</li><li>Perform a disaster recovery exercise.</li><li>Explain the consequences of component failures.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can demonstrate how a system behaves under load and recover from failures according to defined objectives.</div>
+</section>
+<section class="area area-5">
+<h4 id="sre-area-11" class="roadmap-h3"><strong>Area 11 — Security, governance and cost management</strong></h4>
+<p class="weight">5% of our assessment</p>
+<p class="note">Priority: USE</p>
+<div class="callout goal"><strong>Main objective:</strong> Operate infrastructure securely, control access and ensure that reliability improvements are economically sustainable.</div>
+<p>Security and cost are not exclusively the responsibility of security or finance teams. SRE needs to understand both because they influence production architecture.</p>
+<h5 class="roadmap-h4"><strong>4.68 Infrastructure security</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Least privilege.</li><li>Identity and access management.</li><li>Role-based access control.</li><li>Workload identities.</li><li>Network security.</li><li>Encryption at rest.</li><li>Encryption in transit.</li><li>Secrets management.</li><li>Certificate management.</li><li>Security patching.</li><li>Vulnerability management.</li><li>Audit logging.</li><li>Access reviews.</li></ul>
+<h5 class="roadmap-h4"><strong>4.69 Identity and access management</strong></h5>
+<p>Technologies:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Technology</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>AWS IAM</td><td>AWS permissions</td></tr>
+<tr><td>OIDC</td><td>Workload identity federation</td></tr>
+<tr><td>AWS STS</td><td>Temporary credentials</td></tr>
+<tr><td>AWS IAM Roles for Service Accounts</td><td>Kubernetes workload identity on EKS</td></tr>
+<tr><td>Kubernetes RBAC</td><td>Kubernetes permissions</td></tr>
+<tr><td>Keycloak</td><td>Identity management</td></tr>
+<tr><td>SPIFFE / SPIRE</td><td>Workload identity infrastructure</td></tr>
+<tr><td>OPA</td><td>Policy enforcement</td></tr>
+</tbody></table></div>
+<p>You should be comfortable explaining why applications and automation should use temporary credentials and limited permissions instead of permanent administrator credentials.</p>
+<h5 class="roadmap-h4"><strong>4.70 Secrets management</strong></h5>
+<p>Understand:</p>
+<ul class="cols"><li>Secret storage.</li><li>Secret rotation.</li><li>Encryption.</li><li>Access control.</li><li>Secret distribution.</li><li>Credential expiration.</li><li>Avoiding secrets in logs and Git repositories.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>AWS Secrets Manager.</li><li>AWS Systems Manager Parameter Store.</li><li>AWS KMS.</li><li>HashiCorp Vault.</li><li>OpenBao.</li><li>SOPS.</li><li>External Secrets Operator.</li></ul>
+<h5 class="roadmap-h4"><strong>4.71 Infrastructure and container security</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Container image vulnerabilities.</li><li>Base image security.</li><li>Image scanning.</li><li>Infrastructure configuration scanning.</li><li>Kubernetes security.</li><li>NetworkPolicies.</li><li>Admission policies.</li><li>Supply-chain security.</li><li>SBOM.</li><li>Artifact signing.</li></ul>
+<p>Tools:</p>
+<ul class="cols"><li>Trivy.</li><li>Grype.</li><li>Checkov.</li><li>Semgrep.</li><li>Cosign.</li><li>Falco.</li><li>Kyverno.</li><li>OPA Gatekeeper.</li></ul>
+<h5 class="roadmap-h4"><strong>4.72 Cloud cost management / FinOps</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Compute costs.</li><li>Storage costs.</li><li>Network transfer costs.</li><li>Database costs.</li><li>Autoscaling costs.</li><li>Reserved capacity.</li><li>Savings Plans.</li><li>Resource tagging.</li><li>Budget alerts.</li><li>Cost allocation.</li><li>Cost per request.</li><li>Cost per customer or tenant.</li><li>Idle resource detection.</li></ul>
+<p>AWS tools:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>AWS Cost Explorer</td><td>Analyze expenditure</td></tr>
+<tr><td>AWS Budgets</td><td>Set cost limits and alerts</td></tr>
+<tr><td>AWS Cost and Usage Reports</td><td>Detailed billing data</td></tr>
+<tr><td>Compute Optimizer</td><td>Resource recommendations</td></tr>
+<tr><td>Trusted Advisor</td><td>Infrastructure recommendations</td></tr>
+<tr><td>CloudWatch</td><td>Monitor resource utilization</td></tr>
+</tbody></table></div>
+<p>For Kubernetes, also recognize:</p>
+<ul><li>OpenCost.</li><li>Kubecost.</li></ul>
+<h5 class="roadmap-h4"><strong>4.73 Governance and operational standards</strong></h5>
+<p>You should understand:</p>
+<ul class="cols"><li>Change management.</li><li>Infrastructure policies.</li><li>Access reviews.</li><li>Configuration standards.</li><li>Audit trails.</li><li>Security compliance.</li><li>Operational readiness reviews.</li><li>Production access procedures.</li></ul>
+<div class="callout success"><strong>Definition of success:</strong> You can operate an infrastructure environment with appropriate access controls, security practices and cost visibility.</div>
+</section>
+<h3 id="sre-r5" class="roadmap-h2"><strong>5. Recommended SRE technology stack</strong></h3>
+<p>Now we have identified the 11 competencies.</p>
+<p>Let&#x27;s consolidate them into one practical technology stack.</p>
+<p>I don&#x27;t recommend learning every product mentioned in this roadmap. Instead, I would establish one consistent default stack that supports your transition from backend engineering to SRE.</p>
+<h4 class="roadmap-h3"><strong>Your recommended SRE stack</strong></h4>
+<p>One primary technology per major responsibility, with alternatives where appropriate.</p>
+<p class="lead"><strong>Operating systems</strong></p>
+<p>Linux / Ubuntu Server RHEL fundamentals</p>
+<p class="lead"><strong>Programming and automation</strong></p>
+<p>Go Python Bash</p>
+<p class="lead"><strong>Networking</strong></p>
+<p>TCP/IP DNS TLS NGINX HAProxy Envoy</p>
+<p class="lead"><strong>Cloud infrastructure</strong></p>
+<p>AWS Azure GCP</p>
+<p class="lead"><strong>Infrastructure as Code</strong></p>
+<p>Terraform OpenTofu Ansible</p>
+<p class="lead"><strong>Containers and orchestration</strong></p>
+<p>Docker Kubernetes Helm Kustomize EKS</p>
+<p class="lead"><strong>CI/CD and GitOps</strong></p>
+<p>GitHub Actions GitLab CI Argo CD</p>
+<p class="lead"><strong>Observability</strong></p>
+<p>OpenTelemetry Prometheus Grafana Loki Tempo</p>
+<p class="lead"><strong>Incident management</strong></p>
+<p>PagerDuty incident.io Rootly</p>
+<p class="lead"><strong>Performance and resilience</strong></p>
+<p>k6 Linux perf bpftrace AWS Fault Injection Service</p>
+<p class="lead"><strong>Security and governance</strong></p>
+<p>IAM / OIDC Trivy OPA Vault</p>
+<h3 id="sre-r6" class="roadmap-h2"><strong>6. How deeply should you learn each technology?</strong></h3>
+<p>We should use the same three levels from our Senior Backend roadmap.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr><td>MASTER</td><td>Deep knowledge, troubleshooting and production-level capabilities</td><td>Linux, Prometheus, Grafana, networking</td></tr>
+<tr><td>USE</td><td>Independent configuration, operation and troubleshooting</td><td>AWS, Terraform, Kubernetes, Ansible</td></tr>
+<tr><td>RECOGNIZE</td><td>Understand purpose, trade-offs and alternatives</td><td>GCP, Azure, Crossplane, chaos platforms</td></tr>
+</tbody></table></div>
+<p>One important qualification: these are our learning priorities. Actual job requirements vary.</p>
+<p>For example, a product SRE role might require more application performance and service-level expertise, whereas an infrastructure SRE role might demand deeper Linux, networking, Kubernetes and cloud architecture.</p>
+<p>The GitLab and Dropbox frameworks both support the idea of broad systems knowledge combined with deeper expertise in selected areas.</p>
+<p>The GitLab Handbook+1</p>
+<h5 class="roadmap-h4"><strong>My recommended areas for deep expertise</strong></h5>
+<p>For your intended career progression, I would select two major specializations:</p>
+<p>Deep specialization 1 <strong>Production Reliability and Observability</strong></p>
+<p>SLOs, error budgets, Prometheus, Grafana, OpenTelemetry, distributed tracing, incident investigation and reliability improvements.</p>
+<p>Deep specialization 2 <strong>Cloud Infrastructure and Kubernetes Operations</strong></p>
+<p>AWS, Linux, networking, Terraform, Docker, Kubernetes, EKS, infrastructure troubleshooting and disaster recovery.</p>
+<p>The other areas remain important, but these two combinations provide a coherent technical identity.</p>
+<h3 id="sre-r7" class="roadmap-h2"><strong>7. Certifications that support the SRE career</strong></h3>
+<p>Certifications are useful for demonstrating structured knowledge, but they cannot replace hands-on production experience.</p>
+<p>I would consider three certifications.</p>
+<p><a href="https://images.openai.com/static-rsc-4/ucihHtdCQM4ghV87aa4Y7Fu-RLqnwhM-HqR7950kq34rX3oXZj6TFRtnlfxSpfbUEwRfaydN8q4Z_sRoyCsmwHp5DQAAc9Sd0Jz2Q0lRHs3O8yPb38u_qFo4WeqiaHT7EKF55DixKBMFtVtE3caFjQ36rjY33wr_S2---GBDVos?purpose=inline" target="_blank" rel="noopener noreferrer">AWS Certified CloudOps Engineer - Associate</a></p>
+<p class="lead"><strong>1. AWS Certified CloudOps Engineer – Associate</strong></p>
+<p>Recommended first AWS / SOA-C03</p>
+<h4 class="roadmap-h3"><strong>$150 USD</strong></h4>
+<p>Validates AWS workload operation, monitoring, reliability, networking, security and cost/performance management.</p>
+<p><a href="https://aws.amazon.com/certification/certified-cloudops-engineer-associate/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Official AWS certification</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/4-uSI9RXQPvInqTuK-xDCE_Rd-iBpgnQjdDcfNnr9rfCLncdY0qdjyEb23c0B3pAmy5iXval38FISEVQfdBjF9j59SJyS1NlyTegomZXMuJAo75X4adDuHd7YjLVs6MQefoPRdsubDb8-RADsDcKqko270VVHfzif0ctiiFR3vs?purpose=inline" target="_blank" rel="noopener noreferrer">The Certified Kubernetes Administrator (CKA) Exam preparation. | by Rokaia Mohamed | Medium</a></p>
+<p class="lead"><strong>2. Certified Kubernetes Administrator (CKA)</strong></p>
+<p>Recommended after Kubernetes practice CNCF / Linux Foundation</p>
+<h4 class="roadmap-h3"><strong>$445 USD</strong></h4>
+<p>A two-hour performance-based examination covering cluster administration, workloads, networking, storage and troubleshooting.</p>
+<p><a href="https://www.cncf.io/training/certification/cka/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Official CKA information</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/4lzR-9jgynWTOPOtlbxEIfHLSSUIZUaNic38kXjVP2L73Tne7lx0UY9BcMSYRoV5AaRsG_4PrOKVSW53mOs_QME3QZUrPKfAX8fAzb91AMV_Y27zfn44LsdvQ4zbNbfm-wa1NAfqBCi02bkRqGnIMMCF4497c0Ajjy3L67Z8Q9Y?purpose=inline" target="_blank" rel="noopener noreferrer">Infrastructure Automation | HashiCorp Developer</a></p>
+<p class="lead"><strong>3. HashiCorp Terraform Associate</strong></p>
+<p>Optional supporting credential Terraform Associate 004</p>
+<h4 class="roadmap-h3"><strong>$70.50 USD</strong></h4>
+<p>Validates foundational Terraform, modules, state management, configuration and infrastructure workflows.</p>
+<p><a href="https://developer.hashicorp.com/certifications/terraform-associate?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Official Terraform certification</a></p>
+<p>Prices shown are published examination prices in USD, before any locally applicable taxes or fees. Check the providers before booking. The AWS CloudOps examination has five domains:</p>
+<div class="table-responsive"><table class="table table-bordered table-sm roadmap-table"><thead><tr>
+<th>Examination domain</th>
+<th>Weight</th>
+</tr></thead><tbody>
+<tr><td>Monitoring, logging, analysis and performance</td><td>22%</td></tr>
+<tr><td>Reliability and business continuity</td><td>22%</td></tr>
+<tr><td>Deployment, provisioning and automation</td><td>22%</td></tr>
+<tr><td>Security and compliance</td><td>16%</td></tr>
+<tr><td>Networking and content delivery</td><td>18%</td></tr>
+</tbody></table></div>
+<p>This is particularly relevant because all five domains overlap with our SRE competencies.</p>
+<p>Associate Exam Guide (SOA-C03)+1</p>
+<p>The CKA is valuable later because it tests actual command-line Kubernetes administration rather than only theoretical knowledge. Troubleshooting makes up 30% of its published exam weighting.</p>
+<p>CNCF+1</p>
+<p class="key-point"><strong>My certification order:</strong> AWS CloudOps Associate → Terraform Associate (optional) → CKA.</p>
+<p>I would complete practical projects alongside preparation rather than collect certificates first.</p>
+<h3 id="sre-r8" class="roadmap-h2"><strong>8. What should you be able to build as an SRE?</strong></h3>
+<p>We need a practical project that demonstrates the 11 competencies.</p>
+<p>Rather than building an entirely new application, I recommend using your existing Go Task Manager API as the application we will operate.</p>
+<p>The objective is to transform an application into a production-style service with measurable reliability.</p>
+<h3 id="sre-r9" class="roadmap-h2"><strong>9. Your SRE learning sequence</strong></h3>
+<p>Each stage has a practical outcome and builds on the previous one.</p>
+<ol class="sre-learning-sequence">
+    <li>
+        <h4 class="roadmap-h4">SRE principles and reliability engineering</h4>
+        <p>SLI, SLO, SLA, error budgets, availability, toil, reliability risk.</p>
+        <div class="callout key"><strong>First priority</strong></div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Linux and operating systems</h4>
+        <p>Linux internals, processes, CPU, memory, storage, systemd, shell and troubleshooting.</p>
+        <div class="callout success"><strong>Outcome:</strong> Investigate server problems independently.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Networking fundamentals</h4>
+        <p>TCP/IP, DNS, TLS, routing, subnetting, firewalls, load balancing and packet analysis.</p>
+        <div class="callout success"><strong>Outcome:</strong> Trace and troubleshoot production network traffic.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">AWS cloud infrastructure</h4>
+        <p>IAM, VPC, EC2, ALB, RDS, S3, CloudWatch, Route 53, backup and high availability.</p>
+        <div class="callout success"><strong>Outcome:</strong> Operate a real cloud environment.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Terraform and Ansible</h4>
+        <p>Infrastructure as Code, remote state, modules, configuration automation and drift management.</p>
+        <div class="callout success"><strong>Outcome:</strong> Reproducible infrastructure.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Docker and Kubernetes</h4>
+        <p>Container management, Kubernetes architecture, networking, scheduling, storage, scaling and troubleshooting.</p>
+        <div class="callout success"><strong>Outcome:</strong> Deploy and operate applications on Kubernetes.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Observability and monitoring</h4>
+        <p>OpenTelemetry, Prometheus, PromQL, Grafana, Loki, Tempo, alerts and SLO monitoring.</p>
+        <div class="callout key"><strong>Second major specialization</strong></div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Incident management</h4>
+        <p>On-call, escalation, incident command, runbooks, RCA and postmortems.</p>
+        <div class="callout success"><strong>Outcome:</strong> Manage and learn from production incidents.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Automation and CI/CD</h4>
+        <p>Go, Python, Bash, GitHub Actions, GitLab CI, Argo CD and operational automation.</p>
+        <div class="callout success"><strong>Outcome:</strong> Engineer solutions that eliminate manual operations.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Performance and disaster recovery</h4>
+        <p>k6, profiling, capacity planning, autoscaling, fault injection, RTO, RPO and restore procedures.</p>
+        <div class="callout success"><strong>Outcome:</strong> Prove application resilience.</div>
+    </li>
+    <li>
+        <h4 class="roadmap-h4">Security and cost optimization</h4>
+        <p>IAM, OIDC, secrets, vulnerability scanning, cloud cost management and operational governance.</p>
+        <div class="callout success"><strong>Outcome:</strong> Operate infrastructure securely and efficiently.</div>
+    </li>
+</ol>
+<h3 id="sre-r10" class="roadmap-h2"><strong>10. Final recommendation and agreed learning direction</strong></h3>
+<p>My recommendation is to concentrate on one coherent SRE stack.</p>
+<div class="table-responsive">
+    <table class="table table-bordered table-sm roadmap-table">
+        <thead>
+            <tr><th>Area</th><th>Our primary choice</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Operating system</td><td>Linux / Ubuntu Server</td></tr>
+            <tr><td>Cloud</td><td>AWS</td></tr>
+            <tr><td>Programming</td><td>Go + Python + Bash</td></tr>
+            <tr><td>Networking</td><td>TCP/IP, DNS, TLS, NGINX</td></tr>
+            <tr><td>Infrastructure as Code</td><td>Terraform</td></tr>
+            <tr><td>Configuration management</td><td>Ansible</td></tr>
+            <tr><td>Containers</td><td>Docker</td></tr>
+            <tr><td>Orchestration</td><td>Kubernetes / EKS</td></tr>
+            <tr><td>Observability</td><td>OpenTelemetry</td></tr>
+            <tr><td>Metrics</td><td>Prometheus</td></tr>
+            <tr><td>Dashboards</td><td>Grafana</td></tr>
+            <tr><td>Logs</td><td>Loki</td></tr>
+            <tr><td>Traces</td><td>Tempo</td></tr>
+            <tr><td>CI/CD</td><td>GitHub Actions or GitLab CI</td></tr>
+            <tr><td>GitOps</td><td>Argo CD</td></tr>
+            <tr><td>Load testing</td><td>k6</td></tr>
+            <tr><td>Incident management</td><td>PagerDuty</td></tr>
+            <tr><td>Security</td><td>IAM, OIDC, Trivy and secrets management</td></tr>
+        </tbody>
+    </table>
 </div>
-
-<!-- ========== MAIN CONTENT ========== -->
-<div class="container" id="mainContent">
-
-    <div class="qa-card" id="q1">
-        <div class="question-text"><span class="highlight-q">yourself</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I'm a Senior Engineer with more than 11 years of experience.</li>
-                <li>My main expertise is in PHP, Symfony, and Laravel. and in frontend development with JavaScript, TypeScript.</li>
-                <li>Throughout my career, I've worked as a full-stack developer, handling both backend and frontend tasks.</li>
-                <li>I have worked with third-party APIs integrations, high-traffic systems, production troubleshooting and monitoring.</li>
-                <li>I also have experience with MySQL, PostgreSQL, and Redis, Docker, Git, and CI/CD.</li>
-                <li>I've worked on different web applications, including e-commerce, marketing platforms, and large-scale iGaming systems.</li>
-                <li>Currently, I am working at an international company in the iGaming industry, which has several products and a lot of servers running on a microservice architecture.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q2">
-        <div class="question-text"><span class="highlight-q">project</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Our squad is responsible for a couple of these products. We handle their maintenance, bug fixes, new features, and delivering new epics on time.</li>
-                <li>In this role, we use PHP for the backend and JavaScript for the frontend. We use Redis for caching, F5 as a load balancer. We use CI/CD for the deployment process.</li>
-                <li>My role covers the full development process, starting from task investigation, then development, code review, and testing in lower environments and production deployment.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q3">
-        <div class="question-text"><span class="highlight-q">new position</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>The main reason is that the situation in my current company is not stable, and there have been several layoffs.</li>
-                <li>So I decided to look for a more a stable long-term opportunity.</li>
-                <li>At the same time, I'm looking for new challenges and opportunities to continue growing as a Senior Engineer.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q4">
-        <div class="question-text"><span class="highlight-q">next company</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I’m looking for a stable company, a good team, and interesting technical challenges.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q5">
-        <div class="question-text"><span class="highlight-q">stability</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Stability means working for a company with a clear direction and a long-term product or project.</li>
-                <li>I’m looking for a company where I can stay for the long term, contribute to the product, and continue developing my skills.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q6">
-        <div class="question-text"><span class="highlight-q">culture</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I prefer a professional and collaborative culture where people communicate openly and respect each other.</li>
-                <li>I also like when responsibilities are clear, people can work independently, and team members are willing to help each other when needed.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q7">
-        <div class="question-text"><span class="highlight-q">interest project</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I like working on APIs and connecting different services and systems.</li>
-                <li>I also enjoy projects with complex business logic and interesting technical problems to solve.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q8">
-        <div class="question-text"><span class="highlight-q">remotely</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Yes, absolutely. I have been working fully remotely for at least six years.</li>
-                <li>My current company is international, and I work with different teams and colleagues from different countries and time zones.</li>
-                <li>I’m comfortable with remote communication, meetings, task management, and working independently.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q9">
-        <div class="question-text"><span class="highlight-q">hybrid or on-side</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Fully remote is my preference</li>
-                <li>I'm open to a hybrid arrangement</li>
-                <li>I’m flexible and open to hybrid or on-site work if needed, depending on the company and the project.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q10">
-        <div class="question-text"><span class="highlight-q">salary</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I’m flexible regarding compensation. I think you probably have a salary range in mind for this position, so I would be happy to hear more about it.</li>
-                <li>Based on the responsibilities and the overall compensation package, I’m sure we can find a suitable amount within that range.</li>
-                <li>Yes, that range sounds reasonable to me.</li>
-                <li>I’m targeting around $... , but I’m open to discussion.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q11">
-        <div class="question-text"><span class="highlight-q">availability</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I would need to give notice to my current company, so I would be available to start after my notice period.</li>
-                <li>I believe it would be around one to two weeks.</li>
-                <li>Depending on the onboarding requirements</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q12">
-        <div class="question-text"><span class="highlight-q">english</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I can communicate with international teams, discuss technical topics, participate in meetings, and communicate about tasks and problems.</li>
-                <li>I’m also continuously improving my English, especially my speaking skills.</li>
-                <li>I work with colleagues from different countries and time zones, so I use English for meetings, written communication, and discussing technical tasks.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q13">
-        <div class="question-text"><span class="highlight-q">your strengths</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>My main strengths are backend development, problem solving and production troubleshooting.</li>
-                <li>I also have strong experience with API integrations and complex business logic.</li>
-                <li>One more thing I would mention is reliability. As my team leads have told me, when I’m assigned a task or a goal, they can be confident that I will complete it on time.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q14">
-        <div class="question-text"><span class="highlight-q">your weakness</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Sometimes I can spend too much time investigating a problem because I want to understand the root cause completely.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q15">
-        <div class="question-text"><span class="highlight-q">ensure code quality</span></div>
-        <div class="answer-content">
-            <p>it's a combination of multiple layers: standards, automated checks, code review, testing, and continuous improvement.</p>
-            <p>For me, code quality means code that is easy to understand, test and maintain.</p>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q16">
-        <div class="question-text"><span class="highlight-q">handle production problems</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>First I check the impact and try to reproduce the issue. Then, I check the logs, Grafana, and Kibana to find more information.</li>
-                <li>Then when find the root cause, apply a safe fix, test it, and deploy the hotfix separately from the standard release process.</li>
-                <li>Finally, I document the incident and root cause.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q17">
-        <div class="question-text"><span class="highlight-q">hard production problem</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>In the last week, we had a production issue related to the load balancer.</li>
-                <li>I checked the browser first, then the production server logs, and monitoring in Grafana and Kibana.</li>
-                <li>Finally, I found that the root cause was related to the load balancer. I prepared a fix, tested it, and deployed it safely.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q18">
-        <div class="question-text"><span class="highlight-q">what was difficult</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>The difficult part was that the root cause wasn't obviously.</li>
-                <li>I investigates different parts of the system step by step before I found the problem.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q19">
-        <div class="question-text"><span class="highlight-q">B2B contract</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>ԱՁ (Անհատ ձեռնարկատեր) = Individual Entrepreneur (IE)</li>
-                <li>I'm comfortable with a B2B contract. If required, I can arrange the necessary registration in Armenia.</li>
-                <li>Armenian ԱՁ can work as a self-employed contractor under a B2B contract</li>
-                <li>I can work as an individual entrepreneur in Armenia and provide services under a B2B contract.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q20">
-        <div class="question-text"><span class="highlight-q">approach code review</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>First, I check the implementation against the actual requirements</li>
-                <li>Then I check it against our code standards and architectural style.</li>
-                <li>Finally, I raise any concerns and suggest improvements.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q21">
-        <div class="question-text"><span class="highlight-q">test your code</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Depending on the feature, I write PHPUnit tests for the business logic, and I test the API endpoints using Postman and Swagger before it goes to QA.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q22">
-        <div class="question-text"><span class="highlight-q">project you owned</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>One project I fully owned was migrating a legacy custom PHP system to Laravel.</li>
-                <li>I started with an investigation phase, where I understood the existing codebase, database, and business logic.</li>
-                <li>Then I divided the work into milestones, estimated each one, and agreed with the client on the plan and timeline.</li>
-                <li>This helped keep expectations clear.</li>
-                <li>After that, I designed the architecture for the new Laravel application and started the implementation.</li>
-                <li>I delivered the project independently and on time.</li>
-                <li>The result was a more modern and maintainable codebase, and the client was satisfied with the delivery.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q23">
-        <div class="question-text"><span class="highlight-q">unfamiliar technology</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>First, I try to understand what problem the technology solves.</li>
-                <li>Then I learn the core concepts and look at real implementations.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q24">
-        <div class="question-text"><span class="highlight-q">feedback</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I see feedback as part of improving the quality of my work.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q25">
-        <div class="question-text"><span class="highlight-q">Question</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>What are the upcoming goals or projects that are driving the growth of the team ?</li>
-                <li>Would this position be focused mainly on backend, or would it also involve frontend development ?</li>
-                <li>Is the role new, or is the team replacing someone ?</li>
-                <li>Will the next interview include live coding, architecture or a take-home task ?</li>
-                <li>How is the team organized ?</li>
-                <li>What are the next interview stages ?</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q26">
-        <div class="question-text"><span class="highlight-q">interested in</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>Because the role is very close to my backend experience.</li>
-                <li>The position matches my experience in PHP and JavaScript.</li>
-                <li>My experience with APIs, databases, and production systems.</li>
-                <li>Especially PHP, large systems, microservices and production troubleshooting.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q27">
-        <div class="question-text"><span class="highlight-q">legacy code</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I first understand the current behavior and risks.</li>
-                <li>I add or update tests where practical, improve the code in small steps and avoid changing unrelated behavior.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q28">
-        <div class="question-text"><span class="highlight-q">work with teammates</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I clarify requirements and edge cases early.</li>
-                <li>I communicate blockers, review code and work with QA to check that a feature behaves correctly before release.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q29">
-        <div class="question-text"><span class="highlight-q">prioritize work</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I prioritize work based on user impact and urgency, especially when users are affected.</li>
-                <li>I communicate priorities clearly, break the work into smaller steps, and tackle the highest-risk items first.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q30">
-        <div class="question-text"><span class="highlight-q">AI</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I use AI tools like GitHub Copilot in my development workflow.</li>
-                <li>I use it for implementation, investigation, and code review.</li>
-                <li>But I always review and validate the generated code myself.</li>
-            </ul>
-        </div>
-
-        <div class="qa-card" id="q31">
-        <div class="question-text"><span class="highlight-q">experienced in frontend</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I've worked with JavaScript throughout my career as a Full-Stack Developer.</li>
-                <li>I've also used TypeScript for at least the last six years.</li>
-                <li>Although I haven't worked directly with [X].js in production, I have strong frontend development experience and feel comfortable working with different frontend technologies.</li>
-                <li>I have some experience with AngularJS, and I've completed test tasks using [X].js</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q32">
-        <div class="question-text"><span class="highlight-q">disagreements</span></div>
-        <div class="answer-content">
-            <ul>
-                <li>I try to understand their point of view and explain my reasoning with technical arguments.</li>
-                <li></li>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q33">
-        <div class="question-text"><span class="highlight-q"></span></div>
-        <div class="answer-content">
-            <ul>
-                <li></li>
-                <li></li>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="qa-card" id="q34">
-        <div class="question-text"><span class="highlight-q"></span></div>
-        <div class="answer-content">
-            <ul>
-                <li></li>
-                <li></li>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-    
-    </div>
-
-</div>
+</section>
+<br>
+</main>
 
 <!-- scripts -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-<script src="../js/temp.js"></script>
+<script src="../js/plan.js"></script>
 </body>
 </html>

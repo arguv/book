@@ -1,171 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-		<!-- Robots -->
-		<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
-		<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-		<meta name="bingbot" content="noindex, nofollow, noarchive">
-		<meta name="ia_archiver" content="noindex, nofollow">
+    <!-- Robots -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="bingbot" content="noindex, nofollow, noarchive">
+    <meta name="ia_archiver" content="noindex, nofollow">
 
-		<!-- Referrer & Framing -->
-		<meta name="referrer" content="no-referrer">
-		<meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
+    <!-- Referrer & Framing -->
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
 
-		<!-- Empty social previews -->
-		<meta property="og:title" content="">
-		<meta property="og:description" content="">
-		<meta property="og:image" content="">
-	    <title>Notes</title>
+    <!-- Empty social previews -->
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
 
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
-        <link rel="stylesheet" href="./css/index.css">
-	</head>
-	<body>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
 
-	    <div class="container">
-	        <div class="row">
+	<title>Notes</title>
+	<link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 
-        		<blockquote class="center" style="width: 100%;">
-					<a href="list.html">List Of Items</a>
-				</blockquote>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+	<main class="container py-4" id="top">
+		<header class="mb-4">
+			<h1 class="h2 mb-3">Notes</h1>
+			<div class="d-flex flex-wrap gap-2 align-items-center">
+				<input id="search" type="search" class="form-control notes-search" placeholder="Search notes…" aria-label="Search notes" autocomplete="off">
+				<a class="btn btn-outline-primary" href="list.html">List Of Items</a>
+			</div>
+		</header>
 
-				<table class="table table-bordered table-hover center">
-					  <thead>
-						    <tr>
-						      	<th scope="col">Column 1</th>
-						      	<th scope="col">Column 2</th>
-						      	<th scope="col">Column 3</th>
-						      	<th scope="col">Column 4</th>
-						      	<th scope="col">Column 5</th>
-						      	<th scope="col">Column 6</th>
-						      	<th scope="col">Column 7</th>
-						    </tr>
-					  </thead>
-					  <tbody>
-						    <tr>
-								<td><a href="./column1/0.html">OOP</a></td>
-							    <td><a href="./column1/1.html">SOLID</a></td>
-							    <td><a href="./column1/2.html">DRY, KISS, YAGNI</a></td>
-							    <td><a href="./column1/3.html">SOAP vs REST</a></td>
-							    <td><a href="./column1/4.html">Javascript Engine</a></td>
-							    <td><a href="./column1/5.html">Big-O Notation</a></td>
-							    <td><a href="./column1/6.html">Interview Questions</a></td>
-						    </tr>
-							<tr>
-								<th><a href="./column1/7.html">CI / CD</a></th>
-							  	<td><a href="./column1/8.html">Docker</a></td>
-							  	<td><a href="./column1/9.html">STUDY PLAN</a></td>
-							  	<td><a href="./column1/10.html">TEST</a></td>
-							  	<td><a href="./column1/11.html">TEST</a></td>
-							  	<td><a href="./column1/12.html">TEST</a></td>
-							  	<td><a href="./column1/13.html">TEST</a></td>
-						  	</tr>
+		<nav id="sections-nav" class="mb-4 d-flex flex-wrap gap-2" aria-label="Sections"></nav>
 
-							<tr>
-								<th></th>
-							</tr>
+		<div id="sections"></div>
+		<p id="empty" class="text-muted text-center my-5" hidden>No notes match your search.</p>
 
-							<tr>
-								<td><a href="./column2/15.html">WEEK GOAL</a></td>
-								<td><a href="./column2/16.html">DAY 1</a></td>
-								<td><a href="./column2/17.html">TEST</a></td>
-								<td><a href="./column2/18.html">TEST</a></td>
-								<td><a href="./column2/19.html">TEST</a></td>
-								<td><a href="./column2/20.html">TEST</a></td>
-								<td><a href="./column2/21.html">TEST</a></td>
-							</tr>
+		<footer class="mt-5 pt-3 border-top text-muted small d-flex justify-content-between">
+			<span><span id="count"></span> notes</span>
+			<a href="#top">Back to top ↑</a>
+		</footer>
+	</main>
 
-							<tr>
-						      	<th><a href="./column2/1.html">Function</a></th>
-							    <td><a href="./column2/2.html">Variables</a></td>
-							    <td><a href="./column2/3.html">TEST</a></td>
-							    <td><a href="./column2/4.html">TEST</a></td>
-							    <td><a href="./column2/5.html">TEST</a></td>
-							    <td><a href="./column2/6.html">TEST</a></td>
-							    <td><a href="./column2/7.html">TEST</a></td>
-						    </tr>
-							<tr>
-								<th><a href="./column2/8.html">TEST</a></th>
-							  	<td><a href="./column2/9.html">TEST</a></td>
-							  	<td><a href="./column2/10.html">TEST</a></td>
-							  	<td><a href="./column2/11.html">TEST</a></td>
-							  	<td><a href="./column2/12.html">TEST</a></td>
-							  	<td><a href="./column2/13.html">TEST</a></td>
-							  	<td><a href="./column2/14.html">TEST</a></td>
-						  	</tr>
-
-						  	<tr>
-							  	<th></th>
-						  	</tr>
-
-							<tr>
-								<th><a href="./column3/1.html">PLAN 1</a></th>
-								<td><a href="./column3/2.html">PlAN 2</a></td>
-								<td><a href="./column3/3.html">Math</a></td>
-								<td><a href="./column3/4.html">List</a></td>
-								<td><a href="./column3/5.html">Tuple</a></td>
-								<td><a href="./column3/6.html">Set</a></td>
-								<td><a href="./column3/7.html">Dict</a></td>
-						   	</tr>
-
-						  	<tr>
-								<th></th>
-							</tr>
-
-							<tr>
-								<th><a href="./column3/8.html">SQL</a></th>
-								<td><a href="./column3/9.html">*args/**kwargs</a></td>
-								<td><a href="./column3/10.html">with</a></td>
-								<td><a href="./column3/11.html">yield</a></td>
-								<td><a href="./column3/12.html">try/except/finally</a></td>
-								<td><a href="./column3/13.html">dataclasses</a></td>
-								<td><a href="./column3/14.html">LLM</a></td>
-							</tr>
-
-							<tr>
-								<th></th>
-							</tr>
-
-							<tr>
-								<th><a href="./column3/15.html">Линейная алгебра</a></th>
-								<td><a href="./column3/16.html">TEST</a></td>
-								<td><a href="./column3/17.html">TEST</a></td>
-								<td><a href="./column3/18.html">TEST</a></td>
-								<td><a href="./column3/19.html">TEST</a></td>
-								<td><a href="./column3/20.html">TEST</a></td>
-								<td><a href="./column3/21.html">TEST</a></td>
-							</tr>
-
-							<tr>
-								<th></th>
-							</tr>
-
-							<tr>
-								<th><a href="./column3/22.html">Prompt Engineering</a></th>
-								<td><a href="./column3/23.html">TEST</a></td>
-								<td><a href="./column3/24.html">TEST</a></td>
-								<td><a href="./column3/25.html">TEST</a></td>
-								<td><a href="./column3/26.html">TEST</a></td>
-								<td><a href="./column3/27.html">TEST</a></td>
-								<td><a href="./column3/28.html">TEST</a></td>
-							</tr>
-
-							<tr>
-								<th></th>
-							</tr>
-
-					  </tbody>
-				</table>
-
-	        </div>
-	    </div>
-
-	    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-	    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
-	    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-	    <script src="./js/index.js"></script>
+	<script src="./js/notes.js"></script>
 </body>
 </html>

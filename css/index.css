@@ -45,3 +45,40 @@ blockquote {
 section {
     width: 100%;
 }
+
+/* Index page */
+.notes-search {
+    max-width: 320px;
+}
+
+.section-title {
+    border-left: 4px solid #8e78fd;
+    padding-left: 10px;
+    margin-bottom: 12px;
+}
+
+.note-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.note-link {
+    display: block;
+    padding: 10px 14px;
+    background: #f4f2ff;
+    border-left: 3px solid #8e78fd;
+    border-radius: 3px;
+    color: #2b2250;
+    text-decoration: none;
+}
+
+.note-link:hover,
+.note-link:focus {
+    background: #e6e1ff;
+    color: #2b2250;
+}
+
+[hidden] {
+    display: none !important;
+}

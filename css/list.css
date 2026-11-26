@@ -1,0 +1,124 @@
+.list-page {
+	background: #f4f6fa;
+	color: #233047;
+}
+
+.list-page .container {
+	max-width: 900px;
+	padding-top: 2rem;
+	padding-bottom: 2rem;
+}
+
+.list-page .table {
+	margin-bottom: 0;
+	background: #fff;
+	border: 0;
+	border-radius: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	box-shadow: 0 8px 24px rgba(27, 44, 75, 0.08);
+	overflow: hidden;
+}
+
+.list-page .table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 0.9rem 1rem;
+	background: #263650;
+	border: 0;
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+.list-page .table thead th:first-child,
+.list-page .table tbody th:first-child {
+	width: 54px;
+	text-align: center;
+}
+
+.list-page .table thead th:last-child {
+	text-align: left;
+}
+
+.list-page .table tbody th {
+	padding: 0.7rem 1rem;
+	border: 0;
+	border-bottom: 1px solid #e8edf4;
+	font-size: 0.95rem;
+	font-weight: 500;
+	vertical-align: middle;
+}
+
+.list-page .table tbody th:last-child {
+	text-align: left;
+}
+
+.list-page .table tbody tr:nth-child(even) {
+	background: #f8faff;
+}
+
+.list-page .table tbody tr:hover {
+	background: #edf3ff;
+}
+
+.list-page .table tbody tr:last-child th {
+	border-bottom: 0;
+}
+
+.list-page .table a {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	color: #2457a6;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.list-page .table a:hover {
+	color: #173d7a;
+	text-decoration-color: currentColor;
+}
+
+.list-page .table a:focus-visible {
+	border-radius: 2px;
+	outline: 3px solid #8e78fd;
+	outline-offset: 3px;
+}
+
+.list-page .site-icon {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	vertical-align: middle;
+	opacity: 0.78;
+}
+
+@media (max-width: 575.98px) {
+	.list-page .container {
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+	}
+
+	.list-page .table thead th,
+	.list-page .table tbody th {
+		padding: 0.65rem 0.7rem;
+	}
+
+	.list-page .table thead th:first-child,
+	.list-page .table tbody th:first-child {
+		width: 42px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.list-page .table a {
+		transition: none;
+	}
+}

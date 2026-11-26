@@ -1,0 +1,155 @@
+[
+  {
+    "id": "fundamentals",
+    "title": "Fundamentals & Engineering",
+    "items": [
+      {
+        "t": "OOP",
+        "h": "column1/0.html"
+      },
+      {
+        "t": "SOLID",
+        "h": "column1/1.html"
+      },
+      {
+        "t": "DRY, KISS, YAGNI",
+        "h": "column1/2.html"
+      },
+      {
+        "t": "SOAP vs REST",
+        "h": "column1/3.html"
+      },
+      {
+        "t": "Javascript Engine",
+        "h": "column1/4.html"
+      },
+      {
+        "t": "Big-O Notation",
+        "h": "column1/5.html"
+      },
+      {
+        "t": "Interview Questions",
+        "h": "column1/6.html"
+      },
+      {
+        "t": "Senior PHP Questions",
+        "h": "column1/10.html"
+      },
+      {
+        "t": "CI / CD",
+        "h": "column1/7.html"
+      },
+      {
+        "t": "Docker",
+        "h": "column1/8.html"
+      },
+      {
+        "t": "SQL",
+        "h": "column3/8.html"
+      },
+      {
+        "t": "Function",
+        "h": "column2/1.html"
+      },
+      {
+        "t": "Variables",
+        "h": "column2/2.html"
+      }
+    ]
+  },
+  {
+    "id": "planning",
+    "title": "Planning",
+    "items": [
+      {
+        "t": "Study Plan",
+        "h": "column1/9.html"
+      },
+      {
+        "t": "Week Goal",
+        "h": "column2/15.html"
+      },
+      {
+        "t": "Day 1",
+        "h": "column2/16.html"
+      },
+      {
+        "t": "Plan 1",
+        "h": "column3/1.html"
+      },
+      {
+        "t": "Plan 2 · AI Roadmap",
+        "h": "column3/2.html"
+      }
+      ,
+      {
+        "t": "Plan SRE",
+        "h": "column1/34.html"
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "title": "Python",
+    "items": [
+      {
+        "t": "List",
+        "h": "column3/4.html"
+      },
+      {
+        "t": "Tuple",
+        "h": "column3/5.html"
+      },
+      {
+        "t": "Set",
+        "h": "column3/6.html"
+      },
+      {
+        "t": "Dict",
+        "h": "column3/7.html"
+      },
+      {
+        "t": "*args / **kwargs",
+        "h": "column3/9.html"
+      },
+      {
+        "t": "with",
+        "h": "column3/10.html"
+      },
+      {
+        "t": "yield",
+        "h": "column3/11.html"
+      },
+      {
+        "t": "try / except / finally",
+        "h": "column3/12.html"
+      },
+      {
+        "t": "dataclasses",
+        "h": "column3/13.html"
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "AI & Math",
+    "items": [
+      {
+        "t": "LLM",
+        "h": "column3/14.html"
+      },
+      {
+        "t": "Линейная алгебра",
+        "h": "column3/15.html"
+      },
+      {
+        "t": "Prompt Engineering",
+        "h": "column3/22.html"
+      },
+      {
+        "t": "Math",
+        "h": "column3/3.html"
+      }
+    ]
+  }
+]
