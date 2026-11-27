@@ -79,6 +79,13 @@ ul li{
 .answer-content p:last-child {
     margin-bottom: 0;
 }
+.answer-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0.5rem auto 1rem;
+    border-radius: 0.75rem;
+}
 .code-inline {
     background: #e4edf6;
     padding: 0.1rem 0.6rem;
@@ -201,6 +208,7 @@ ul li{
     .container {
         margin-left: 280px;  /* 240px menu + 40px gap */
         margin-right: auto;
+        width: calc(100% - 280px);  /* keep container (and its images) inside the viewport */
     }
     body {
         padding-left: 2rem;

@@ -57,26 +57,65 @@
                 <li>Caching (DNS cache) — how repeated requests become faster.</li>
                 <li>TTL (Time To Live) — determines how long a DNS record can be cached</li>
             </ul>
-            <img src="../images/HTTP.jpeg" alt="DNS → TCP → TLS → HTTP">
+            <img src="../images/HTTP.jpeg" alt="DNS, TCP, TLS, and HTTP request flow">
         </div>
     </div>
 
     <div class="qa-card" id="q3">
-        <div class="question-text"><span class="highlight-q"></span></div>
+        <div class="question-text"><span class="highlight-q">HTTP status codes</span></div>
         <div class="answer-content">
-            <ul>
-                <li></li>
-                <li></li>
-            </ul>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Code</th>
+                            <th scope="col">Meaning</th>
+                            <th scope="col">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">200</th><td>OK</td><td>Successful request</td></tr>
+                        <tr><th scope="row">201</th><td>Created</td><td>User created</td></tr>
+                        <tr><th scope="row">204</th><td>No Content</td><td>Successful deletion</td></tr>
+                        <tr><th scope="row">301</th><td>Moved Permanently</td><td>Permanent redirect</td></tr>
+                        <tr><th scope="row">400</th><td>Bad Request</td><td>Invalid request</td></tr>
+                        <tr><th scope="row">401</th><td>Unauthorized</td><td>Missing or invalid authentication</td></tr>
+                        <tr><th scope="row">403</th><td>Forbidden</td><td>Insufficient permissions</td></tr>
+                        <tr><th scope="row">404</th><td>Not Found</td><td>User doesn't exist</td></tr>
+                        <tr><th scope="row">409</th><td>Conflict</td><td>Duplicate resource</td></tr>
+                        <tr><th scope="row">422</th><td>Unprocessable Content</td><td>Validation error</td></tr>
+                        <tr><th scope="row">429</th><td>Too Many Requests</td><td>Rate limit exceeded</td></tr>
+                        <tr><th scope="row">500</th><td>Internal Server Error</td><td>Unexpected server error</td></tr>
+                        <tr><th scope="row">502</th><td>Bad Gateway</td><td>Invalid upstream response</td></tr>
+                        <tr><th scope="row">503</th><td>Service Unavailable</td><td>Service temporarily unavailable</td></tr>
+                        <tr><th scope="row">504</th><td>Gateway Timeout</td><td>Upstream service timed out</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <div class="qa-card" id="q4">
-        <div class="question-text"><span class="highlight-q"></span></div>
+        <div class="question-text"><span class="highlight-q">HTTP versions</span></div>
         <div class="answer-content">
+            <img src="../images/http-version.jpeg" alt="HTTP protocol versions">
+            <p><strong>HTTP/1.1</strong></p>
             <ul>
-                <li></li>
-                <li></li>
+                <li>Usually one active request at a time per connection.</li>
+                <li>Persistent connections are supported.</li>
+                <li>Multiple connections are commonly used for parallel requests.</li>
+            </ul>
+            <p><strong>HTTP/2</strong></p>
+            <ul>
+                <li>Multiple independent streams can share one connection.</li>
+                <li>Binary framing.</li>
+                <li>HPACK header compression.</li>
+            </ul>
+            <p><strong>HTTP/3</strong></p>
+            <ul>
+                <li>Uses QUIC, which runs over UDP.</li>
+                <li>Reduces connection establishment latency in many situations.</li>
+                <li>Avoids TCP-level head-of-line blocking between independent streams.</li>
             </ul>
         </div>
     </div>
