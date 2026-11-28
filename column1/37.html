@@ -46,17 +46,22 @@
     </div>
 
     <div class="qa-card" id="q2">
-        <div class="question-text"><span class="highlight-q">DNS → TCP → TLS → HTTP</span></div>
+        <div class="question-text"><span class="highlight-q">DNS (name → IP) → TCP (connect) → TLS (encrypt) → HTTP → response</span></div>
         <div class="answer-content">
-            <ul>
-                <li>DNS — how domain names become IP addresses.</li>
-                <li>Networking — how computers communicate.</li>
-                <li>TCP — how reliable connections are established.</li>
-                <li>TLS — how secure communication is established.</li>
-                <li>HTTP — how browsers and servers exchange requests and responses.</li>
-                <li>Caching (DNS cache) — how repeated requests become faster.</li>
-                <li>TTL (Time To Live) — determines how long a DNS record can be cached</li>
-            </ul>
+            <ol>
+                <li><strong>DNS lookup</strong> — resolves NAME into an IP address (how domain names become IP addresses).
+                    <ul>
+                        <li>Caching (DNS cache) — repeated requests become faster.</li>
+                        <li>TTL (Time To Live) — determines how long a DNS record can be cached.</li>
+                    </ul>
+                </li>
+                <li><strong>Connection establishment</strong> — establishes TCP, for HTTP/1.1 or HTTP/2, or QUIC for HTTP/3. Networking is how computers communicate.</li>
+                <li><strong>TLS handshake</strong> — establishes encrypted communication when using HTTPS.</li>
+                <li><strong>HTTP request</strong> — sends the method, path, headers and optional body.</li>
+                <li><strong>Server processing</strong> — web server, application, business logic and possibly database.</li>
+                <li><strong>HTTP response</strong> — returns status code, headers and optional body.</li>
+                <li><strong>Client processing</strong> — your application reads and processes the response.</li>
+            </ol>
             <img src="../images/HTTP.jpeg" alt="DNS, TCP, TLS, and HTTP request flow">
         </div>
     </div>
@@ -99,6 +104,15 @@
         <div class="question-text"><span class="highlight-q">HTTP versions</span></div>
         <div class="answer-content">
             <img src="../images/http-version.jpeg" alt="HTTP protocol versions">
+            <hr>
+            <ul>
+                <li><strong>HTTP/0.9</strong> – Very simple protocol: GET only, HTML response, no headers or status codes.</li>
+                <li><strong>HTTP/1.0</strong> – Headers, status codes, multiple methods, basic request-response communication.</li>
+                <li><strong>HTTP/1.1</strong> – Persistent connections by default, Host header, chunked transfer.</li>
+                <li><strong>HTTP/2</strong> – Multiplexing, binary framing, header compression (HPACK).</li>
+                <li><strong>HTTP/3</strong> – Uses QUIC over UDP instead of TCP, multiplexed streams.</li>
+            </ul>
+            <hr>
             <p><strong>HTTP/1.1</strong></p>
             <ul>
                 <li>Usually one active request at a time per connection.</li>
@@ -121,6 +135,112 @@
     </div>
 
     <div class="qa-card" id="q5">
+        <div class="question-text"><span class="highlight-q">Related concepts</span></div>
+        <div class="answer-content">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Concept</th>
+                            <th scope="col">Why it matters</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">DNS</th><td>Service discovery and connectivity</td><td>Converts a domain name, such as example.com, into an IP address. Without it, clients may not find your server.</td></tr>
+                        <tr><th scope="row">TCP / UDP</th><td>Network communication</td><td>Transport protocols that carry network traffic. HTTP/1.1 and HTTP/2 typically use TCP; HTTP/3 uses QUIC over UDP.</td></tr>
+                        <tr><th scope="row">TLS / HTTPS</th><td>Encryption and certificates</td><td>Encrypts communication between clients and servers. Essential for protecting API traffic.</td></tr>
+                        <tr><th scope="row">Keep-Alive</th><td>Connection reuse</td><td>Reuses network connections instead of establishing a new connection for every request. Reduces overhead.</td></tr>
+                        <tr><th scope="row">Connection pooling</th><td>Performance</td><td>Reuses connections to databases or other services instead of creating a new connection each time.</td></tr>
+                        <tr><th scope="row">HTTP headers</th><td>Authentication, caching, tracing</td><td>Carry metadata such as authentication tokens, content types, caching rules and tracing information.</td></tr>
+                        <tr><th scope="row">Compression</th><td>Network efficiency</td><td>Reduces the amount of data transferred over the network.</td></tr>
+                        <tr><th scope="row">Rate limiting</th><td>Service protection</td><td>Controls how many requests a client can make within a period. Protects APIs from excessive traffic.</td></tr>
+                        <tr><th scope="row">Reverse proxy</th><td>Nginx, HAProxy</td><td>Receives incoming requests and forwards them to backend applications. Nginx is a common example.</td></tr>
+                        <tr><th scope="row">Load balancing</th><td>Traffic distribution</td><td>Distributes incoming traffic across multiple application servers.</td></tr>
+                        <tr><th scope="row">HTTP caching</th><td>Performance and scalability</td><td>Stores frequently requested data to reduce processing and response time.</td></tr>
+                        <tr><th scope="row">Timeouts</th><td>Reliability</td><td>Prevent requests from waiting indefinitely when a server or external service doesn't respond.</td></tr>
+                        <tr><th scope="row">Retries</th><td>Recovering from transient failures</td><td>Allow an application to retry certain failed operations. Must be designed carefully to avoid duplicate operations.</td></tr>
+                        <tr><th scope="row">Connection errors</th><td>Troubleshooting</td><td>Help you understand and troubleshoot failures such as refused connections, resets and DNS resolution failures.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q6">
+        <div class="question-text"><span class="highlight-q">Practical technology ecosystem</span></div>
+        <div class="answer-content">
+            <p><strong>1. Postman</strong></p>
+            <p>Used to test APIs without writing frontend code.</p>
+            <ul>
+                <li>Send GET, POST, PUT, PATCH and DELETE requests.</li>
+                <li>Test authentication (JWT, Bearer tokens).</li>
+                <li>Inspect responses, headers and status codes.</li>
+                <li>Organize API requests into collections.</li>
+            </ul>
+            <p>Useful for everyday backend development and API testing. <a href="https://www.postman.com/" target="_blank" rel="noopener">Official website</a></p>
+            <hr>
+
+            <p><strong>2. cURL</strong></p>
+            <p>A command-line tool for making HTTP requests.</p>
+            <p>Example:</p>
+            <pre><code>curl -X GET https://api.example.com/users \
+  -H "Authorization: Bearer TOKEN"</code></pre>
+            <ul>
+                <li>Test APIs directly from the terminal.</li>
+                <li>Debug HTTP responses.</li>
+                <li>Automate API calls in scripts.</li>
+                <li>Test endpoints on remote servers.</li>
+            </ul>
+            <p>Especially useful for Linux, backend development and production troubleshooting. <a href="https://curl.se/" target="_blank" rel="noopener">Official website</a></p>
+            <hr>
+
+            <p><strong>3. Nginx</strong></p>
+            <p>A web server that can also work as a reverse proxy and load balancer.</p>
+            <ul>
+                <li>Receive incoming HTTP requests.</li>
+                <li>Forward requests to PHP-FPM / Symfony applications.</li>
+                <li>Distribute traffic across backend servers.</li>
+                <li>Handle TLS termination and static files.</li>
+                <li>Configure request limits and timeouts.</li>
+            </ul>
+            <p>Important for understanding how backend applications run in production. <a href="https://nginx.org/" target="_blank" rel="noopener">Official website</a></p>
+            <hr>
+
+            <p><strong>4. Wireshark</strong></p>
+            <p>A network protocol analyzer.</p>
+            <ul>
+                <li>Capture network packets.</li>
+                <li>Inspect TCP connections.</li>
+                <li>Analyze DNS queries.</li>
+                <li>Investigate connection resets and retransmissions.</li>
+                <li>Troubleshoot network communication problems.</li>
+            </ul>
+            <p>More useful for advanced networking and SRE troubleshooting than everyday API development. <a href="https://www.wireshark.org/" target="_blank" rel="noopener">Official website</a></p>
+            <hr>
+
+            <p><strong>Priority</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Tool</th>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">cURL</th><td>High</td><td>Essential for API testing and troubleshooting</td></tr>
+                        <tr><th scope="row">Postman</th><td>High</td><td>Convenient API testing and debugging</td></tr>
+                        <tr><th scope="row">Nginx</th><td>High</td><td>Important for production infrastructure</td></tr>
+                        <tr><th scope="row">Wireshark</th><td>Medium</td><td>Advanced network troubleshooting</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q7">
         <div class="question-text"><span class="highlight-q"></span></div>
         <div class="answer-content">
             <ul>
