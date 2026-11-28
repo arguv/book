@@ -249,3 +249,16 @@ section.area + section.area { margin-top: 64px; }
 .to-top.show { opacity: 1; visibility: visible; }
 .to-top:hover, .to-top:focus-visible { background: var(--blue); color: #fff; outline: none; }
 @media print { .to-top { display: none; } }
+
+/* ===== 1280px page container, readable line length for prose ===== */
+main.container { max-width: 1280px; }
+section.area { padding-left: 40px; padding-right: 40px; }
+.roadmap-h3 { margin-left: -40px; margin-right: -40px; padding-left: 40px; padding-right: 40px; }
+.area p, .area li, #roadmap ~ p, #roadmap ~ ol > li, .callout, p.key-point, p.note { max-width: 72ch; }
+.area ul.cols { max-width: none; }
+.area ul.cols li { max-width: none; }
+.table-responsive, .roadmap-table, .levels, .tools, .flow { max-width: none; }
+@media (max-width: 576px) {
+    section.area { padding-left: 16px; padding-right: 16px; }
+    .roadmap-h3 { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+}
