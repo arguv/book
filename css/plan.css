@@ -182,5 +182,70 @@ pre code { background: none; padding: 0; }
 /* Bottom of each area: breathing room before the next section */
 section.area { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px dashed var(--line); }
 
-@media print {
+/* ===== Design tokens + area separation + proficiency indicators ===== */
+:root { --line: #D8D8D0; --section-gap: 36px; }
+@media (prefers-color-scheme: dark) { :root { --line: #3A404A; } }
+body { font-size: 17px; line-height: 1.6; }
+main.container { max-width: 800px; }
+
+/* Major competency areas: each is its own bordered card with a heavy top bar */
+section.area {
+    margin: 56px 0 0;
+    padding: 0 28px 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 8px solid var(--blue);
+    border-radius: 6px;
 }
+section.area + section.area { margin-top: 64px; }
+.roadmap-h3 {
+    margin: 0 -28px 12px;
+    padding: 20px 28px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 1.5rem;
+}
+.roadmap-h4 { margin-top: var(--section-gap); }
+.roadmap-h2 { margin-top: calc(var(--section-gap) + 20px); }
+
+/* MASTER / USE / RECOGNIZE: one indicator system, readable without colour
+   MASTER = filled badge, ●●●   USE = outlined badge, ●●○   RECOGNIZE = dashed badge, ●○○ */
+.prio, .level h5 { text-transform: uppercase; }
+.prio { padding: 1px 10px; border: 1.5px solid var(--blue); font-size: 0.75rem; letter-spacing: .05em; white-space: nowrap; }
+.prio::before { margin-right: 6px; letter-spacing: 1px; font-size: 0.65rem; vertical-align: 1px; }
+.prio.master { background: var(--blue); border-style: solid; color: #fff; }
+.prio.master::before { content: "\25CF\25CF\25CF"; }
+.prio.use { background: var(--blue-soft); border-style: solid; color: var(--blue); }
+.prio.use::before { content: "\25CF\25CF\25CB"; }
+.prio.recognize { background: transparent; border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.prio.recognize::before { content: "\25CF\25CB\25CB"; }
+@media (prefers-color-scheme: dark) { .prio.master { color: #20242A; } }
+
+/* Level cards use the same three treatments */
+.level { border: 1.5px solid var(--blue); border-top-width: 6px; }
+.level.master { background: var(--blue-soft); border-style: solid; }
+.level.use { background: var(--card); border-style: solid; }
+.level.recognize { background: transparent; border-style: dashed; border-color: var(--muted); }
+.level h5 { color: var(--blue); }
+.level.recognize h5 { color: var(--muted); }
+.level h5::before { margin-right: 8px; font-size: 0.8rem; letter-spacing: 1px; }
+.level.master h5::before { content: "\25CF\25CF\25CF"; }
+.level.use h5::before { content: "\25CF\25CF\25CB"; }
+.level.recognize h5::before { content: "\25CF\25CB\25CB"; }
+
+@media (max-width: 576px) {
+    section.area { padding: 0 16px 20px; }
+    .roadmap-h3 { margin: 0 -16px 10px; padding: 14px 16px; }
+}
+@media print {
+    section.area { break-before: page; border-top-color: #000; }
+}
+
+/* Back-to-top button */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 1000; width: 48px; height: 48px; border: 2px solid var(--blue); border-radius: 50%; background: var(--card); color: var(--blue); font-size: 1.5rem; line-height: 1; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s, background .15s, color .15s; }
+.to-top.show { opacity: 1; visibility: visible; }
+.to-top:hover, .to-top:focus-visible { background: var(--blue); color: #fff; outline: none; }
+@media print { .to-top { display: none; } }
