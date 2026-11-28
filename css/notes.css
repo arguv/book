@@ -1,0 +1,48 @@
+/* Study-notes style for Q&A pages (loaded after temp.css; overrides only) */
+:root { --bg:#F5F5F0; --bg2:#E9E9E3; --text:#252525; --muted:#555555; --blue:#174EA6; --green:#176B37; --orange:#994B00; --blue-soft:#E1E8F3; --green-soft:#E0EDE3; --orange-soft:#F3E8DA; --line:#D3D3CB; --card:#FAFAF7; }
+@media (prefers-color-scheme: dark) {
+    :root { --bg:#20242A; --bg2:#2B3038; --text:#E6E6E6; --muted:#B0B4BA; --blue:#8AB4F8; --green:#81C995; --orange:#F2A65A; --blue-soft:#243247; --green-soft:#223829; --orange-soft:#3B2E1F; --line:#3A404A; --card:#262B33; }
+}
+body { background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--blue); }
+
+/* Cards: flat, no decoration */
+.qa-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: none; padding: 1.5rem 1.8rem 1.8rem; margin-bottom: 2.4rem; }
+.qa-card:hover { border-color: var(--blue); box-shadow: none; }
+
+/* Question = concept → blue, bold */
+.question-text { color: var(--blue); font-weight: 700; font-size: 1.4rem; }
+.question-text .highlight-q { background: none; padding: 0; border-radius: 0; border-bottom: 3px solid var(--blue-soft); }
+
+/* Answer = normal explanation → neutral text */
+.answer-content { background: transparent; color: var(--text); border-left: 4px solid var(--blue); border-radius: 0; padding: .4rem 0 .4rem 1.4rem; font-size: 1.02rem; line-height: 1.65; }
+.answer-content li { margin-bottom: .45rem; }
+.answer-content strong { color: var(--text); font-weight: 700; }
+.answer-content ol > li::marker { color: var(--green); font-weight: 700; }   /* sequences = process */
+.answer-content ul > li::marker { color: var(--blue); }
+.answer-content img { border-radius: 4px; border: 1px solid var(--line); }
+
+/* Tables */
+.answer-content .table { color: var(--text); background: var(--card); font-size: .94rem; }
+.answer-content .table td, .answer-content .table th { border-color: var(--line); vertical-align: top; }
+.answer-content .table thead th { background: var(--bg2); border-bottom: 2px solid var(--blue); }
+.answer-content .table-striped tbody tr:nth-of-type(odd) { background: var(--bg2); }
+
+/* Inline code, notes */
+.code-inline, code { font-family: "SF Mono", Menlo, Consolas, monospace; background: var(--bg2); color: var(--text); border-radius: 3px; padding: 1px 6px; }
+.meta-note { background: var(--bg2); color: var(--muted); border-radius: 3px; }
+.badge-senior { background: var(--blue-soft); color: var(--blue); }
+.divider-soft { border-top: 1px dashed var(--line); }
+
+/* Navigation menu */
+.floating-menu { background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: none; }
+.floating-menu::-webkit-scrollbar-thumb { background: var(--line); }
+.menu-header { border-bottom-color: var(--line); }
+.menu-header span { color: var(--muted); }
+.menu-item { color: var(--text); border-radius: 4px; }
+.menu-item:hover { background: var(--bg2); color: var(--text); }
+.menu-item.active { background: var(--blue-soft); color: var(--blue); border-left-color: var(--blue); }
+@media (max-width: 999px) {
+    .menu-item { background: var(--bg2); }
+    .menu-item.active { background: var(--blue-soft); }
+}
