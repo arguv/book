@@ -119,6 +119,65 @@ ul li{
     letter-spacing: 0.02em;
 }
 
+/* ----- content polish ----- */
+.answer-content ul {
+    padding-left: 0;
+    list-style: none;
+    margin: 1rem 0 0;
+}
+.answer-content ul > li {
+    position: relative;
+    padding: 0.7rem 1rem 0.7rem 2.4rem;
+    margin-bottom: 0.5rem;
+    background: white;
+    border: 1px solid #e0ecf7;
+    border-radius: 0.8rem;
+}
+.answer-content ul > li::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 1.2rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #2f7cb0;
+}
+.answer-content ul > li strong {
+    color: #0b2a44;
+}
+.answer-content ul > li.key-takeaway {
+    background: #eaf3fb;
+    border-color: #c5dcf0;
+}
+.answer-content pre {
+    background: #0f2437;
+    color: #e3eef8;
+    font-family: 'SF Mono', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    padding: 1.1rem 1.3rem;
+    border-radius: 0.9rem;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+}
+/* nested card (e.g. "Practical example") */
+.answer-content .qa-card {
+    margin: 1.5rem 0 0;
+    padding: 1.2rem 1.4rem 1.4rem;
+    box-shadow: none;
+    border-radius: 1.2rem;
+}
+.answer-content .qa-card .question-text {
+    font-size: 1.1rem;
+}
+.answer-content .qa-card .answer-content {
+    padding: 0;
+    background: none;
+    border-left: 0;
+}
+
 /* ----- FLOATING STICKY MENU (fixed position, always on screen) ----- */
 .floating-menu {
     position: fixed;
@@ -267,6 +326,20 @@ ul li{
     .answer-content {
         padding: 1rem 1rem;
         font-size: 0.98rem;
+    }
+    .answer-content ul > li {
+        padding: 0.6rem 0.8rem 0.6rem 1.9rem;
+    }
+    .answer-content ul > li::before {
+        left: 0.8rem;
+        top: 1.05rem;
+    }
+    .answer-content pre {
+        font-size: 0.8rem;
+        padding: 0.9rem 1rem;
+    }
+    .answer-content .qa-card {
+        padding: 1rem 0.9rem;
     }
     .floating-menu {
         padding: 1rem 0.8rem;
