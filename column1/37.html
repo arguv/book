@@ -37,17 +37,18 @@
 <div class="container" id="mainContent">
 
     <div class="qa-card" id="q1">
-        <div class="question-text"><span class="highlight-q">What is HTTP?</span></div>
+        <div class="question-text"><span class="highlight-q">Acronyms</span></div>
         <div class="answer-content">
             <ul>
+                <li>DNS (name → IP) → TCP (connect) → TLS (encrypt) → HTTP → response</li>
                 <li>HTTP (Hypertext Transfer Protocol) is a communication protocol that allows two systems to exchange information over a network.</li>
-                <li></li>
+                <li>ISP (Internet Service Provider) is the company that connects you to the Internet</li>
             </ul>
         </div>
     </div>
 
     <div class="qa-card" id="q2">
-        <div class="question-text"><span class="highlight-q">DNS (name → IP) → TCP (connect) → TLS (encrypt) → HTTP → response</span></div>
+        <div class="question-text"><span class="highlight-q">DNS lookup</span></div>
         <div class="answer-content">
             <ol>
                 <li><strong>DNS lookup</strong> — resolves NAME into an IP address (how domain names become IP addresses).
@@ -98,6 +99,75 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q3b">
+        <div class="question-text"><span class="highlight-q">Types of DNS Caching</span></div>
+        <div class="answer-content">
+            <p>DNS caching can be classified in two ways: <strong>where</strong> the cache lives (the levels a lookup passes through) and <strong>what</strong> gets cached (positive or negative answers).</p>
+
+            <h5>Part 1: Caching by location (5 main levels)</h5>
+            <p>When you type <code>example.com</code>, your computer checks each level in order and <mark>stops at the first one that has the answer</mark>:</p>
+            <pre><code><span style="color:#ffd166;font-weight:700">Browser</span> <span style="color:#7d8b99">→</span> <span style="color:#6ec8ff;font-weight:700">OS</span> <span style="color:#7d8b99">→</span> <span style="color:#9be564;font-weight:700">Router</span> <span style="color:#7d8b99">→</span> <span style="color:#ff9a62;font-weight:700">Resolver (ISP / 8.8.8.8)</span> <span style="color:#7d8b99">→</span> <span style="color:#d1a3ff;font-weight:700">Authoritative server</span>
+<span style="color:#ffd166;font-weight:700">(fastest)</span>                                          <span style="color:#d1a3ff;font-weight:700">(no cache, source of truth)</span></code></pre>
+            <div class="table-responsive mt-3">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Level</th>
+                            <th scope="col">Where it lives</th>
+                            <th scope="col">How to see or clear it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">1</th><td>Browser cache</td><td>Inside Chrome, Firefox, etc.</td><td>Chrome: <code>chrome://net-internals/#dns</code></td></tr>
+                        <tr><th scope="row">2</th><td>Application cache</td><td>Some programs keep their own (e.g. Java's JVM) / Company DNS infrastructure</td><td>Depends on the app</td></tr>
+                        <tr><th scope="row">3</th><td>OS cache</td><td>Operating system's resolver</td><td>Windows: <code>ipconfig /displaydns</code>, <code>ipconfig /flushdns</code><br>macOS: <code>sudo dscacheutil -flushcache</code><br>Linux: <code>resolvectl flush-caches</code></td></tr>
+                        <tr><th scope="row">4</th><td>Router cache</td><td>Home or office router</td><td>Restart the router</td></tr>
+                        <tr class="row-key"><th scope="row">5</th><td>Recursive resolver cache (ISP Cache)</td><td>ISP DNS, Google 8.8.8.8, Cloudflare 1.1.1.1</td><td>Can't be cleared by you; <mark>expires by TTL</mark></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>Browser cache</strong> — closest and fastest; entries live only briefly (Chrome keeps them about 1 minute).</li>
+                <li><strong>Application cache</strong> — some runtimes cache DNS themselves and <mark>can ignore TTL</mark>. Java can <mark>cache entries forever</mark> if misconfigured, a classic production bug.</li>
+                <li><strong>OS cache</strong> — shared by all apps. Before using it, the OS checks the hosts file (<code>/etc/hosts</code> or <code>C:\Windows\System32\drivers\etc\hosts</code>). It isn't a cache, but it is a <mark>manual override that wins over everything else</mark>.</li>
+                <li><strong>Router cache</strong> — many routers run a small DNS forwarder (like dnsmasq), so an answer looked up by one device speeds up every other device on the network.</li>
+                <li class="key-takeaway"><strong>Recursive resolver cache (ISP Cache)</strong> — the most important one. A <mark>single cache shared by millions of users</mark>: if anyone recently looked up <code>google.com</code>, the resolver doesn't need to ask the root, TLD or authoritative servers. This is <mark>where TTL matters most</mark>.</li>
+            </ul>
+
+            <hr>
+            <h5>Part 2: Caching by content (2 types)</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Type</th>
+                            <th scope="col">What is cached</th>
+                            <th scope="col">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Positive caching</th><td>Successful answers</td><td><code>example.com</code> → <code>93.184.215.14</code></td></tr>
+                        <tr><th scope="row">Negative caching</th><td>"Does not exist" answers (NXDOMAIN)</td><td><code>fakesite123.com</code> → doesn't exist</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><mark>Without negative caching,</mark> a mistyped or fake domain would make the resolver ask the authoritative servers again on every request. How long a "no" answer is cached comes from the domain's SOA record (RFC 2308).</li>
+            </ul>
+
+            <hr>
+            <h5>What to remember</h5>
+            <ul>
+                <li><strong>Cache location:</strong> Browser → OS → Router → Recursive resolver → Application.</li>
+                <li><strong>TTL:</strong> <mark>how long a DNS record can normally remain in a cache</mark>; it controls all of them.</li>
+                <li><strong>Positive / negative caching:</strong> whether a successful or unsuccessful result is cached.</li>
+                <li class="key-takeaway"><strong>DNS propagation:</strong> if you change a DNS record and some users still see the old IP, old cached copies are waiting for their TTL to expire. <mark>Nothing is actually "spreading".</mark></li>
+                <li><mark>DNS caching stores DNS records only,</mark> not website files, images, JavaScript or HTML; those belong to other caching mechanisms.</li>
+            </ul>
         </div>
     </div>
 

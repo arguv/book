@@ -162,6 +162,13 @@ ul li{
     overflow-x: auto;
     white-space: pre;
 }
+.answer-content pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+}
 /* nested card (e.g. "Practical example") */
 .answer-content .qa-card {
     margin: 1.5rem 0 0;
@@ -354,4 +361,23 @@ ul li{
 /* smooth scroll behaviour */
 html {
     scroll-behavior: smooth;
+}
+/* emphasis helpers */
+.answer-content h5 {
+    margin: 1.2rem 0 0.7rem;
+    padding-left: 0.7rem;
+    border-left: 4px solid #2f7fc1;
+    font-weight: 700;
+    color: #0b2a44;
+}
+.answer-content mark {
+    background: #fff1b8;
+    color: inherit;
+    padding: 0 0.25em;
+    border-radius: 0.25em;
+}
+.answer-content tr.row-key > th,
+.answer-content tr.row-key > td {
+    background: #eaf3fb;
+    font-weight: 600;
 }
