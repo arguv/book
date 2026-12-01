@@ -48,6 +48,9 @@
                 <li>TCP (Transmission Control Protocol) one of the fundamental protocols of the Internet</li>
                 <li>QUIC (Quick UDP Internet Connections) modern transport protocol that provides reliable, secure communication over UDP</li>
                 <li>UDP (User Datagram Protocol) is a transport-layer protocol, focuses on sending data with minimal transport overhead</li>
+                <li>TLS (Transport Layer Security) / (the old name was SSL) is a security protocol that encrypts communication between a client (browser) and a server</li>
+                <li>NXDOMAIN (Non-Existent Domain) is a DNS response code indicating that the domain name does not exist</li>
+                <li>OpenSSL is an open-source cryptography toolkit that implements SSL/TLS</li>
             </ul>
         </div>
     </div>
@@ -391,11 +394,71 @@ Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
     </div>
 
     <div class="qa-card" id="q9">
-        <div class="question-text"><span class="highlight-q"></span></div>
+        <div class="question-text"><span class="highlight-q">TCP 3-Way Handshake</span></div>
         <div class="answer-content">
+            <p>Before any data is sent, TCP sets up a connection in 3 steps. The browser starts it, and the server answers.</p>
+            <pre><code><span style="color:#9be564;font-weight:700">Browser</span>                              <span style="color:#6ec8ff;font-weight:700">Server</span> (google.com:443)
+   │                                    │
+   │ ──────── 1. SYN ────────────────►  │
+   │                                    │
+   │ ◄─────── 2. SYN + ACK ──────────── │   ◄── server → browser!
+   │                                    │
+   │ ──────── 3. ACK ────────────────►  │
+   │                                    │
+   │ ESTABLISHED                        │ ESTABLISHED</code></pre>
+<br>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Step</th>
+                            <th scope="col">Direction</th>
+                            <th scope="col">Flags</th>
+                            <th scope="col">Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">1</th><td><span style="color:#9be564;font-weight:700">Browser</span> <span style="color:#7d8b99">→</span> <span style="color:#6ec8ff;font-weight:700">Server</span></td><td>SYN</td><td>"I want to connect. My starting number is X."</td></tr>
+                        <tr><th scope="row">2</th><td><span style="color:#6ec8ff;font-weight:700">Server</span> <span style="color:#7d8b99">→</span> <span style="color:#9be564;font-weight:700">Browser</span></td><td>SYN + ACK</td><td>"OK, I got X. My starting number is Y."</td></tr>
+                        <tr><th scope="row">3</th><td><span style="color:#9be564;font-weight:700">Browser</span> <span style="color:#7d8b99">→</span> <span style="color:#6ec8ff;font-weight:700">Server</span></td><td>ACK</td><td>"Got your Y. Let's go!"</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Abbreviations</strong></p>
             <ul>
-                <li></li>
-                <li></li>
+                <li><strong>SYN</strong> — Synchronize: "let's agree on starting sequence numbers."</li>
+                <li><strong>ACK</strong> — Acknowledgment: "I received your number."</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q10">
+        <div class="question-text"><span class="highlight-q">SSL / TLS Versions</span></div>
+        <div class="answer-content">
+            <p><strong>All Versions Compared</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Version</th>
+                            <th scope="col">Year</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Key problem / feature</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🔴 SSL 1.0</th><td>1994</td><td>🚫 Never released</td><td>Serious flaws found before launch</td></tr>
+                        <tr><th scope="row">🔴 SSL 2.0</th><td>1995</td><td>☠️ Banned (2011)</td><td>Weak design, easy to attack</td></tr>
+                        <tr><th scope="row">🔴 SSL 3.0</th><td>1996</td><td>☠️ Banned (2015)</td><td>🐩 POODLE attack (2014)</td></tr>
+                        <tr><th scope="row">🟠 TLS 1.0</th><td>1999</td><td>❌ Deprecated (2021)</td><td>🦁 BEAST attack, old ciphers</td></tr>
+                        <tr><th scope="row">🟠 TLS 1.1</th><td>2006</td><td>❌ Deprecated (2021)</td><td>No modern ciphers, SHA-1</td></tr>
+                        <tr><th scope="row">🟢 TLS 1.2</th><td>2008</td><td>✅ Acceptable</td><td>Secure if configured well, 2 RTT</td></tr>
+                        <tr><th scope="row">🟢 TLS 1.3</th><td>2018</td><td>⭐ Recommended</td><td>Faster (1 RTT), simpler, safer</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li class="key-takeaway">🌐 <strong>All major browsers removed TLS 1.0 and 1.1 in 2020.</strong> Today you'll only see 1.2 and 1.3.</li>
             </ul>
         </div>
     </div>
