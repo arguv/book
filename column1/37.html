@@ -41,8 +41,13 @@
         <div class="answer-content">
             <ul>
                 <li>DNS (name → IP) → TCP (connect) → TLS (encrypt) → HTTP → response</li>
-                <li>HTTP (Hypertext Transfer Protocol) is a communication protocol that allows two systems to exchange information over a network.</li>
+                <li>HTTP (Hypertext Transfer Protocol) is a communication protocol that allows two systems to exchange information over a network</li>
                 <li>ISP (Internet Service Provider) is the company that connects you to the Internet</li>
+                <li>TLD (Top-Level Domain) the last part of the name (.com, .org, .am, .ru)</li>
+                <li>TTL (Time To Live) determines how long record can be cached</li>
+                <li>TCP (Transmission Control Protocol) one of the fundamental protocols of the Internet</li>
+                <li>QUIC (Quick UDP Internet Connections) modern transport protocol that provides reliable, secure communication over UDP</li>
+                <li>UDP (User Datagram Protocol) is a transport-layer protocol, focuses on sending data with minimal transport overhead</li>
             </ul>
         </div>
     </div>
@@ -162,7 +167,7 @@
             <hr>
             <h5>What to remember</h5>
             <ul>
-                <li><strong>Cache location:</strong> Browser → OS → Router → Recursive resolver → Application.</li>
+                <li><strong>Cache location:</strong> Browser → Application → OS → Router → Recursive resolver.</li>
                 <li><strong>TTL:</strong> <mark>how long a DNS record can normally remain in a cache</mark>; it controls all of them.</li>
                 <li><strong>Positive / negative caching:</strong> whether a successful or unsuccessful result is cached.</li>
                 <li class="key-takeaway"><strong>DNS propagation:</strong> if you change a DNS record and some users still see the old IP, old cached copies are waiting for their TTL to expire. <mark>Nothing is actually "spreading".</mark></li>
@@ -239,7 +244,7 @@
     </div>
 
     <div class="qa-card" id="q6">
-        <div class="question-text"><span class="highlight-q">Practical technology ecosystem</span></div>
+        <div class="question-text"><span class="highlight-q">Practical technology</span></div>
         <div class="answer-content">
             <p><strong>1. Postman</strong></p>
             <p>Used to test APIs without writing frontend code.</p>
@@ -312,6 +317,80 @@
     </div>
 
     <div class="qa-card" id="q7">
+        <div class="question-text"><span class="highlight-q">Cache Miss</span></div>
+        <div class="answer-content">
+            <p>When no cache has the answer, the resolver has to go find it. It asks 3 servers, one after another.</p>
+            <hr>
+
+            <p><strong>The Big Picture</strong></p>
+            <pre><code>Your PC
+   │  "Where is google.com?"  (ONE question)
+   ▼
+Ucom Resolver ── cache miss ❌
+   │
+   ├──1──► Root DNS        "I don't know google.com, but here are the .com servers"
+   │
+   ├──2──► TLD DNS (.com)  "I don't know the IP, but here are Google's nameservers"
+   │
+   └──3──► Authoritative   "google.com = 142.250.x.x, TTL 300" ✅
+   │
+   ▼
+Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
+            <ul>
+                <li class="key-takeaway"><strong>Root and TLD don't know the final IP.</strong> <mark>They only point to the next server</mark>, like asking for directions.</li>
+            </ul>
+            <hr>
+
+            <p><strong>1. Root DNS Servers</strong></p>
+            <p>The top of the DNS tree. They only know who manages each TLD (.com, .am, .org...).</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Fact</th>
+                            <th scope="col">Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Names</th><td>13 names: a.root-servers.net → m.root-servers.net</td></tr>
+                        <tr><th scope="row">Real servers</th><td>1,000+ machines worldwide behind those 13 names (Anycast)</td></tr>
+                        <tr><th scope="row">Run by</th><td>12 organizations (Verisign, NASA, ICANN, US Army, RIPE...)</td></tr>
+                        <tr><th scope="row">How the resolver finds them</th><td>A built-in file called root hints, with their IPs hard-coded</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q8">
+        <div class="question-text"><span class="highlight-q">TCP vs UDP vs QUIC</span></div>
+        <div class="answer-content">
+            <p>This comparison is especially important for system architecture studies.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Feature</th>
+                            <th scope="col">TCP</th>
+                            <th scope="col">UDP</th>
+                            <th scope="col">QUIC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Transport basis</th><td>TCP</td><td>UDP</td><td>UDP</td></tr>
+                        <tr><th scope="row">Handshake</th><td>Yes</td><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row">Reliable delivery</th><td>Built in</td><td>No</td><td>Built in</td></tr>
+                        <tr><th scope="row">Ordering</th><td>Yes</td><td>No</td><td>Per stream</td></tr>
+                        <tr><th scope="row">Retransmission</th><td>Yes</td><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row">Encryption</th><td>Separate TLS</td><td>Not built in</td><td>TLS 1.3 integrated</td></tr>
+                        <tr><th scope="row">Multiplexed streams</th><td>Via HTTP/2</td><td>Application-dependent</td><td>Built in</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q9">
         <div class="question-text"><span class="highlight-q"></span></div>
         <div class="answer-content">
             <ul>
@@ -325,6 +404,8 @@
 
 
 </div>
+
+<button type="button" id="toTop" class="to-top" aria-label="Scroll to top" title="Back to top">&#8593;</button>
 
 <!-- scripts -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
