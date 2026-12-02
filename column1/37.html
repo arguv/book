@@ -55,7 +55,9 @@
                 <li><strong>OpenSSL</strong> is an open-source cryptography toolkit that implements SSL/TLS</li>
                 <li><strong>SSH</strong> <span class="paren">(Secure Shell)</span> is a network protocol that allows you to securely connect to and manage another computer over a network</li>
                 <li><strong>Head-of-Line (HOL) Blocking</strong> is the problem that cannot get its response before the previous response has finished</li>
-                <li>Multiplexing is multiple independent conversations sharing one connection</li>
+                <li><strong>Multiplexing</strong> is multiple independent conversations sharing one connection</li>
+                <li><strong>API</strong> (Application Programming Interface) a set of rules for how one program asks another program for something</li>
+                <li><strong>REST</strong> (Representational State Transfer) is a style for designing web APIs on top of HTTP</li>
             </ul>
         </div>
     </div>
@@ -549,6 +551,266 @@ Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
    │                                                │
    │ ══ 5️⃣ 🔒 Encrypted shell session ════════════ │   $ commands...</code></pre>
             <img src="../images/SSH-flow.jpeg" alt="SSH public key authentication flow between client and server">
+        </div>
+    </div>
+
+    <div class="qa-card" id="q15">
+        <div class="question-text"><span class="highlight-q">REST API</span></div>
+        <div class="answer-content">
+            <p><strong>The main idea:</strong> <mark>everything is a resource</mark> (a user, an order, a product). Each resource has its own URL, and you act on it with the standard HTTP methods.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">HTTP method</th>
+                            <th scope="col">Example</th>
+                            <th scope="col">Typical status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Read a list</th><td><strong>GET</strong></td><td><code>GET /users</code></td><td>200 OK</td></tr>
+                        <tr><th scope="row">Read one item</th><td><strong>GET</strong></td><td><code>GET /users/42</code></td><td>200 OK / 404 Not Found</td></tr>
+                        <tr><th scope="row">Create</th><td><strong>POST</strong></td><td><code>POST /users</code></td><td>201 Created</td></tr>
+                        <tr><th scope="row">Replace</th><td><strong>PUT</strong></td><td><code>PUT /users/42</code></td><td>200 / 204</td></tr>
+                        <tr><th scope="row">Partially update</th><td><strong>PATCH</strong></td><td><code>PATCH /users/42</code></td><td>200 / 204</td></tr>
+                        <tr><th scope="row">Delete</th><td><strong>DELETE</strong></td><td><code>DELETE /users/42</code></td><td>204 No Content</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>REST Principles</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Principle</th>
+                            <th scope="col">Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🧍‍♂️🖥️ Client–Server</th><td>Frontend and backend are separate</td></tr>
+                        <tr><th scope="row">🧠❌ Stateless</th><td>Each request carries everything needed (e.g. a token). The server doesn't remember previous requests.</td></tr>
+                        <tr><th scope="row">💾 Cacheable</th><td>Responses say whether they can be cached (<code>Cache-Control</code>)</td></tr>
+                        <tr><th scope="row">🔗 Uniform interface</th><td>Same rules everywhere: URLs + HTTP methods + status codes</td></tr>
+                        <tr><th scope="row">🧅 Layered</th><td>Load balancers, proxies and CDNs can sit in between, invisibly</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>REST Pros &amp; Cons</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">👍 Pros</th>
+                            <th scope="col">👎 Cons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>🧑‍🤝‍🧑 Simple, everyone knows it</td><td>🐢 JSON is text, so it's bigger and slower to parse</td></tr>
+                        <tr><td>🌐 Works directly in browsers</td><td>📭 No built-in contract (you need OpenAPI for that)</td></tr>
+                        <tr><td>🧪 Easy to test (curl, Postman)</td><td>📦 Over-fetching: you might get more data than you need</td></tr>
+                        <tr><td>💾 Uses HTTP caching</td><td>🔄 No native streaming</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q16">
+        <div class="question-text"><span class="highlight-q">gRPC</span></div>
+        <div class="answer-content">
+            <p>📖 Created by Google (open-sourced in 2015, based on their internal system "Stubby").</p>
+            <p>😄 Fun fact: Google says the "g" means something different in each release (good, green, glorious...).</p>
+            <hr>
+            <p><strong>💡 Core Idea</strong></p>
+            <p>Call a function on another server <mark>as if it were local</mark>. 📞</p>
+            <pre><code><span style="color:#ffd166;font-weight:700">REST:</span>  "GET /users/42"            ← think in URLs 🔗
+<span style="color:#9be564;font-weight:700">gRPC:</span>  userService.GetUser(42)    ← think in functions 🧩</code></pre>
+            <br>
+            <p>📖 This style is called <strong>RPC = Remote Procedure Call</strong></p>
+            <hr>
+            <p><strong>🧱 Built On 2 Technologies</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Technology</th>
+                            <th scope="col">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🚀 HTTP/2</th><td>Fast transport: many calls over one connection, streaming support</td></tr>
+                        <tr><th scope="row">📦 Protocol Buffers (Protobuf)</th><td>Binary data format: small and fast to process</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>gRPC Pros &amp; Cons</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">👍 Pros</th>
+                            <th scope="col">👎 Cons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>⚡ Very fast, small messages</td><td>🌐 No direct browser support (needs gRPC-Web + a proxy)</td></tr>
+                        <tr><td>📄 Strict contract: type errors caught early</td><td>👀 Binary, so it's not human-readable</td></tr>
+                        <tr><td>🔁 Streaming built in</td><td>🧪 Harder to test (curl doesn't work, use grpcurl)</td></tr>
+                        <tr><td>⚙️ Code generation for many languages</td><td>📚 Steeper learning curve</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q17">
+        <div class="question-text"><span class="highlight-q">OpenAPI</span></div>
+        <div class="answer-content">
+            <p>📖 A standard format (YAML or JSON) for <mark>describing a REST API</mark>: every endpoint, parameter, request and response. 📄</p>
+            <p>📜 <strong>History:</strong> it was originally called the Swagger Specification. In 2016 it was donated to the Linux Foundation and renamed OpenAPI.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name today</th>
+                            <th scope="col">What it is</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">📘 OpenAPI</th><td>The specification (the format)</td></tr>
+                        <tr><th scope="row">🛠️ Swagger</th><td>A set of tools for it (Swagger UI, Swagger Editor...)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>📄 Example: openapi.yaml</strong></p>
+            <pre><code>openapi: 3.1.0
+info:
+  title: User API
+  version: 1.0.0
+
+paths:
+  /users/{id}:
+    get:
+      summary: Get a user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: User found ✅
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found ❌
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:   { type: integer }
+        name: { type: string }
+        city: { type: string }</code></pre>
+            <hr>
+            <p><strong>🧰 What You Can Do With an OpenAPI File</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Tool / Use</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">📖 Swagger UI / Redoc</th><td>Beautiful, interactive docs, with "Try it out" buttons 🖱️</td></tr>
+                        <tr><th scope="row">⚙️ Code generation</th><td>Auto-generate client SDKs (TypeScript, Java, Python...)</td></tr>
+                        <tr><th scope="row">✅ Validation</th><td>Reject requests that don't match the contract</td></tr>
+                        <tr><th scope="row">🧪 Mock servers</th><td>Frontend can start working before the backend is ready</td></tr>
+                        <tr><th scope="row">📮 Import into Postman</th><td>All endpoints ready to test</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🔄 Two Ways to Work With OpenAPI</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Approach</th>
+                            <th scope="col">How</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">📝 Design-first</th><td>Write <code>openapi.yaml</code> first → generate code</td></tr>
+                        <tr><th scope="row">💻 Code-first</th><td>Write code with annotations → the framework generates <code>openapi.yaml</code> (e.g. FastAPI, Spring, NestJS)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li class="key-takeaway">💡 <strong>FastAPI example:</strong> write the code, then open <code>/docs</code> and Swagger UI is already there. ✨</li>
+            </ul>
+            <hr>
+            <p><strong>⚔️ REST vs gRPC: Side-by-Side</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            <th scope="col">🌐 REST</th>
+                            <th scope="col">⚡ gRPC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🧠 Thinking model</th><td>Resources + URLs</td><td>Functions / methods</td></tr>
+                        <tr><th scope="row">📦 Data format</th><td>JSON (text) 📝</td><td>Protobuf (binary) 🔢</td></tr>
+                        <tr><th scope="row">🚀 Transport</th><td>HTTP/1.1 or HTTP/2</td><td>HTTP/2 (required)</td></tr>
+                        <tr><th scope="row">📄 Contract</th><td>Optional (OpenAPI)</td><td>Required (<code>.proto</code>)</td></tr>
+                        <tr><th scope="row">⚡ Speed</th><td>🟡 Good</td><td>🟢 Very fast</td></tr>
+                        <tr><th scope="row">🔁 Streaming</th><td>❌ Limited</td><td>✅ Built in</td></tr>
+                        <tr><th scope="row">🌐 Browser</th><td>✅ Native</td><td>⚠️ Needs gRPC-Web</td></tr>
+                        <tr><th scope="row">👀 Readable</th><td>✅ Yes</td><td>❌ No (binary)</td></tr>
+                        <tr><th scope="row">🧪 Testing tools</th><td>curl, Postman</td><td>grpcurl, Postman, BloomRPC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🎯 When to Use Which?</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Situation</th>
+                            <th scope="col">Choice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🌍 Public API (for other companies, mobile, browser)</th><td>🌐 REST + 📘 OpenAPI</td></tr>
+                        <tr><th scope="row">🏢 Internal microservices talking to each other</th><td>⚡ gRPC</td></tr>
+                        <tr><th scope="row">📡 Real-time streaming between services</th><td>⚡ gRPC</td></tr>
+                        <tr><th scope="row">🧑‍💻 Simple CRUD app with a web frontend</th><td>🌐 REST</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🏗️ Common Real-World Architecture</strong></p>
+            <pre><code>📱 Browser / Mobile
+      │  🌐 REST + JSON  (documented with 📘 OpenAPI)
+      ▼
+🚪 API Gateway
+      │  ⚡ gRPC + Protobuf  (fast, internal)
+      ├──► 👤 User Service
+      ├──► 📦 Order Service
+      └──► 💳 Payment Service</code></pre>
         </div>
     </div>
 
