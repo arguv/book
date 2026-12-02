@@ -40,17 +40,22 @@
         <div class="question-text"><span class="highlight-q">Acronyms</span></div>
         <div class="answer-content">
             <ul>
-                <li>DNS (name → IP) → TCP (connect) → TLS (encrypt) → HTTP → response</li>
-                <li>HTTP (Hypertext Transfer Protocol) is a communication protocol that allows two systems to exchange information over a network</li>
-                <li>ISP (Internet Service Provider) is the company that connects you to the Internet</li>
-                <li>TLD (Top-Level Domain) the last part of the name (.com, .org, .am, .ru)</li>
-                <li>TTL (Time To Live) determines how long record can be cached</li>
-                <li>TCP (Transmission Control Protocol) one of the fundamental protocols of the Internet</li>
-                <li>QUIC (Quick UDP Internet Connections) modern transport protocol that provides reliable, secure communication over UDP</li>
-                <li>UDP (User Datagram Protocol) is a transport-layer protocol, focuses on sending data with minimal transport overhead</li>
-                <li>TLS (Transport Layer Security) / (the old name was SSL) is a security protocol that encrypts communication between a client (browser) and a server</li>
-                <li>NXDOMAIN (Non-Existent Domain) is a DNS response code indicating that the domain name does not exist</li>
-                <li>OpenSSL is an open-source cryptography toolkit that implements SSL/TLS</li>
+                <li><strong>DNS</strong> <span class="paren">(name → IP)</span> → TCP <span class="paren">(connect)</span> → TLS <span class="paren">(encrypt)</span> → HTTP → response</li>
+                <li><strong>HTTP</strong> <span class="paren">(Hypertext Transfer Protocol)</span>  is an application-layer protocol used by clients and servers to exchange resources</li>
+                <li><strong>DNS</strong> (Domain Name System) is the distributed naming system that stores and provides DNS records.</li>
+                <li><strong>ISP</strong> <span class="paren">(Internet Service Provider)</span> is the company that connects you to the Internet</li>
+                <li><strong>TLD</strong> <span class="paren">(Top-Level Domain)</span> the last part of the name (.com, .org, .am, .ru)</li>
+                <li><strong>TTL</strong> <span class="paren">(Time To Live)</span> determines how long record can be cached</li>
+                <li class="transport-row"><strong>TCP</strong> <span class="paren">(Transmission Control Protocol)</span> is a transport-layer protocol of the Internet (reliable, ordered)</li>
+                <li class="transport-row"><strong>UDP</strong> <span class="paren">(User Datagram Protocol)</span> is a transport-layer protocol, focuses on sending data with minimal transport overhead (fast, no guarantees)</li>
+                <li class="transport-row"><strong>QUIC</strong> <span class="paren">(Quick UDP Internet Connections)</span> is a modern transport-layer protocol that provides reliable, secure communication over UDP (reliable like TCP, faster to connect, built on UDP)</li>
+                <li class="security-row"><strong>TLS</strong> <span class="paren">(Transport Layer Security)</span> / <span class="paren">(the old name was SSL)</span> is a security layer that encrypts communication between a client (browser) and a server</li>
+                <li class="security-row"><strong>mTLS</strong> <span class="paren">(Mutual Transport Layer Security)</span> is an extension of the standard TLS authentication process in which both the client and the server authenticate each other using digital certificates.</li>
+                <li><strong>NXDOMAIN</strong> <span class="paren">(Non-Existent Domain)</span> is a DNS response code indicating that the domain name does not exist</li>
+                <li><strong>OpenSSL</strong> is an open-source cryptography toolkit that implements SSL/TLS</li>
+                <li><strong>SSH</strong> <span class="paren">(Secure Shell)</span> is a network protocol that allows you to securely connect to and manage another computer over a network</li>
+                <li><strong>Head-of-Line (HOL) Blocking</strong> is the problem that cannot get its response before the previous response has finished</li>
+                <li>Multiplexing is multiple independent conversations sharing one connection</li>
             </ul>
         </div>
     </div>
@@ -110,7 +115,7 @@
         </div>
     </div>
 
-    <div class="qa-card" id="q3b">
+    <div class="qa-card" id="q4">
         <div class="question-text"><span class="highlight-q">Types of DNS Caching</span></div>
         <div class="answer-content">
             <p>DNS caching can be classified in two ways: <strong>where</strong> the cache lives (the levels a lookup passes through) and <strong>what</strong> gets cached (positive or negative answers).</p>
@@ -179,40 +184,6 @@
         </div>
     </div>
 
-    <div class="qa-card" id="q4">
-        <div class="question-text"><span class="highlight-q">HTTP versions</span></div>
-        <div class="answer-content">
-            <img src="../images/http-version.jpeg" alt="HTTP protocol versions">
-            <hr>
-            <ul>
-                <li><strong>HTTP/0.9</strong> – Very simple protocol: GET only, HTML response, no headers or status codes.</li>
-                <li><strong>HTTP/1.0</strong> – Headers, status codes, multiple methods, basic request-response communication.</li>
-                <li><strong>HTTP/1.1</strong> – Persistent connections by default, Host header, chunked transfer.</li>
-                <li><strong>HTTP/2</strong> – Multiplexing, binary framing, header compression (HPACK).</li>
-                <li><strong>HTTP/3</strong> – Uses QUIC over UDP instead of TCP, multiplexed streams.</li>
-            </ul>
-            <hr>
-            <p><strong>HTTP/1.1</strong></p>
-            <ul>
-                <li>Usually one active request at a time per connection.</li>
-                <li>Persistent connections are supported.</li>
-                <li>Multiple connections are commonly used for parallel requests.</li>
-            </ul>
-            <p><strong>HTTP/2</strong></p>
-            <ul>
-                <li>Multiple independent streams can share one connection.</li>
-                <li>Binary framing.</li>
-                <li>HPACK header compression.</li>
-            </ul>
-            <p><strong>HTTP/3</strong></p>
-            <ul>
-                <li>Uses QUIC, which runs over UDP.</li>
-                <li>Reduces connection establishment latency in many situations.</li>
-                <li>Avoids TCP-level head-of-line blocking between independent streams.</li>
-            </ul>
-        </div>
-    </div>
-
     <div class="qa-card" id="q5">
         <div class="question-text"><span class="highlight-q">Related concepts</span></div>
         <div class="answer-content">
@@ -249,7 +220,7 @@
     <div class="qa-card" id="q6">
         <div class="question-text"><span class="highlight-q">Practical technology</span></div>
         <div class="answer-content">
-            <p><strong>1. Postman</strong></p>
+            <p class="tool-title tool-postman"><strong>1. Postman</strong> <a class="tool-link" href="https://www.postman.com/" target="_blank" rel="noopener">🔗 Official website</a></p>
             <p>Used to test APIs without writing frontend code.</p>
             <ul>
                 <li>Send GET, POST, PUT, PATCH and DELETE requests.</li>
@@ -257,10 +228,10 @@
                 <li>Inspect responses, headers and status codes.</li>
                 <li>Organize API requests into collections.</li>
             </ul>
-            <p>Useful for everyday backend development and API testing. <a href="https://www.postman.com/" target="_blank" rel="noopener">Official website</a></p>
+            <p>Useful for everyday backend development and API testing.</p>
             <hr>
 
-            <p><strong>2. cURL</strong></p>
+            <p class="tool-title tool-curl"><strong>2. cURL</strong> <a class="tool-link" href="https://curl.se/" target="_blank" rel="noopener">🔗 Official website</a></p>
             <p>A command-line tool for making HTTP requests.</p>
             <p>Example:</p>
             <pre><code>curl -X GET https://api.example.com/users \
@@ -271,10 +242,10 @@
                 <li>Automate API calls in scripts.</li>
                 <li>Test endpoints on remote servers.</li>
             </ul>
-            <p>Especially useful for Linux, backend development and production troubleshooting. <a href="https://curl.se/" target="_blank" rel="noopener">Official website</a></p>
+            <p>Especially useful for Linux, backend development and production troubleshooting.</p>
             <hr>
 
-            <p><strong>3. Nginx</strong></p>
+            <p class="tool-title tool-nginx"><strong>3. Nginx</strong> <a class="tool-link" href="https://nginx.org/" target="_blank" rel="noopener">🔗 Official website</a></p>
             <p>A web server that can also work as a reverse proxy and load balancer.</p>
             <ul>
                 <li>Receive incoming HTTP requests.</li>
@@ -283,10 +254,10 @@
                 <li>Handle TLS termination and static files.</li>
                 <li>Configure request limits and timeouts.</li>
             </ul>
-            <p>Important for understanding how backend applications run in production. <a href="https://nginx.org/" target="_blank" rel="noopener">Official website</a></p>
+            <p>Important for understanding how backend applications run in production.</p>
             <hr>
 
-            <p><strong>4. Wireshark</strong></p>
+            <p class="tool-title tool-wireshark"><strong>4. Wireshark</strong> <a class="tool-link" href="https://www.wireshark.org/" target="_blank" rel="noopener">🔗 Official website</a></p>
             <p>A network protocol analyzer.</p>
             <ul>
                 <li>Capture network packets.</li>
@@ -295,7 +266,7 @@
                 <li>Investigate connection resets and retransmissions.</li>
                 <li>Troubleshoot network communication problems.</li>
             </ul>
-            <p>More useful for advanced networking and SRE troubleshooting than everyday API development. <a href="https://www.wireshark.org/" target="_blank" rel="noopener">Official website</a></p>
+            <p>More useful for advanced networking and SRE troubleshooting than everyday API development.</p>
             <hr>
 
             <p><strong>Priority</strong></p>
@@ -309,10 +280,10 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">cURL</th><td>High</td><td>Essential for API testing and troubleshooting</td></tr>
-                        <tr><th scope="row">Postman</th><td>High</td><td>Convenient API testing and debugging</td></tr>
-                        <tr><th scope="row">Nginx</th><td>High</td><td>Important for production infrastructure</td></tr>
-                        <tr><th scope="row">Wireshark</th><td>Medium</td><td>Advanced network troubleshooting</td></tr>
+                        <tr><th scope="row" class="tool-curl">cURL</th><td>High</td><td>Essential for API testing and troubleshooting</td></tr>
+                        <tr><th scope="row" class="tool-postman">Postman</th><td>High</td><td>Convenient API testing and debugging</td></tr>
+                        <tr><th scope="row" class="tool-nginx">Nginx</th><td>High</td><td>Important for production infrastructure</td></tr>
+                        <tr><th scope="row" class="tool-wireshark">Wireshark</th><td>Medium</td><td>Advanced network troubleshooting</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -433,6 +404,36 @@ Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
     </div>
 
     <div class="qa-card" id="q10">
+        <div class="question-text"><span class="highlight-q">TLS</span></div>
+        <div class="answer-content">
+            <p><strong>TLS</strong> is a cryptographic protocol that provides secure communication between a client and a server over an untrusted network, such as the Internet.</p>
+            <p>Its main purpose is to provide three essential security properties:</p>
+            <ol>
+                <li><strong>Confidentiality</strong> — Data is encrypted so unauthorized parties cannot read it.</li>
+                <li><strong>Integrity</strong> — Data cannot be modified in transit without the modification being detected.</li>
+                <li><strong>Authentication</strong> — The client verifies that the server is genuinely who it claims to be, usually through a digital certificate.</li>
+            </ol>
+            <p>TLS is commonly used with:</p>
+            <ul>
+                <li>HTTPS (HTTP over TLS).</li>
+                <li>Secure email communication.</li>
+                <li>APIs and microservice communication.</li>
+                <li>Database connections.</li>
+                <li>VPNs and other secure network protocols.</li>
+            </ul>
+            <img src="../images/TLS-flow.jpeg" alt="TLS handshake process between client and server">
+            <hr>
+            <p><strong>2. What is mTLS?</strong></p>
+            <p><strong>mTLS (Mutual Transport Layer Security)</strong> is an extension of the standard TLS authentication process in which both the client and the server authenticate each other using digital certificates.</p>
+            <p>The main difference is:</p>
+            <ul>
+                <li><strong>TLS:</strong> The client verifies the server's identity.</li>
+                <li class="key-takeaway"><strong>mTLS:</strong> The client verifies the server, and the server verifies the client.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q11">
         <div class="question-text"><span class="highlight-q">SSL / TLS Versions</span></div>
         <div class="answer-content">
             <p><strong>All Versions Compared</strong></p>
@@ -460,6 +461,94 @@ Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
             <ul>
                 <li class="key-takeaway">🌐 <strong>All major browsers removed TLS 1.0 and 1.1 in 2020.</strong> Today you'll only see 1.2 and 1.3.</li>
             </ul>
+        </div>
+    </div>
+
+
+    <div class="qa-card" id="q12">
+        <div class="question-text"><span class="highlight-q">TLS vs mTLS</span></div>
+        <div class="answer-content">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Feature</th>
+                            <th scope="col">TLS</th>
+                            <th scope="col">mTLS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Server certificate</th><td>Required</td><td>Required</td></tr>
+                        <tr class="row-diff"><th scope="row">🔶 Client certificate</th><td>Not normally required</td><td><strong>Required</strong></td></tr>
+                        <tr><th scope="row">Server authentication</th><td>Yes</td><td>Yes</td></tr>
+                        <tr class="row-diff"><th scope="row">🔶 Client authentication</th><td>Not through a certificate</td><td><strong>Yes</strong></td></tr>
+                        <tr><th scope="row">Encryption</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">Data integrity</th><td>Yes</td><td>Yes</td></tr>
+                        <tr class="row-diff"><th scope="row">🔶 Complexity</th><td>Lower</td><td><strong>Higher</strong></td></tr>
+                        <tr class="row-diff"><th scope="row">🔶 Typical use</th><td>Public HTTPS websites</td><td><strong>Internal microservices, APIs, financial systems</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q13">
+        <div class="question-text"><span class="highlight-q">HTTP versions</span></div>
+        <div class="answer-content">
+            <img src="../images/http-version.jpeg" alt="HTTP protocol versions">
+            <hr>
+            <ul>
+                <li><strong>HTTP/0.9</strong> – Very simple protocol: GET only, HTML response, no headers or status codes.</li>
+                <li><strong>HTTP/1.0</strong> – Headers, status codes, multiple methods, basic request-response communication.</li>
+                <li><strong>HTTP/1.1</strong> – Persistent connections by default, Host header, chunked transfer.</li>
+                <li><strong>HTTP/2</strong> – Multiplexing, binary framing, header compression (HPACK).</li>
+                <li><strong>HTTP/3</strong> – Uses QUIC over UDP instead of TCP, multiplexed streams.</li>
+            </ul>
+            <hr>
+            <p><strong>HTTP/1.1</strong></p>
+            <ul>
+                <li>Usually one active request at a time per connection.</li>
+                <li>Persistent connections are supported.</li>
+                <li>Multiple connections are commonly used for parallel requests.</li>
+            </ul>
+            <p><strong>HTTP/2</strong></p>
+            <ul>
+                <li>Multiple independent streams can share one connection.</li>
+                <li>Binary framing.</li>
+                <li>HPACK header compression.</li>
+            </ul>
+            <p><strong>HTTP/3</strong></p>
+            <ul>
+                <li>Uses QUIC, which runs over UDP.</li>
+                <li>Reduces connection establishment latency in many situations.</li>
+                <li>Avoids TCP-level head-of-line blocking between independent streams.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q14">
+        <div class="question-text"><span class="highlight-q">SSH (Secure Shell)</span></div>
+        <div class="answer-content">
+            <p><strong>SSH = Secure SHell</strong></p>
+            <p>A protocol that lets you <strong>securely log in to and control another computer over the network</strong>, usually a 🐧 Linux server, by typing commands as if you were sitting in front of it.</p>
+            <img src="../images/SSH.jpeg" alt="SSH overview: key pair, authentication and encrypted communication">
+            <hr>
+            <p><strong>How an SSH Connection Works</strong></p>
+            <pre><code>💻 <span style="color:#9be564;font-weight:700">Client</span>                                       🖥️ <span style="color:#6ec8ff;font-weight:700">Server</span> (port 22)
+   │                                                │
+   │ ── 🤝 TCP 3-way handshake ──────────────────► │   (same as before!)
+   │                                                │
+   │ ◄─ 1️⃣ Version exchange: "SSH-2.0-OpenSSH" ──► │
+   │                                                │
+   │ ◄─ 2️⃣ Key exchange (Curve25519 / ECDH) ─────► │   🔑 shared secret
+   │                                                │      (same paint trick as TLS 🎨)
+   │                                                │
+   │ ◄─ 3️⃣ Server proves its identity ──────────── │   🪪 host key
+   │                                                │
+   │ ── 4️⃣ User login (password OR 🔑 key) ──────► │   👤 who are you?
+   │                                                │
+   │ ══ 5️⃣ 🔒 Encrypted shell session ════════════ │   $ commands...</code></pre>
+            <img src="../images/SSH-flow.jpeg" alt="SSH public key authentication flow between client and server">
         </div>
     </div>
 

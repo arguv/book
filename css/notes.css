@@ -52,3 +52,30 @@ a { color: var(--blue); }
 .to-top.show { opacity: 1; visibility: visible; }
 .to-top:hover, .to-top:focus-visible { background: var(--blue); color: #fff; outline: none; }
 @media print { .to-top { display: none; } }
+
+/* Comparison tables: rows that differ */
+.answer-content .table tr.row-diff > th, .answer-content .table tr.row-diff > td { background: var(--orange-soft); }
+.answer-content .table tr.row-diff > th { border-left: 4px solid var(--orange); }
+.answer-content .table tr.row-diff > td:last-child strong { color: var(--orange); }
+
+/* Tool names: one color per technology */
+.answer-content .tool-postman { --tool: var(--orange); --tool-soft: var(--orange-soft); }
+.answer-content .tool-curl { --tool: var(--blue); --tool-soft: var(--blue-soft); }
+.answer-content .tool-nginx { --tool: var(--green); --tool-soft: var(--green-soft); }
+.answer-content .tool-wireshark { --tool: #6B3FA0; --tool-soft: #EDE5F5; }
+@media (prefers-color-scheme: dark) {
+    .answer-content .tool-wireshark { --tool: #C9A7F5; --tool-soft: #33284A; }
+}
+.answer-content .tool-title { background: var(--tool-soft); border-left: 4px solid var(--tool); border-radius: 3px; padding: .35rem .8rem; font-size: 1.15rem; }
+.answer-content .tool-title strong { color: var(--tool); }
+.answer-content .table th[class^="tool-"] { color: var(--tool); font-weight: 700; }
+.answer-content .tool-title .tool-link { margin-left: .8rem; font-size: .9rem; white-space: nowrap; }
+
+/* Text in parentheses (Acronyms) */
+.answer-content .paren { color: var(--green); }
+
+/* TCP / QUIC / UDP rows (Acronyms) */
+.answer-content li.transport-row { background: var(--orange-soft); border-color: var(--orange-soft); }
+
+/* TLS / mTLS rows (Acronyms) */
+.answer-content li.security-row { background: var(--blue-soft); border-color: var(--blue-soft); }
