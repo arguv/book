@@ -294,16 +294,17 @@
     </div>
 
     <div class="qa-card" id="q7">
-        <div class="question-text"><span class="highlight-q">Cache Miss</span></div>
+        <div class="question-text"><span class="highlight-q">Recursive resolver</span></div>
         <div class="answer-content">
             <p>When no cache has the answer, the resolver has to go find it. It asks 3 servers, one after another.</p>
             <hr>
-
+            <img src="../images/recursive-resolver.jpeg" alt="DNS recursive resolution flow: resolver queries root, TLD and authoritative name servers">
+            <hr>
             <p><strong>The Big Picture</strong></p>
             <pre><code>Your PC
    │  "Where is google.com?"  (ONE question)
    ▼
-Ucom Resolver ── cache miss ❌
+Resolver ── cache miss ❌
    │
    ├──1──► Root DNS        "I don't know google.com, but here are the .com servers"
    │
