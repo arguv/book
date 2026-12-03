@@ -59,6 +59,7 @@
                 <li><strong>API</strong> (Application Programming Interface) a set of rules for how one program asks another program for something</li>
                 <li><strong>REST</strong> (Representational State Transfer) is a style for designing web APIs on top of HTTP</li>
                 <li><strong>gRPC</strong> (Google Remote Procedure Call)</li>
+                <li><strong>SSE</strong> (Server-Sent Events) A simple way for a server to push live updates to the browser over one long-lived HTTP connection</li>
             </ul>
         </div>
     </div>
@@ -824,7 +825,131 @@ components:
         </div>
     </div>
 
-
+    <div class="qa-card" id="q18">
+        <div class="question-text"><span class="highlight-q">Server-Sent Events</span></div>
+        <div class="answer-content">
+            <p>📡 A <mark>one-way</mark> way for a server to push live updates to the browser over <strong>one long-lived HTTP connection</strong>.</p>
+            <pre><code>💻 Browser ── "Send me updates" ──►  🖥️ Server
+💻 Browser ◄── 📨 event 1 ────────── 🖥️
+💻 Browser ◄── 📨 event 2 ────────── 🖥️
+💻 Browser ◄── 📨 event 3 ────────── 🖥️   ... connection stays open ♾️</code></pre>
+            <hr>
+            <p><strong>🤔 What Problem Does It Solve?</strong></p>
+            <p>Normal HTTP: the client asks, the server answers once, and the conversation is done. ✅</p>
+            <p>But what if the server has news 📰 and the client doesn't know when to ask?</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Approach</th>
+                            <th scope="col">How</th>
+                            <th scope="col">Problem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🔁 Polling</th><td>Ask every 2 seconds: "Anything new?"</td><td>😩 Wasteful, mostly empty answers</td></tr>
+                        <tr><th scope="row">⏳ Long polling</th><td>Ask, and the server waits until there's news</td><td>🔧 Hacky, reconnects after each message</td></tr>
+                        <tr><th scope="row">📡 SSE ⭐</th><td>Open once, server keeps sending</td><td>✅ Simple and efficient</td></tr>
+                        <tr><th scope="row">🔌 WebSocket</th><td>Two-way open channel</td><td>💪 Powerful, but more complex</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>⚙️ How It Works</strong></p>
+            <ol>
+                <li>The browser opens an HTTP connection to the server.</li>
+                <li>The server keeps the connection open.</li>
+                <li>Whenever new information is available, the server sends an event to the browser.</li>
+                <li>The browser receives and processes the event without repeatedly requesting updates.</li>
+            </ol>
+            <p><strong>❗ Important</strong></p>
+            <ul>
+                <li>✅ Server → Browser: supported.</li>
+                <li>📮 Browser → Server: use a separate HTTP request.</li>
+                <li>➡️ Communication is one-way, unlike WebSockets, which support two-way communication.</li>
+            </ul>
+            <p>🎯 <strong>Typical use cases:</strong> live notifications, progress updates, dashboards, and live feeds.</p>
+            <hr>
+            <p><strong>⚔️ SSE vs WebSocket</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            <th scope="col">📡 SSE</th>
+                            <th scope="col">🔌 WebSocket</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">↔️ Direction</th><td>➡️ Server → Client only</td><td>↔️ Both ways</td></tr>
+                        <tr><th scope="row">🌐 Protocol</th><td>Plain HTTP</td><td>Own protocol (<code>ws://</code>, <code>wss://</code>)</td></tr>
+                        <tr><th scope="row">📦 Data</th><td>Text only (usually JSON)</td><td>Text + binary</td></tr>
+                        <tr><th scope="row">🔁 Auto-reconnect</th><td>✅ Built in</td><td>❌ You write it yourself</td></tr>
+                        <tr><th scope="row">🧱 Proxies / firewalls</th><td>✅ Works easily (it's just HTTP)</td><td>⚠️ Sometimes blocked</td></tr>
+                        <tr><th scope="row">🧑‍💻 Complexity</th><td>🟢 Simple</td><td>🟠 More complex</td></tr>
+                        <tr><th scope="row">🎯 Best for</th><td>Feeds, notifications, AI streaming</td><td>Chat, games, collaborative editing</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li class="key-takeaway">💡 <strong>Rule of thumb:</strong> if only the server needs to push, use SSE. If both sides talk constantly, use WebSocket.</li>
+            </ul>
+            <hr>
+            <p><strong>⚠️ Limitations</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Limitation</th>
+                            <th scope="col">Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">➡️ One-way</th><td>The client can't send through the stream (use a normal <code>POST</code> for that)</td></tr>
+                        <tr><th scope="row">📝 Text only</th><td>No binary (images must be base64 or a URL)</td></tr>
+                        <tr><th scope="row">🔢 Connection limit on HTTP/1.1</th><td>Browsers allow only ~6 connections per domain, so many SSE tabs can block each other. ✅ HTTP/2 fixes this (many streams on one connection).</td></tr>
+                        <tr><th scope="row">📮 <code>EventSource</code> is GET only</th><td>Can't send a body or custom headers (like <code>Authorization</code>). For AI APIs, people use <code>fetch()</code> + a stream reader instead.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🎯 Real-World Uses</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Use</th>
+                            <th scope="col">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">🤖 AI text streaming</th><td>ChatGPT, Claude, OpenAI / Anthropic APIs</td></tr>
+                        <tr><th scope="row">🔔 Notifications</th><td>"You have a new message"</td></tr>
+                        <tr><th scope="row">📈 Live prices</th><td>Stocks, crypto</td></tr>
+                        <tr><th scope="row">⚽ Live scores</th><td>Sports apps</td></tr>
+                        <tr><th scope="row">📊 Dashboards</th><td>Server metrics, logs</td></tr>
+                        <tr><th scope="row">🚚 Progress updates</th><td>"Upload 45%... 80%... done ✅"</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🧭 Where SSE Fits With Everything We've Covered</strong></p>
+            <pre><code>🌐 REST       → request / response                 (one answer)
+📡 SSE        → server pushes a stream over HTTP   (many answers, one way)
+🔌 WebSocket  → two-way live channel               (both ways)
+⚡ gRPC       → fast function calls + streaming    (service to service)</code></pre>
+            <hr>
+            <p><strong>🎯 Summary</strong></p>
+            <ul>
+                <li>📡 <strong>SSE = Server-Sent Events:</strong> the server pushes updates over one open HTTP connection</li>
+                <li>📜 Header <code>Content-Type: text/event-stream</code>, with events separated by blank lines</li>
+                <li>💻 Browser: <code>new EventSource('/events')</code>, no library needed</li>
+                <li>🔁 Auto-reconnect with <code>Last-Event-ID</code> built in</li>
+                <li>➡️ One-way only. For two-way, use 🔌 WebSocket.</li>
+                <li>🤖 Commonly used for AI chat streaming</li>
+            </ul>
+        </div>
+    </div>
 
 
 </div>
