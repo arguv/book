@@ -18,226 +18,334 @@
     <meta property="og:title" content="">
     <meta property="og:description" content="">
     <meta property="og:image" content="">
-	<title>Book</title>
+	<title>CI/CD</title>
 
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
-	<link rel="stylesheet" href="../css/index.css">
+	<link rel="stylesheet" href="../css/article.css">
 </head>
 <body>
 
-<div class="container">
-	<div class="row">
-		<img src="../images/ci_cd.png" class="img-responsive">
+<div class="page">
+	<a class="back" href="../index.html">&larr; All notes</a>
 
-		<section>
-		<h1>What is CI/CD?</h1>
-		<p>CI/CD stands for <strong>Continuous Integration</strong> and <strong>Continuous Deployment (or Delivery)</strong>. The goal is to enable teams to deliver high-quality software faster and more reliably.</p>
-		</section>
-		
-		<section>
-		<h2>1. Continuous Integration (CI)</h2>
-		<p><strong>Definition:</strong> CI is the practice of merging code changes from all developers into a shared repository (e.g., Git) multiple times a day.</p>
-		<ul>
-			<li><strong>Key Features:</strong>
+	<div class="layout">
+		<nav class="toc" aria-label="Contents">
+			<p class="toc-title">Contents</p>
 			<ul>
-				<li>Automated builds: Each commit triggers a build process.</li>
-				<li>Automated tests: The pipeline runs unit, integration, or other tests to ensure code quality.</li>
-				<li>Early bug detection: Issues are identified and fixed early.</li>
+				<li><a href="#overview">Overview</a></li>
+				<li><a href="#ci">Continuous Integration</a></li>
+				<li><a href="#delivery">Continuous Delivery</a></li>
+				<li><a href="#deployment">Continuous Deployment</a></li>
+				<li><a href="#how">How CI/CD Works</a></li>
+				<li><a href="#tools">Key Tools</a></li>
+				<li><a href="#compare">GitHub vs GitLab</a></li>
+				<li class="sub"><a href="#platform-integration">Platform Integration</a></li>
+				<li class="sub"><a href="#workflow-configuration">Workflow Configuration</a></li>
+				<li class="sub"><a href="#pricing-for-ci-cd-minutes">Pricing for CI/CD Minutes</a></li>
+				<li class="sub"><a href="#runners">Runners</a></li>
+				<li class="sub"><a href="#integration-with-other-tools">Integration with Other Tools</a></li>
+				<li class="sub"><a href="#deployment-management">Deployment Management</a></li>
+				<li class="sub"><a href="#community-and-ecosystem">Community and Ecosystem</a></li>
+				<li class="sub"><a href="#ease-of-use">Ease of Use</a></li>
 			</ul>
-			</li>
-			<li><strong>Benefits:</strong>
-			<ul>
-				<li>Reduces integration problems.</li>
-				<li>Speeds up feedback loops for developers.</li>
-			</ul>
-			</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>2. Continuous Delivery (CD)</h2>
-		<p><strong>Definition:</strong> CD extends CI by automating the delivery of applications to a staging or pre-production environment. Teams ensure that the application is always ready for deployment.</p>
-		<ul>
-			<li><strong>Key Features:</strong>
-			<ul>
-				<li>Testing in a production-like environment.</li>
-				<li>Ensures software can be released at any time.</li>
-			</ul>
-			</li>
-			<li><strong>Deployment:</strong> Requires manual approval before releasing to production.</li>
-			<li><strong>Benefits:</strong>
-			<ul>
-				<li>Accelerates release cycles.</li>
-				<li>Reduces the risk of deployment errors.</li>
-			</ul>
-			</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>Continuous Deployment (CD)</h2>
-		<p><strong>Definition:</strong> Continuous Deployment automates the entire pipeline, from code integration to production deployment. Every change that passes automated tests is automatically deployed to production without manual intervention.</p>
-		<ul>
-			<li><strong>Key Features:</strong>
-			<ul>
-				<li>Fully automated deployment.</li>
-				<li>Rapid delivery to end-users.</li>
-			</ul>
-			</li>
-			<li><strong>Difference from Continuous Delivery:</strong> Continuous Deployment skips manual approval steps.</li>
-			<li><strong>Benefits:</strong>
-			<ul>
-				<li>Delivers features to users faster.</li>
-				<li>Reduces time to market.</li>
-			</ul>
-			</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>How CI/CD Works</h2>
-		<ol>
-			<li><strong>Source Code Management:</strong> Developers push their code to a shared repository (e.g., GitHub, GitLab).</li>
-			<li><strong>Build:</strong> CI/CD pipelines automatically build the code to create an executable or package (e.g., compile source code, bundle assets).</li>
-			<li><strong>Testing:</strong> Automated tests (e.g., unit tests, integration tests) ensure that the code is functioning as intended.</li>
-			<li><strong>Release (Delivery):</strong> Once tests pass, the code is deployed to a staging environment for further validation.</li>
-			<li><strong>Deployment (Optional):</strong> In Continuous Deployment, the code is automatically pushed to production.</li>
-		</ol>
-		</section>
-		
-		<section>
-		<h2>Key Tools for CI/CD</h2>
-		<ul>
-			<li><strong>Source Control:</strong> GitHub, GitLab, Bitbucket.</li>
-			<li><strong>Build Automation:</strong> Jenkins, GitLab CI/CD, CircleCI, GitHub Actions.</li>
-			<li><strong>Containerization:</strong> Docker.</li>
-			<li><strong>Orchestration:</strong> Kubernetes.</li>
-			<li><strong>Monitoring:</strong> Prometheus, Grafana.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>1. Platform Integration</h2>
-		<h3>GitHub CI/CD:</h3>
-		<ul>
-			<li>Integrated with GitHub repositories.</li>
-			<li>Uses YAML-based workflows in <code>.github/workflows/</code>.</li>
-			<li>Offers deep integration with other GitHub features (e.g., issues, pull requests).</li>
-			<li>Marketplace with pre-built Actions for different tasks.</li>
-		</ul>
-		<h3>GitLab CI/CD:</h3>
-		<ul>
-			<li>Integrated with GitLab repositories.</li>
-			<li>Uses YAML-based configuration in <code>.gitlab-ci.yml</code>.</li>
-			<li>Fully integrated within GitLab's platform, including features like GitLab Issues and Merge Requests.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>2. Workflow Configuration</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Workflows can be triggered by a variety of events like <code>push</code>, <code>pull_request</code>, <code>schedule</code>, or custom events.</li>
-			<li>Highly flexible, allowing reusable workflows using <code>workflow_call</code>.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Uses a pipeline-centric approach with stages like build, test, and deploy.</li>
-			<li>Supports reusable configurations with YAML templates and includes.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>3. Pricing for CI/CD Minutes</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Offers free minutes (2,000/month for free-tier accounts).</li>
-			<li>Charges based on usage beyond the free limit.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Provides free CI/CD minutes (400/month for free-tier accounts).</li>
-			<li>Charges for additional minutes based on the plan.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>4. Runners</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>GitHub-hosted runners (managed by GitHub) or self-hosted runners.</li>
-			<li>Limited customization of GitHub-hosted runners.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>GitLab-hosted shared runners or self-hosted runners.</li>
-			<li>Highly customizable self-hosted runners with better control over the environment.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>5. Integration with Other Tools</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Seamless integration with the GitHub ecosystem.</li>
-			<li>Extensive third-party integrations available in the GitHub Marketplace.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Offers built-in tools for DevOps (e.g., Container Registry, Kubernetes integration).</li>
-			<li>More self-contained for complete DevOps workflows.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>6. Deployment Management</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Supports manual and automatic deployments using Actions workflows.</li>
-			<li>Requires third-party tools for full deployment visibility and environment management.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Provides built-in deployment management tools like Environments, Releases, and Kubernetes integration.</li>
-			<li>Comprehensive deployment tracking and rollback capabilities.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>7. Community and Ecosystem</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Larger user base and community due to its popularity in the open-source ecosystem.</li>
-			<li>More public examples and reusable Actions.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Preferred by organizations that want an all-in-one solution for repositories, CI/CD, and DevOps.</li>
-			<li>Strong focus on self-hosting and data privacy.</li>
-		</ul>
-		</section>
-		
-		<section>
-		<h2>8. Ease of Use</h2>
-		<h3>GitHub:</h3>
-		<ul>
-			<li>Simpler for small to medium projects.</li>
-			<li>Ideal for teams already using GitHub for version control.</li>
-		</ul>
-		<h3>GitLab:</h3>
-		<ul>
-			<li>Slightly more complex for beginners.</li>
-			<li>Best suited for teams that need a comprehensive DevOps platform.</li>
-		</ul>
-		</section>
-		  
+		</nav>
+
+		<main>
+			<header class="card" id="overview">
+				<h1>What is CI/CD?</h1>
+				<p class="lead">CI/CD stands for <strong>Continuous Integration</strong> and <strong>Continuous Deployment (or Delivery)</strong>. The goal is to enable teams to deliver high-quality software faster and more reliably.</p>
+				<figure>
+					<img src="../images/ci_cd.png" width="1348" height="665" alt="CI/CD pipeline: plan, code, build, test, release, deploy, operate. Continuous integration loops over code, build and test; continuous delivery over test, release and deploy.">
+				</figure>
+			</header>
+
+			<section class="card" id="ci">
+				<h2>Continuous Integration (CI)</h2>
+				<p class="definition"><strong>Definition:</strong> CI is the practice of merging code changes from all developers into a shared repository (e.g., Git) multiple times a day.</p>
+				<div class="columns">
+					<div>
+						<h3>Key Features</h3>
+						<ul>
+							<li>Automated builds: Each commit triggers a build process.</li>
+							<li>Automated tests: The pipeline runs unit, integration, or other tests to ensure code quality.</li>
+							<li>Early bug detection: Issues are identified and fixed early.</li>
+						</ul>
+					</div>
+					<div>
+						<h3>Benefits</h3>
+						<ul>
+							<li>Reduces integration problems.</li>
+							<li>Speeds up feedback loops for developers.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card" id="delivery">
+				<h2>Continuous Delivery (CD)</h2>
+				<p class="definition"><strong>Definition:</strong> CD extends CI by automating the delivery of applications to a staging or pre-production environment. Teams ensure that the application is always ready for deployment.</p>
+				<div class="columns">
+					<div>
+						<h3>Key Features</h3>
+						<ul>
+							<li>Testing in a production-like environment.</li>
+							<li>Ensures software can be released at any time.</li>
+						</ul>
+					</div>
+					<div>
+						<h3>Benefits</h3>
+						<ul>
+							<li>Accelerates release cycles.</li>
+							<li>Reduces the risk of deployment errors.</li>
+						</ul>
+					</div>
+				</div>
+				<p class="note"><strong>Deployment:</strong> Requires manual approval before releasing to production.</p>
+			</section>
+
+			<section class="card" id="deployment">
+				<h2>Continuous Deployment (CD)</h2>
+				<p class="definition"><strong>Definition:</strong> Continuous Deployment automates the entire pipeline, from code integration to production deployment. Every change that passes automated tests is automatically deployed to production without manual intervention.</p>
+				<div class="columns">
+					<div>
+						<h3>Key Features</h3>
+						<ul>
+							<li>Fully automated deployment.</li>
+							<li>Rapid delivery to end-users.</li>
+						</ul>
+					</div>
+					<div>
+						<h3>Benefits</h3>
+						<ul>
+							<li>Delivers features to users faster.</li>
+							<li>Reduces time to market.</li>
+						</ul>
+					</div>
+				</div>
+				<p class="note"><strong>Difference from Continuous Delivery:</strong> Continuous Deployment skips manual approval steps.</p>
+			</section>
+
+			<section class="card" id="how">
+				<h2>How CI/CD Works</h2>
+				<ol class="steps">
+					<li><strong>Source Code Management</strong> Developers push their code to a shared repository (e.g., GitHub, GitLab).</li>
+					<li><strong>Build</strong> CI/CD pipelines automatically build the code to create an executable or package (e.g., compile source code, bundle assets).</li>
+					<li><strong>Testing</strong> Automated tests (e.g., unit tests, integration tests) ensure that the code is functioning as intended.</li>
+					<li><strong>Release (Delivery)</strong> Once tests pass, the code is deployed to a staging environment for further validation.</li>
+					<li><strong>Deployment (Optional)</strong> In Continuous Deployment, the code is automatically pushed to production.</li>
+				</ol>
+			</section>
+
+			<section class="card" id="tools">
+				<h2>Key Tools for CI/CD</h2>
+				<dl class="tools">
+					<dt>Source Control</dt>
+					<dd>GitHub, GitLab, Bitbucket.</dd>
+					<dt>Build Automation</dt>
+					<dd>Jenkins, GitLab CI/CD, CircleCI, GitHub Actions.</dd>
+					<dt>Containerization</dt>
+					<dd>Docker.</dd>
+					<dt>Orchestration</dt>
+					<dd>Kubernetes.</dd>
+					<dt>Monitoring</dt>
+					<dd>Prometheus, Grafana.</dd>
+				</dl>
+			</section>
+
+			<h2 class="group-title" id="compare">GitHub vs GitLab</h2>
+
+			<section class="card compare" id="platform-integration">
+				<h2>Platform Integration</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub CI/CD</h3>
+						<ul>
+							<li>Integrated with GitHub repositories.</li>
+							<li>Uses YAML-based workflows in <code>.github/workflows/</code>.</li>
+							<li>Offers deep integration with other GitHub features (e.g., issues, pull requests).</li>
+							<li>Marketplace with pre-built Actions for different tasks.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab CI/CD</h3>
+						<ul>
+							<li>Integrated with GitLab repositories.</li>
+							<li>Uses YAML-based configuration in <code>.gitlab-ci.yml</code>.</li>
+							<li>Fully integrated within GitLab's platform, including features like GitLab Issues and Merge Requests.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="workflow-configuration">
+				<h2>Workflow Configuration</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Workflows can be triggered by a variety of events like <code>push</code>, <code>pull_request</code>, <code>schedule</code>, or custom events.</li>
+							<li>Highly flexible, allowing reusable workflows using <code>workflow_call</code>.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Uses a pipeline-centric approach with stages like build, test, and deploy.</li>
+							<li>Supports reusable configurations with YAML templates and includes.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="pricing-for-ci-cd-minutes">
+				<h2>Pricing for CI/CD Minutes</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Offers free minutes (2,000/month for free-tier accounts).</li>
+							<li>Charges based on usage beyond the free limit.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Provides free CI/CD minutes (400/month for free-tier accounts).</li>
+							<li>Charges for additional minutes based on the plan.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="runners">
+				<h2>Runners</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>GitHub-hosted runners (managed by GitHub) or self-hosted runners.</li>
+							<li>Limited customization of GitHub-hosted runners.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>GitLab-hosted shared runners or self-hosted runners.</li>
+							<li>Highly customizable self-hosted runners with better control over the environment.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="integration-with-other-tools">
+				<h2>Integration with Other Tools</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Seamless integration with the GitHub ecosystem.</li>
+							<li>Extensive third-party integrations available in the GitHub Marketplace.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Offers built-in tools for DevOps (e.g., Container Registry, Kubernetes integration).</li>
+							<li>More self-contained for complete DevOps workflows.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="deployment-management">
+				<h2>Deployment Management</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Supports manual and automatic deployments using Actions workflows.</li>
+							<li>Requires third-party tools for full deployment visibility and environment management.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Provides built-in deployment management tools like Environments, Releases, and Kubernetes integration.</li>
+							<li>Comprehensive deployment tracking and rollback capabilities.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="community-and-ecosystem">
+				<h2>Community and Ecosystem</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Larger user base and community due to its popularity in the open-source ecosystem.</li>
+							<li>More public examples and reusable Actions.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Preferred by organizations that want an all-in-one solution for repositories, CI/CD, and DevOps.</li>
+							<li>Strong focus on self-hosting and data privacy.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card compare" id="ease-of-use">
+				<h2>Ease of Use</h2>
+				<div class="versus">
+					<div class="side github">
+						<h3>GitHub</h3>
+						<ul>
+							<li>Simpler for small to medium projects.</li>
+							<li>Ideal for teams already using GitHub for version control.</li>
+						</ul>
+					</div>
+					<div class="side gitlab">
+						<h3>GitLab</h3>
+						<ul>
+							<li>Slightly more complex for beginners.</li>
+							<li>Best suited for teams that need a comprehensive DevOps platform.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+		</main>
 	</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-<script src="./js/index.js"></script>
+<button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+
+<script>
+(function () {
+	var links = document.querySelectorAll('.toc a');
+	var targets = Array.prototype.map.call(links, function (a) {
+		return document.querySelector(a.getAttribute('href'));
+	});
+	var toTop = document.querySelector('.to-top');
+
+	function update() {
+		var current = 0;
+		targets.forEach(function (el, i) {
+			if (el.getBoundingClientRect().top <= 120) current = i;
+		});
+		if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+			current = targets.length - 1;
+		}
+		links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+		toTop.classList.toggle('show', window.scrollY > 600);
+	}
+
+	toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+	window.addEventListener('scroll', update, { passive: true });
+	update();
+})();
+</script>
 
 </body>
 </html>
