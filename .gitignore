@@ -31,3 +31,4 @@ __pycache__/
 .tmp/
 *.bak
 schedule.html
+develop.html
