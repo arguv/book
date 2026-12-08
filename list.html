@@ -30,6 +30,8 @@
 	    <div class="container">
 	        <div class="row">
 
+			<input type="search" id="search" class="form-control list-search" placeholder="Search..." aria-label="Search sites" autocomplete="off">
+
 			<table class="table table-bordered table-hover center">
 			<thead>
 			<tr> <th scope="col">#</th> <th scope="col">Description</th> </tr>
@@ -195,35 +197,30 @@
 			<tr><th></th><th><a href="https://krisp.ai/careers" target="_blank">Krisp</a></th></tr>
 			<tr><th></th><th><a href="https://www.comm-it.com/commit-jobs#career-sec" target="_blank">Commit</a></th></tr>
 			<tr><th></th><th><a href="https://jobnewspost.com/jobs/" target="_blank">Jobnewspost</a></th></tr>
+			<tr><th></th><th><a href="https://ffin.am/en/careers/#vacancy-list" target="_blank">Freedom Finance Armenia</a></th></tr>
+			<tr><th></th><th><a href="https://tumo.org/jobs/" target="_blank">TUMO</a></th></tr>
+			<tr><th></th><th><a href="https://gamingtec.com/careers" target="_blank">Gamingtec</a></th></tr>
+			<tr><th></th><th><a href="https://ssologin.co.in/jobs" target="_blank">SSO Login Jobs</a></th></tr>
+			<tr><th></th><th><a href="https://hirify.me/?english_level=b1,b2&grade=senior,middle,lead&skills=php&vacancy_language=ru,en&work_format=remote&worldwide_remote=true" target="_blank">Hirify PHP</a></th></tr>
+			<tr><th></th><th><a href="https://sigma.world/careers/" target="_blank">SiGMA World</a></th></tr>
+			<tr><th></th><th><a href="https://naghashyan.com/careers" target="_blank">Naghashyan</a></th></tr>
+			<tr><th></th><th><a href="https://www.digitain.com/open-vacancies/" target="_blank">Digitain</a></th></tr>
+			<tr><th></th><th><a href="https://peopleforce.softconstruct.com/careers?location_id=1&page=1" target="_blank">SoftConstruct</a></th></tr>
+			<tr><th></th><th><a href="https://wd5.myworkdaysite.com/en-US/recruiting/microchiphr/External?locationCountry=db69b632446c11de98360015c5e6daf6" target="_blank">Microchip</a></th></tr>
 			<tr><th></th><th><a href="" target="_blank"></a></th></tr>
 			<tr><th></th><th><a href="" target="_blank"></a></th></tr>
 
 			</tbody>
 			</table>
+			<p id="no-results" class="w-100 text-center text-muted mt-3" hidden>No matches found.</p>
 
 	        </div>
 	    </div>
 
-		<script>
-			document.querySelectorAll('tbody tr').forEach(function (row) {
-				var link = row.querySelector('a[href]');
-				var iconCell = row.querySelector('th:first-child');
-				if (!link || !iconCell || !link.href) return;
-
-				var icon = document.createElement('img');
-				var domain = new URL(link.href).hostname;
-				icon.className = 'site-icon';
-				icon.alt = '';
-				icon.loading = 'lazy';
-				icon.referrerPolicy = 'no-referrer';
-				icon.src = 'https://icons.duckduckgo.com/ip3/' + domain + '.ico';
-				icon.onerror = function () { icon.style.visibility = 'hidden'; };
-				iconCell.appendChild(icon);
-			});
-		</script>
 	    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 	    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
 	    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
 	    <script src="../js/index.js"></script>
+	    <script src="./js/list.js"></script>
 </body>
 </html>
