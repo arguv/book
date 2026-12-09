@@ -431,6 +431,7 @@ Your PC ◄── "142.250.x.x"  (ONE answer)</code></pre>
             <hr>
             <p><strong>2. What is mTLS?</strong></p>
             <p><strong>mTLS (Mutual Transport Layer Security)</strong> is an extension of the standard TLS authentication process in which both the client and the server authenticate each other using digital certificates.</p>
+            <img src="../images/mtls.png" alt="mTLS: client and server authenticate each other with certificates">
             <p>The main difference is:</p>
             <ul>
                 <li><strong>TLS:</strong> The client verifies the server's identity.</li>
@@ -948,6 +949,100 @@ components:
                 <li>🔁 Auto-reconnect with <code>Last-Event-ID</code> built in</li>
                 <li>➡️ One-way only. For two-way, use 🔌 WebSocket.</li>
                 <li>🤖 Commonly used for AI chat streaming</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="qa-card" id="q19">
+        <div class="question-text"><span class="highlight-q">Ports</span></div>
+        <div class="answer-content">
+            <p>🚪 A <mark>port</mark> is a <strong>16-bit number (0–65535)</strong> that identifies <strong>which application or service</strong> on a machine should receive incoming network data.</p>
+            <p>The IP address finds the <strong>machine</strong>. The port finds the <strong>program</strong> on that machine.</p>
+            <pre><code>🏢 IP address  = the building      (192.168.1.10)
+🚪 Port        = the door/office   (443)
+
+192.168.1.10:443   → HTTPS server
+192.168.1.10:22    → SSH server
+192.168.1.10:5432  → PostgreSQL</code></pre>
+            <hr>
+            <p><strong>🤔 What Problem Do Ports Solve?</strong></p>
+            <p>One computer usually runs many network programs at once: a web server, an SSH daemon, a database, and a browser with many tabs. An IP address alone can't tell the operating system which program a packet is for.</p>
+            <ul>
+                <li>🔀 <strong>Multiplexing:</strong> many services share one IP address.</li>
+                <li>📬 <strong>Delivery:</strong> the OS hands each incoming packet to the right process.</li>
+                <li>🧵 <strong>Many connections at once:</strong> each connection is told apart by its ports.</li>
+            </ul>
+            <hr>
+            <p><strong>⚙️ How Ports Are Used</strong></p>
+            <ol>
+                <li><strong>Server listens:</strong> a program binds to a port, e.g. a web server on <code>443</code>.</li>
+                <li><strong>Client connects:</strong> it picks a random <em>ephemeral</em> source port (e.g. <code>52814</code>) and targets the server's port.</li>
+                <li><strong>OS routes the packets</strong> using the combination below.</li>
+            </ol>
+            <pre><code>💻 Client 10.0.0.5:52814  ───────►  🖥️ Server 203.0.113.7:443
+
+A connection is identified by 4 values:
+(source IP, source port, destination IP, destination port)</code></pre>
+            <p>This is why the same browser can open many tabs to the same server on port 443: each connection has a different source port.</p>
+            <p>Ports are used by <strong>TCP</strong> and <strong>UDP</strong> separately, so TCP 53 and UDP 53 are different endpoints. A port is not a physical thing; it is only a number in the packet header.</p>
+            <hr>
+            <p><strong>📚 Port Ranges</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr><th>Range</th><th>Name</th><th>Use</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0–1023</td><td>Well-known</td><td>Standard services (HTTP, SSH, DNS). Usually needs admin/root to bind.</td></tr>
+                        <tr><td>1024–49151</td><td>Registered</td><td>Applications and databases (PostgreSQL 5432, MySQL 3306).</td></tr>
+                        <tr><td>49152–65535</td><td>Dynamic / ephemeral</td><td>Temporary source ports chosen by clients.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🔢 Common Ports</strong></p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr><th>Port</th><th>Protocol</th><th>Service</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>22</td><td>TCP</td><td>SSH</td></tr>
+                        <tr><td>25 / 587</td><td>TCP</td><td>SMTP (email sending)</td></tr>
+                        <tr><td>53</td><td>UDP / TCP</td><td>DNS</td></tr>
+                        <tr><td>80</td><td>TCP</td><td>HTTP</td></tr>
+                        <tr><td>443</td><td>TCP (and UDP for HTTP/3)</td><td>HTTPS / TLS</td></tr>
+                        <tr><td>3306</td><td>TCP</td><td>MySQL</td></tr>
+                        <tr><td>5432</td><td>TCP</td><td>PostgreSQL</td></tr>
+                        <tr><td>6379</td><td>TCP</td><td>Redis</td></tr>
+                        <tr><td>27017</td><td>TCP</td><td>MongoDB</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+            <p><strong>🕒 When Do You Deal With Ports?</strong></p>
+            <ul>
+                <li>🌐 <strong>URLs:</strong> <code>https://example.com:8443</code>. The port is omitted when it is the default for the scheme (80 for HTTP, 443 for HTTPS).</li>
+                <li>🛠️ <strong>Running several apps on one server:</strong> e.g. app on 3000, API on 8080, database on 5432.</li>
+                <li>🔥 <strong>Firewalls and security groups:</strong> allow only the ports you need and keep everything else closed.</li>
+                <li>🐳 <strong>Docker / Kubernetes:</strong> map container ports to host ports (<code>-p 8080:80</code>).</li>
+                <li>🔀 <strong>Reverse proxies and load balancers:</strong> accept on 443, forward to internal ports.</li>
+                <li>🐞 <strong>Debugging:</strong> "address already in use" means another process already holds that port.</li>
+            </ul>
+            <pre><code># which process is listening on a port?
+ss -tlnp | grep :8080
+lsof -i :8080
+
+# test whether a port is reachable
+nc -zv example.com 443</code></pre>
+            <hr>
+            <p><strong>🎯 Summary</strong></p>
+            <ul>
+                <li>🚪 <strong>Port = number (0–65535)</strong> that selects the application on a host.</li>
+                <li>🏢 IP finds the machine, the port finds the program.</li>
+                <li>🔀 It lets many services and connections share one IP address.</li>
+                <li>🖥️ Servers listen on fixed ports; clients use random ephemeral ports.</li>
+                <li>🔥 Open only the ports you need to reduce attack surface.</li>
             </ul>
         </div>
     </div>
