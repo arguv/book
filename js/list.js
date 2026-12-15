@@ -24,6 +24,10 @@ document.querySelectorAll('tbody tr').forEach(function (row) {
 		var found = 0;
 		rows.forEach(function (row) {
 			var link = row.querySelector('a');
+			if (!link) {
+				row.hidden = !!query;
+				return;
+			}
 			var text = link.textContent + ' ' + link.hostname;
 			var match = !query || text.toLowerCase().indexOf(query) !== -1;
 			row.hidden = !match;

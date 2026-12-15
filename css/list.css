@@ -126,3 +126,13 @@
 		transition: none;
 	}
 }
+
+.list-page .table tbody tr.section-row th {
+	background: #e8edf4;
+	color: #5b6b85;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-align: left;
+	text-transform: uppercase;
+}
