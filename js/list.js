@@ -39,3 +39,32 @@ document.querySelectorAll('tbody tr').forEach(function (row) {
 	input.addEventListener('input', filter);
 	filter();
 })();
+
+(function () {
+	var current = null;
+	document.querySelectorAll('tbody tr').forEach(function (row) {
+		if (row.classList.contains('section-row')) {
+			current = { count: 0, badge: document.createElement('span') };
+			current.badge.className = 'section-count';
+			row.querySelector('th').appendChild(current.badge);
+		} else if (current && row.querySelector('a[href]')) {
+			current.count++;
+		}
+		if (current) current.badge.textContent = current.count;
+	});
+})();
+
+(function () {
+	var button = document.getElementById('scroll-top');
+	if (!button) return;
+
+	function toggle() {
+		button.hidden = window.scrollY < 300;
+	}
+
+	button.addEventListener('click', function () {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+	window.addEventListener('scroll', toggle, { passive: true });
+	toggle();
+})();
