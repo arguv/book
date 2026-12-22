@@ -1,53 +1,1312 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    	<meta charset="UTF-8">
+    	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Robots -->
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="bingbot" content="noindex, nofollow, noarchive">
-    <meta name="ia_archiver" content="noindex, nofollow">
+		<!-- Robots -->
+		<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
+		<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+		<meta name="bingbot" content="noindex, nofollow, noarchive">
+		<meta name="ia_archiver" content="noindex, nofollow">
 
-    <!-- Referrer & Framing -->
-    <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
+		<!-- Referrer & Framing -->
+		<meta name="referrer" content="no-referrer">
+		<meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
 
-    <!-- Empty social previews -->
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
-    <meta property="og:image" content="">
-		<title>Book</title>
+		<!-- Empty social previews -->
+		<meta property="og:title" content="">
+		<meta property="og:description" content="">
+		<meta property="og:image" content="">
+
+		<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Expires" content="0">
+		<title></title>
 	
 		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
-		<link rel="stylesheet" href="../css/index.css">
-		<link rel="stylesheet" href="../css/view.css">
+		<link rel="stylesheet" href="../css/commands.css">
 	</head>
 	<body>
 
 	    <div class="container">
-	        <div class="row">
+	        <section class="mt-4">
 
-				<pre>
+				<ul class="nav nav-tabs" id="commandTabs" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" id="codex-tab" href="#codex" role="tab" aria-controls="codex" aria-selected="true">Codex<span class="badge badge-pill command-count" data-count-for="codex"></span></a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="openai-tab" href="#openai" role="tab" aria-controls="openai" aria-selected="false">ChatGPT Instructions <span class="badge badge-pill command-count" data-count-for="openai"></span></a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="claude-tab" href="#claude" role="tab" aria-controls="claude" aria-selected="false">Claude Code <span class="badge badge-pill command-count" data-count-for="claude"></span></a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="anthropic-tab" href="#anthropic" role="tab" aria-controls="anthropic" aria-selected="false">Anthropic Instructions <span class="badge badge-pill command-count" data-count-for="anthropic"></span></a>
+					</li>
+				</ul>
 
-				</pre>
+				<div class="tab-content pt-3" id="commandTabsContent">
+					<div class="tab-pane fade show active" id="codex" role="tabpanel" aria-labelledby="codex-tab">
+						<input type="search" class="form-control command-search mb-3" data-search-for="codex" placeholder="Search Codex commands..." aria-label="Search Codex commands">
+						<table class="table table-bordered table-striped commands-table">
+							<thead>
+								<tr>
+									<th scope="col">Command</th>
+									<th scope="col">Explanation</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Terminal commands</th>
+								</tr>
+								<tr>
+									<td><code>codex</code></td>
+									<td>Start interactive Codex in the current folder</td>
+								</tr>
+								<tr>
+									<td><code>codex "prompt"</code></td>
+									<td>Start an interactive session with an initial prompt</td>
+								</tr>
+								<tr>
+									<td><code>codex exec "prompt"</code></td>
+									<td>Run a task without the interactive interface. Useful for scripts and CI</td>
+								</tr>
+								<tr>
+									<td><code>codex resume</code></td>
+									<td>Resume a previous session</td>
+								</tr>
+								<tr>
+									<td><code>codex login</code></td>
+									<td>Sign in with ChatGPT, an API key, or an access token</td>
+								</tr>
+								<tr>
+									<td><code>codex logout</code></td>
+									<td>Sign out of Codex</td>
+								</tr>
+								<tr>
+									<td><code>codex -m &lt;model&gt;</code></td>
+									<td>Choose a model</td>
+								</tr>
+								<tr>
+									<td><code>codex --approve-for-me</code></td>
+									<td>Automatic approval review with workspace-write sandbox permissions</td>
+								</tr>
+								<tr>
+									<td><code>codex mcp</code></td>
+									<td>Manage MCP server configurations</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Slash commands</th>
+								</tr>
+								<tr>
+									<td><code>/init</code></td>
+									<td>Generate an AGENTS.md file for the project</td>
+								</tr>
+								<tr>
+									<td><code>/model</code></td>
+									<td>Change the model or reasoning effort</td>
+								</tr>
+								<tr>
+									<td><code>/permissions</code></td>
+									<td>Change what Codex may do without asking</td>
+								</tr>
+								<tr>
+									<td><code>/status</code></td>
+									<td>Inspect session information</td>
+								</tr>
+								<tr>
+									<td><code>/diff</code></td>
+									<td>Show Git changes, including untracked files</td>
+								</tr>
+								<tr>
+									<td><code>/review</code></td>
+									<td>Review your current changes</td>
+								</tr>
+								<tr>
+									<td><code>/mention</code></td>
+									<td>Attach a file to the conversation</td>
+								</tr>
+								<tr>
+									<td><code>/compact</code></td>
+									<td>Summarize the conversation to free up context</td>
+								</tr>
+								<tr>
+									<td><code>/new</code></td>
+									<td>Start a new chat in the same CLI session</td>
+								</tr>
+								<tr>
+									<td><code>/mcp</code></td>
+									<td>List the configured MCP tools</td>
+								</tr>
+								<tr>
+									<td><code>/quit</code></td>
+									<td>Exit Codex (also /exit)</td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="text-muted command-empty" data-empty-for="codex" hidden>No commands found.</p>
+					</div>
+					<div class="tab-pane fade" id="openai" role="tabpanel" aria-labelledby="openai-tab">
+						<input type="search" class="form-control command-search mb-3" data-search-for="openai" placeholder="Search ChatGPT instructions..." aria-label="Search ChatGPT instructions">
+						<table class="table table-bordered table-striped commands-table">
+							<thead>
+								<tr>
+									<th scope="col">Instruction</th>
+									<th scope="col">Explanation</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Response style</th>
+								</tr>
+								<tr>
+									<td><code>/PLAIN</code></td>
+									<td>Simple, easy words only</td>
+								</tr>
+								<tr>
+									<td><code>/PRO</code></td>
+									<td>Answer like an expert</td>
+								</tr>
+								<tr>
+									<td><code>/FOUNDER</code></td>
+									<td>Think like a founder</td>
+								</tr>
+								<tr>
+									<td><code>/COACH</code></td>
+									<td>A supportive mentor</td>
+								</tr>
+								<tr>
+									<td><code>/SKEPTIC</code></td>
+									<td>Find the problems first</td>
+								</tr>
+								<tr>
+									<td><code>/TEACHER</code></td>
+									<td>Explain clearly</td>
+								</tr>
+								<tr>
+									<td><code>/FIVE</code></td>
+									<td>Like I'm 5 years old</td>
+								</tr>
+								<tr>
+									<td><code>/TIGHT</code></td>
+									<td>Shortest answer possible</td>
+								</tr>
+								<tr>
+									<td><code>/LONGFORM</code></td>
+									<td>Full detailed answer</td>
+								</tr>
+								<tr>
+									<td><code>/SELL</code></td>
+									<td>Get conversions</td>
+								</tr>
+								<tr>
+									<td><code>/CALM</code></td>
+									<td>Keep the tone steady</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Deep thinking and decisions</th>
+								</tr>
+								<tr>
+									<td><code>/DIG</code></td>
+									<td>Analyze deeply, miss nothing</td>
+								</tr>
+								<tr>
+									<td><code>/GUT</code></td>
+									<td>Give me instinct, not logic</td>
+								</tr>
+								<tr>
+									<td><code>/DEVIL</code></td>
+									<td>Argue the opposite side</td>
+								</tr>
+								<tr>
+									<td><code>/FIRSTPRINCIPLES</code></td>
+									<td>From scratch</td>
+								</tr>
+								<tr>
+									<td><code>/LONGGAME</code></td>
+									<td>5 years ahead</td>
+								</tr>
+								<tr>
+									<td><code>/WORSTCASE</code></td>
+									<td>Worst that happens</td>
+								</tr>
+								<tr>
+									<td><code>/BESTCASE</code></td>
+									<td>Best that happens</td>
+								</tr>
+								<tr>
+									<td><code>/TRADEOFFS</code></td>
+									<td>What I give up</td>
+								</tr>
+								<tr>
+									<td><code>/REFRAME</code></td>
+									<td>New angle</td>
+								</tr>
+								<tr>
+									<td><code>/ZOOMOUT</code></td>
+									<td>Big picture</td>
+								</tr>
+								<tr>
+									<td><code>/ZOOMIN</code></td>
+									<td>Tiny details</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Creative and content</th>
+								</tr>
+								<tr>
+									<td><code>/REMIX</code></td>
+									<td>Rethink from zero</td>
+								</tr>
+								<tr>
+									<td><code>/TWIST</code></td>
+									<td>Unexpected angle</td>
+								</tr>
+								<tr>
+									<td><code>/MASHUP</code></td>
+									<td>Combine ideas</td>
+								</tr>
+								<tr>
+									<td><code>/WILD</code></td>
+									<td>Boldest version</td>
+								</tr>
+								<tr>
+									<td><code>/SAFE</code></td>
+									<td>Safest version</td>
+								</tr>
+								<tr>
+									<td><code>/NAME</code></td>
+									<td>Brainstorm names</td>
+								</tr>
+								<tr>
+									<td><code>/OPENERS</code></td>
+									<td>10 opening lines</td>
+								</tr>
+								<tr>
+									<td><code>/STORY</code></td>
+									<td>Turn into a story</td>
+								</tr>
+								<tr>
+									<td><code>/METAPHOR</code></td>
+									<td>Analogy</td>
+								</tr>
+								<tr>
+									<td><code>/SERIES</code></td>
+									<td>Content series</td>
+								</tr>
+								<tr>
+									<td><code>/HOOK</code></td>
+									<td>Scroll-stopping line</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Learning and understanding</th>
+								</tr>
+								<tr>
+									<td><code>/TEACHME</code></td>
+									<td>Step by step</td>
+								</tr>
+								<tr>
+									<td><code>/QUIZ</code></td>
+									<td>Practice questions</td>
+								</tr>
+								<tr>
+									<td><code>/RECAP</code></td>
+									<td>Summarize what we covered</td>
+								</tr>
+								<tr>
+									<td><code>/GAPS</code></td>
+									<td>Find what I'm missing</td>
+								</tr>
+								<tr>
+									<td><code>/SOURCES</code></td>
+									<td>Where to learn more</td>
+								</tr>
+								<tr>
+									<td><code>/DEBATE</code></td>
+									<td>Both sides equally</td>
+								</tr>
+								<tr>
+									<td><code>/HISTORY</code></td>
+									<td>How it came to be</td>
+								</tr>
+								<tr>
+									<td><code>/FORECAST</code></td>
+									<td>What happens next</td>
+								</tr>
+								<tr>
+									<td><code>/JARGON</code></td>
+									<td>Plain talk</td>
+								</tr>
+								<tr>
+									<td><code>/KIDSAFE</code></td>
+									<td>Curious kid would get it</td>
+								</tr>
+								<tr>
+									<td><code>/ONELINE</code></td>
+									<td>Single sentence</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Organize and format</th>
+								</tr>
+								<tr>
+									<td><code>/OUTLINE</code></td>
+									<td>Clear outline</td>
+								</tr>
+								<tr>
+									<td><code>/CHECKLIST</code></td>
+									<td>Action checklist</td>
+								</tr>
+								<tr>
+									<td><code>/TEMPLATE</code></td>
+									<td>Reusable template</td>
+								</tr>
+								<tr>
+									<td><code>/TABLE</code></td>
+									<td>Organize into a table</td>
+								</tr>
+								<tr>
+									<td><code>/MATRIX</code></td>
+									<td>Decision matrix</td>
+								</tr>
+								<tr>
+									<td><code>/TIMELINE</code></td>
+									<td>Arrange into a timeline</td>
+								</tr>
+								<tr>
+									<td><code>/BULLETS</code></td>
+									<td>Bullet points</td>
+								</tr>
+								<tr>
+									<td><code>/JSON</code></td>
+									<td>Format as JSON</td>
+								</tr>
+								<tr>
+									<td><code>/FORM</code></td>
+									<td>Fillable form</td>
+								</tr>
+								<tr>
+									<td><code>/SCRIPT</code></td>
+									<td>Spoken script</td>
+								</tr>
+								<tr>
+									<td><code>/BRIEF</code></td>
+									<td>Executive summary</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Coding</th>
+								</tr>
+								<tr>
+									<td><code>/CODE</code></td>
+									<td>Clean working code</td>
+								</tr>
+								<tr>
+									<td><code>/DEBUG</code></td>
+									<td>Find what's broken</td>
+								</tr>
+								<tr>
+									<td><code>/REFACTOR</code></td>
+									<td>Clean up code</td>
+								</tr>
+								<tr>
+									<td><code>/COMMENT</code></td>
+									<td>Add comments</td>
+								</tr>
+								<tr>
+									<td><code>/TESTIT</code></td>
+									<td>Tests for edge cases</td>
+								</tr>
+								<tr>
+									<td><code>/EXPLAINIT</code></td>
+									<td>Step by step</td>
+								</tr>
+								<tr>
+									<td><code>/OPTIMIZE</code></td>
+									<td>Faster and leaner</td>
+								</tr>
+								<tr>
+									<td><code>/CONVERT</code></td>
+									<td>Other language</td>
+								</tr>
+								<tr>
+									<td><code>/SCHEMA</code></td>
+									<td>Data structure</td>
+								</tr>
+								<tr>
+									<td><code>/API</code></td>
+									<td>API structure</td>
+								</tr>
+								<tr>
+									<td><code>/SECURE</code></td>
+									<td>Security holes</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Analysis and judgment</th>
+								</tr>
+								<tr>
+									<td><code>/COMPARE</code></td>
+									<td>Multiple options</td>
+								</tr>
+								<tr>
+									<td><code>/PROSCONS</code></td>
+									<td>Pros and cons</td>
+								</tr>
+								<tr>
+									<td><code>/DECIDE</code></td>
+									<td>Recommend and explain</td>
+								</tr>
+								<tr>
+									<td><code>/PRIORITY</code></td>
+									<td>Rank by importance</td>
+								</tr>
+								<tr>
+									<td><code>/ROOT</code></td>
+									<td>Real root cause</td>
+								</tr>
+								<tr>
+									<td><code>/DATA</code></td>
+									<td>Signal from the noise</td>
+								</tr>
+								<tr>
+									<td><code>/PATTERN</code></td>
+									<td>Hidden trends</td>
+								</tr>
+								<tr>
+									<td><code>/ASSUMPTION</code></td>
+									<td>Hidden assumptions</td>
+								</tr>
+								<tr>
+									<td><code>/VERIFY</code></td>
+									<td>Fact check before using this</td>
+								</tr>
+								<tr>
+									<td><code>/COUNTER</code></td>
+									<td>Opposing argument</td>
+								</tr>
+								<tr>
+									<td><code>/SIMPLIFY</code></td>
+									<td>Cut the fluff, keep the core</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Systems and execution</th>
+								</tr>
+								<tr>
+									<td><code>/IMPROVE</code></td>
+									<td>Upgrade what already exists</td>
+								</tr>
+								<tr>
+									<td><code>/AUTOMATE</code></td>
+									<td>Automate this</td>
+								</tr>
+								<tr>
+									<td><code>/REUSABLE</code></td>
+									<td>Usable again and again</td>
+								</tr>
+								<tr>
+									<td><code>/HABIT</code></td>
+									<td>Daily habit</td>
+								</tr>
+								<tr>
+									<td><code>/FRAME</code></td>
+									<td>Structured framework</td>
+								</tr>
+								<tr>
+									<td><code>/GRIDIT</code></td>
+									<td>Decision grid</td>
+								</tr>
+								<tr>
+									<td><code>/REVERSE</code></td>
+									<td>Work backward from the goal</td>
+								</tr>
+								<tr>
+									<td><code>/ROLEPLAY</code></td>
+									<td>Simulate a real scenario</td>
+								</tr>
+								<tr>
+									<td><code>/PUSHBACK</code></td>
+									<td>Challenge my idea</td>
+								</tr>
+								<tr>
+									<td><code>/FINALCHECK</code></td>
+									<td>Last review</td>
+								</tr>
+								<tr>
+									<td><code>/ALLIN</code></td>
+									<td>Strongest, most complete answer</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">ChatGPT image codes <small class="text-muted">(upload one photo, then start your prompt with the code)</small></th>
+								</tr>
+								<tr>
+									<td><code>/headshot</code></td>
+									<td>LinkedIn-ready headshot from your selfie</td>
+								</tr>
+								<tr>
+									<td><code>/casualheadshot</code></td>
+									<td>Relaxed headshot in soft window light</td>
+								</tr>
+								<tr>
+									<td><code>/outfitswap</code></td>
+									<td>Same headshot, five outfits to pick from</td>
+								</tr>
+								<tr>
+									<td><code>/speakerphoto</code></td>
+									<td>You on a conference stage, spotlight and crowd</td>
+								</tr>
+								<tr>
+									<td><code>/bwportrait</code></td>
+									<td>Timeless black and white portrait</td>
+								</tr>
+								<tr>
+									<td><code>/authorphoto</code></td>
+									<td>Book-jacket author portrait, warm and thoughtful</td>
+								</tr>
+								<tr>
+									<td><code>/teamphoto</code></td>
+									<td>One matching headshot style for your whole team</td>
+								</tr>
+								<tr>
+									<td><code>/passportphoto</code></td>
+									<td>Compliant passport photo, white wall, even light</td>
+								</tr>
+								<tr>
+									<td><code>/rebrand</code></td>
+									<td>Your current logo modernized in three directions</td>
+								</tr>
+								<tr>
+									<td><code>/brandmerch</code></td>
+									<td>Your logo on tees, caps, mugs, and totes</td>
+								</tr>
+								<tr>
+									<td><code>/storefront</code></td>
+									<td>Your brand on a real shop sign and window</td>
+								</tr>
+								<tr>
+									<td><code>/logomotion</code></td>
+									<td>Key frames showing how your logo could animate</td>
+								</tr>
+								<tr>
+									<td><code>/letterhead</code></td>
+									<td>Branded letterhead and envelope set</td>
+								</tr>
+								<tr>
+									<td><code>/laptopmockup</code></td>
+									<td>Your website shown on a laptop on a desk</td>
+								</tr>
+								<tr>
+									<td><code>/phonemockup</code></td>
+									<td>Your app or site shown on a phone screen</td>
+								</tr>
+								<tr>
+									<td><code>/productshot</code></td>
+									<td>Clean studio product photo on seamless white</td>
+								</tr>
+								<tr>
+									<td><code>/lifestyleshot</code></td>
+									<td>Your product in use in a real, styled scene</td>
+								</tr>
+								<tr>
+									<td><code>/heroimage</code></td>
+									<td>Website hero shot with room for a headline</td>
+								</tr>
+								<tr>
+									<td><code>/colorways</code></td>
+									<td>Your product rendered in six colors</td>
+								</tr>
+								<tr>
+									<td><code>/adcreative</code></td>
+									<td>A full ad built around your product</td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="text-muted command-empty" data-empty-for="openai" hidden>No instructions found.</p>
+					</div>
+					<div class="tab-pane fade" id="claude" role="tabpanel" aria-labelledby="claude-tab">
+						<input type="search" class="form-control command-search mb-3" data-search-for="claude" placeholder="Search Claude Code commands..." aria-label="Search Claude Code commands">
+						<table class="table table-bordered table-striped commands-table">
+							<thead>
+								<tr>
+									<th scope="col">Command</th>
+									<th scope="col">Explanation</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Terminal commands</th>
+								</tr>
+								<tr>
+									<td><code>claude</code></td>
+									<td>Start an interactive Claude Code session in the current folder</td>
+								</tr>
+								<tr>
+									<td><code>claude "prompt"</code></td>
+									<td>Start an interactive session with a first prompt</td>
+								</tr>
+								<tr>
+									<td><code>claude -p "prompt"</code></td>
+									<td>Print mode: answer once and exit (scripts, pipes)</td>
+								</tr>
+								<tr>
+									<td><code>claude -c</code></td>
+									<td>Continue the most recent conversation</td>
+								</tr>
+								<tr>
+									<td><code>claude -r</code></td>
+									<td>Pick a previous conversation and resume it</td>
+								</tr>
+								<tr>
+									<td><code>claude --model &lt;model&gt;</code></td>
+									<td>Choose the model for this session</td>
+								</tr>
+								<tr>
+									<td><code>claude mcp add</code></td>
+									<td>Add an MCP server</td>
+								</tr>
+								<tr>
+									<td><code>claude update</code></td>
+									<td>Update Claude Code to the latest version</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Start a Project</th>
+								</tr>
+								<tr>
+									<td><code>/init</code></td>
+									<td>Create a CLAUDE.md file with instructions for the project</td>
+								</tr>
+								<tr>
+									<td><code>/memory</code></td>
+									<td>Edit CLAUDE.md files and manage auto memory</td>
+								</tr>
+								<tr>
+									<td><code>/add-dir</code></td>
+									<td>Give Claude access to another folder</td>
+								</tr>
+								<tr>
+									<td><code>/cd</code></td>
+									<td>Move this session to a new folder, keeping the conversation</td>
+								</tr>
+								<tr>
+									<td><code>/import</code></td>
+									<td>Bring setup from Codex, Gemini CLI or Cursor</td>
+								</tr>
+								<tr>
+									<td><code>/team-onboarding</code></td>
+									<td>Setup guide for teammates, from your usage history</td>
+								</tr>
+								<tr>
+									<td><code>/install-github-app</code></td>
+									<td>Add the Claude GitHub App to a repository</td>
+								</tr>
+								<tr>
+									<td><code>/terminal-setup</code></td>
+									<td>Install Shift+Enter for new lines (VS Code, Cursor, Zed, Alacritty)</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Settings &amp; Safety</th>
+								</tr>
+								<tr>
+									<td><code>/config</code></td>
+									<td>Open the settings</td>
+								</tr>
+								<tr>
+									<td><code>/permissions</code></td>
+									<td>Manage allow, ask and deny rules for tools</td>
+								</tr>
+								<tr>
+									<td><code>/fewer-permission-prompts</code></td>
+									<td>Allowlist safe, read-only calls you use often</td>
+								</tr>
+								<tr>
+									<td><code>/auto-mode-setup</code></td>
+									<td>Set up auto mode</td>
+								</tr>
+								<tr>
+									<td><code>/sandbox</code></td>
+									<td>Toggle sandbox mode (supported platforms only)</td>
+								</tr>
+								<tr>
+									<td><code>/hooks</code></td>
+									<td>View configured hooks</td>
+								</tr>
+								<tr>
+									<td><code>/update-config</code></td>
+									<td>Change settings by asking</td>
+								</tr>
+								<tr>
+									<td><code>/keybindings</code></td>
+									<td>Edit keyboard shortcuts</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Create</th>
+								</tr>
+								<tr>
+									<td><code>/artifacts</code></td>
+									<td>Find your artifacts</td>
+								</tr>
+								<tr>
+									<td><code>/design</code></td>
+									<td>Draft UI mockups, screen flows and landing pages</td>
+								</tr>
+								<tr>
+									<td><code>/design-sync</code></td>
+									<td>Publish your React design system to claude.ai</td>
+								</tr>
+								<tr>
+									<td><code>/slides</code></td>
+									<td>Make a slide deck</td>
+								</tr>
+								<tr>
+									<td><code>/dataviz</code></td>
+									<td>Chart and dashboard design guidance</td>
+								</tr>
+								<tr>
+									<td><code>/xlsx</code></td>
+									<td>Build, read and edit spreadsheets, formulas included (Anthropic skill, synced from your claude.ai account)</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Help &amp; Looks</th>
+								</tr>
+								<tr>
+									<td><code>/help</code></td>
+									<td>List all available commands</td>
+								</tr>
+								<tr>
+									<td><code>/doctor</code></td>
+									<td>Check the installation for problems</td>
+								</tr>
+								<tr>
+									<td><code>/debug</code></td>
+									<td>Turn on debug logging and read the debug log</td>
+								</tr>
+								<tr>
+									<td><code>/feedback</code></td>
+									<td>Send feedback</td>
+								</tr>
+								<tr>
+									<td><code>/release-notes</code></td>
+									<td>What's new (alias of /changelog)</td>
+								</tr>
+								<tr>
+									<td><code>/powerup</code></td>
+									<td>Short interactive lessons on features</td>
+								</tr>
+								<tr>
+									<td><code>/theme</code></td>
+									<td>Change colors</td>
+								</tr>
+								<tr>
+									<td><code>/color</code></td>
+									<td>Set the prompt bar color for this session</td>
+								</tr>
+								<tr>
+									<td><code>/statusline</code></td>
+									<td>Custom status line</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Context</th>
+								</tr>
+								<tr>
+									<td><code>/context</code></td>
+									<td>Check context-window usage</td>
+								</tr>
+								<tr>
+									<td><code>/compact</code></td>
+									<td>Summarize the conversation to free up context</td>
+								</tr>
+								<tr>
+									<td><code>/autocompact</code></td>
+									<td>Set the auto-compact point</td>
+								</tr>
+								<tr>
+									<td><code>/clear</code></td>
+									<td>Clear the conversation history and start fresh</td>
+								</tr>
+								<tr>
+									<td><code>/btw</code></td>
+									<td>Side question, not added to the conversation</td>
+								</tr>
+								<tr>
+									<td><code>/recap</code></td>
+									<td>One-line session summary</td>
+								</tr>
+								<tr>
+									<td><code>/focus</code></td>
+									<td>Toggle focus view: only the essentials</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Run in Parallel</th>
+								</tr>
+								<tr>
+									<td><code>/background</code></td>
+									<td>Run the current session in the background</td>
+								</tr>
+								<tr>
+									<td><code>/tasks</code></td>
+									<td>View and manage background tasks</td>
+								</tr>
+								<tr>
+									<td><code>/subtask</code></td>
+									<td>Hand a side task to a forked subagent</td>
+								</tr>
+								<tr>
+									<td><code>/fork</code></td>
+									<td>Copy a conversation into a new background session</td>
+								</tr>
+								<tr>
+									<td><code>/stop</code></td>
+									<td>Stop the background session you're attached to</td>
+								</tr>
+								<tr>
+									<td><code>/batch</code></td>
+									<td>Split large code changes into parallel tasks</td>
+								</tr>
+								<tr>
+									<td><code>/agents</code></td>
+									<td>Reminds you to ask Claude to create or manage subagents</td>
+								</tr>
+								<tr>
+									<td><code>/workflows</code></td>
+									<td>Watch, pause or resume running workflows</td>
+								</tr>
+								<tr>
+									<td><code>/list-agents</code></td>
+									<td>Agents and sessions Claude can message</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Sessions</th>
+								</tr>
+								<tr>
+									<td><code>/resume</code></td>
+									<td>Resume a previous conversation</td>
+								</tr>
+								<tr>
+									<td><code>/rename</code></td>
+									<td>Name this session</td>
+								</tr>
+								<tr>
+									<td><code>/branch</code></td>
+									<td>Branch the conversation at this point</td>
+								</tr>
+								<tr>
+									<td><code>/rewind</code></td>
+									<td>Restore an earlier checkpoint</td>
+								</tr>
+								<tr>
+									<td><code>/export</code></td>
+									<td>Save the chat as plain text</td>
+								</tr>
+								<tr>
+									<td><code>/copy</code></td>
+									<td>Copy the last reply or code</td>
+								</tr>
+								<tr>
+									<td><code>/exit</code></td>
+									<td>Exit Claude Code</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Review &amp; Ship</th>
+								</tr>
+								<tr>
+									<td><code>/diff</code></td>
+									<td>Review your current code changes</td>
+								</tr>
+								<tr>
+									<td><code>/code-review</code></td>
+									<td>Find potential bugs in code changes (alias: /review)</td>
+								</tr>
+								<tr>
+									<td><code>/simplify</code></td>
+									<td>Review changed code for cleanup opportunities and apply the fixes</td>
+								</tr>
+								<tr>
+									<td><code>/security-review</code></td>
+									<td>Analyse changes for security vulnerabilities</td>
+								</tr>
+								<tr>
+									<td><code>/verify</code></td>
+									<td>Run the app to prove a change works</td>
+								</tr>
+								<tr>
+									<td><code>/run</code></td>
+									<td>Launch and drive your app</td>
+								</tr>
+								<tr>
+									<td><code>/run-skill-generator</code></td>
+									<td>Teach /run and /verify how to run your app</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Model &amp; Effort</th>
+								</tr>
+								<tr>
+									<td><code>/model</code></td>
+									<td>Switch the model</td>
+								</tr>
+								<tr>
+									<td><code>/effort</code></td>
+									<td>Adjust reasoning effort</td>
+								</tr>
+								<tr>
+									<td><code>/fast</code></td>
+									<td>Toggle fast mode</td>
+								</tr>
+								<tr>
+									<td><code>/advisor</code></td>
+									<td>Second-model guidance (deprecated: turns off January 2027)</td>
+								</tr>
+								<tr>
+									<td><code>/output-style</code></td>
+									<td>Change response style</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Plan &amp; Automate</th>
+								</tr>
+								<tr>
+									<td><code>/plan</code></td>
+									<td>Enter plan mode before making changes</td>
+								</tr>
+								<tr>
+									<td><code>/goal</code></td>
+									<td>Keep working until a goal is met</td>
+								</tr>
+								<tr>
+									<td><code>/loop</code></td>
+									<td>Repeat a prompt on a timer</td>
+								</tr>
+								<tr>
+									<td><code>/schedule</code></td>
+									<td>Cloud scheduled tasks (routines)</td>
+								</tr>
+								<tr>
+									<td><code>/deep-research</code></td>
+									<td>Cited research report</td>
+								</tr>
+								<tr>
+									<td><code>/autofix-pr</code></td>
+									<td>Cloud session that fixes your PR on CI failures and review comments</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Extend Claude</th>
+								</tr>
+								<tr>
+									<td><code>/mcp</code></td>
+									<td>Manage MCP server connections</td>
+								</tr>
+								<tr>
+									<td><code>/plugin</code></td>
+									<td>Manage Claude Code plugins</td>
+								</tr>
+								<tr>
+									<td><code>/reload-plugins</code></td>
+									<td>Reload active plugins</td>
+								</tr>
+								<tr>
+									<td><code>/skills</code></td>
+									<td>View available skills</td>
+								</tr>
+								<tr>
+									<td><code>/reload-skills</code></td>
+									<td>Pick up new or changed skills</td>
+								</tr>
+								<tr>
+									<td><code>/skill-doctor</code></td>
+									<td>What each skill costs in context</td>
+								</tr>
+								<tr>
+									<td><code>/claude-api</code></td>
+									<td>Load Claude API docs</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Work Anywhere</th>
+								</tr>
+								<tr>
+									<td><code>/remote-control</code></td>
+									<td>Control this session from claude.ai</td>
+								</tr>
+								<tr>
+									<td><code>/teleport</code></td>
+									<td>Pull a cloud session here</td>
+								</tr>
+								<tr>
+									<td><code>/desktop</code></td>
+									<td>Continue in the desktop app</td>
+								</tr>
+								<tr>
+									<td><code>/ide</code></td>
+									<td>Manage IDE integration</td>
+								</tr>
+								<tr>
+									<td><code>/chrome</code></td>
+									<td>Claude in Chrome settings</td>
+								</tr>
+								<tr>
+									<td><code>/claude-in-chrome</code></td>
+									<td>Do a task in your browser</td>
+								</tr>
+								<tr>
+									<td><code>/voice</code></td>
+									<td>Talk instead of type</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Usage &amp; Limits</th>
+								</tr>
+								<tr>
+									<td><code>/usage</code></td>
+									<td>Cost, limits and stats (aliases: /cost, /stats)</td>
+								</tr>
+								<tr>
+									<td><code>/usage-credits</code></td>
+									<td>Add usage credits (formerly /extra-usage)</td>
+								</tr>
+								<tr>
+									<td><code>/rate-limit-options</code></td>
+									<td>Options when you hit a usage limit</td>
+								</tr>
+								<tr>
+									<td><code>/status</code></td>
+									<td>Show version, model, account, and connectivity</td>
+								</tr>
+								<tr>
+									<td><code>/insights</code></td>
+									<td>Report on how you use Claude Code</td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="text-muted command-empty" data-empty-for="claude" hidden>No commands found.</p>
+					</div>
+					<div class="tab-pane fade" id="anthropic" role="tabpanel" aria-labelledby="anthropic-tab">
+						<input type="search" class="form-control command-search mb-3" data-search-for="anthropic" placeholder="Search Anthropic instructions..." aria-label="Search Anthropic instructions">
+						<table class="table table-bordered table-striped commands-table">
+							<thead>
+								<tr>
+									<th scope="col">Instruction</th>
+									<th scope="col">Explanation</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Prompt shortcuts</th>
+								</tr>
+								<tr>
+									<td><code>/HOOK</code></td>
+									<td>Write better content</td>
+								</tr>
+								<tr>
+									<td><code>/CAROUSEL</code></td>
+									<td>Turn ideas into posts</td>
+								</tr>
+								<tr>
+									<td><code>/THREAD</code></td>
+									<td>Create viral threads</td>
+								</tr>
+								<tr>
+									<td><code>/ELI10</code></td>
+									<td>Learn faster</td>
+								</tr>
+								<tr>
+									<td><code>/PRIMER</code></td>
+									<td>Master any topic</td>
+								</tr>
+								<tr>
+									<td><code>/QUIZ</code></td>
+									<td>Test understanding</td>
+								</tr>
+								<tr>
+									<td><code>/COMPARE</code></td>
+									<td>Compare options</td>
+								</tr>
+								<tr>
+									<td><code>/ANALOGY</code></td>
+									<td>Simplify complexity</td>
+								</tr>
+								<tr>
+									<td><code>/AUDIT</code></td>
+									<td>Audit a business</td>
+								</tr>
+								<tr>
+									<td><code>/SCALE</code></td>
+									<td>Scale revenue</td>
+								</tr>
+								<tr>
+									<td><code>/SYSTEM</code></td>
+									<td>Build systems</td>
+								</tr>
+								<tr>
+									<td><code>/AUTOMATION</code></td>
+									<td>Automate workflows</td>
+								</tr>
+								<tr>
+									<td><code>/DECIDE</code></td>
+									<td>Make decisions</td>
+								</tr>
+								<tr>
+									<td><code>/GTM</code></td>
+									<td>Create GTM plans</td>
+								</tr>
+								<tr>
+									<td><code>/CAPTION</code></td>
+									<td>Improve captions</td>
+								</tr>
+								<tr>
+									<td><code>/CTA</code></td>
+									<td>Increase conversions</td>
+								</tr>
+								<tr>
+									<td><code>/REWRITE</code></td>
+									<td>Rewrite weak content</td>
+								</tr>
+								<tr>
+									<td><code>/FIRSTPRINCIPLES</code></td>
+									<td>Break down concepts</td>
+								</tr>
+								<tr class="command-group">
+									<th colspan="2" scope="colgroup">Community skills <small class="text-muted">(real commands only after you install the skill)</small></th>
+								</tr>
+								<tr>
+									<td><code>/humanizer</code></td>
+									<td>Rewrite text so it sounds like a person wrote it, not AI</td>
+								</tr>
+								<tr>
+									<td><code>/brainstorming</code></td>
+									<td>Brainstorm and refine an idea before building it</td>
+								</tr>
+								<tr>
+									<td><code>/competitor-profiling</code></td>
+									<td>Profile a competitor: product, pricing, positioning</td>
+								</tr>
+								<tr>
+									<td><code>/meeting-insights-analyzer</code></td>
+									<td>Pull insights and patterns out of meeting transcripts</td>
+								</tr>
+								<tr>
+									<td><code>/youtube-transcript</code></td>
+									<td>Get a YouTube video's transcript and work with it</td>
+								</tr>
+								<tr>
+									<td><code>/thinking-second-order</code></td>
+									<td>Think through the consequences of the consequences</td>
+								</tr>
+								<tr>
+									<td><code>/kaizen</code></td>
+									<td>Small, continuous improvements</td>
+								</tr>
+								<tr>
+									<td><code>/launch</code></td>
+									<td>Plan a product launch</td>
+								</tr>
+								<tr>
+									<td><code>/explainlikeim5</code></td>
+									<td>Explain it like I'm 5</td>
+								</tr>
+								<tr>
+									<td><code>/grill-me</code></td>
+									<td>Asks the right questions before it starts building</td>
+								</tr>
+								<tr>
+									<td><code>/delete-ai-words</code></td>
+									<td>Cuts the clichés and phrasing that make writing sound like AI</td>
+								</tr>
+								<tr>
+									<td><code>/my-viral-post</code></td>
+									<td>Drafts LinkedIn posts with fresh hooks in your usual style</td>
+								</tr>
+								<tr>
+									<td><code>/how-to</code></td>
+									<td>Helps you get something done with Claude, step by step</td>
+								</tr>
+								<tr>
+									<td><code>/infographic-builder</code></td>
+									<td>Makes a shareable 1080 × 1350 infographic from your text</td>
+								</tr>
+								<tr>
+									<td><code>/deep-research-synthesizer</code></td>
+									<td>Pulls scattered research into a clear summary, with sources</td>
+								</tr>
+								<tr>
+									<td><code>/deck-builder</code></td>
+									<td>Builds a finished slide deck in Gamma from your outline</td>
+								</tr>
+								<tr>
+									<td><code>/linkedin-hook</code></td>
+									<td>Gives you 10 opening lines to get people reading</td>
+								</tr>
+								<tr>
+									<td><code>/fable-prompter</code></td>
+									<td>Turns a rough draft into a prompt ready to use in Fable</td>
+								</tr>
+								<tr>
+									<td><code>/negotiation</code></td>
+									<td>Helps you plan your pricing and approach before the call</td>
+								</tr>
+								<tr>
+									<td><code>/excel-style</code></td>
+									<td>Formats any tracker to match your spreadsheet style</td>
+								</tr>
+								<tr>
+									<td><code>/hormozi-viral-1</code></td>
+									<td>Writes posts that challenge the norm using Hormozi's framework</td>
+								</tr>
+								<tr>
+									<td><code>/meeting-notes</code></td>
+									<td>Turns a meeting recording into a summary and clear next steps</td>
+								</tr>
+								<tr>
+									<td><code>/client-brief</code></td>
+									<td>Gets you up to speed on a prospect using CRM, email and the web</td>
+								</tr>
+								<tr>
+									<td><code>/linkedin-post-report</code></td>
+									<td>Shows what your LinkedIn numbers mean and what to try next</td>
+								</tr>
+								<tr>
+									<td><code>/viral-recipe</code></td>
+									<td>Finds what made a post work so you can use it again</td>
+								</tr>
+								<tr>
+									<td><code>/meeting-visualizer</code></td>
+									<td>Builds an interactive dashboard from your Granola meeting</td>
+								</tr>
+								<tr>
+									<td><code>/tc-social-carousel</code></td>
+									<td>Builds on-brand Instagram carousels from six templates</td>
+								</tr>
+								<tr>
+									<td><code>/reddit-researcher</code></td>
+									<td>Finds answers on Reddit, X and YouTube, with sources attached</td>
+								</tr>
+								<tr>
+									<td><code>/fact-checker</code></td>
+									<td>Checks each claim against original sources</td>
+								</tr>
+								<tr>
+									<td><code>/prompt-master</code></td>
+									<td>Shapes your rambling idea into a clear brief</td>
+								</tr>
+								<tr>
+									<td><code>/handoff</code></td>
+									<td>Saves the context your next chat needs to pick up where you left off</td>
+								</tr>
+								<tr>
+									<td><code>/write-a-skill</code></td>
+									<td>Turns the behaviour you describe into an installable skill</td>
+								</tr>
+								<tr>
+									<td><code>/personal-voice</code></td>
+									<td>Learns how you write, then checks whether drafts sound like you</td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="text-muted command-empty" data-empty-for="anthropic" hidden>No instructions found.</p>
+					</div>
+				</div>
 
-				<blockquote>
-
-				</blockquote>
-
-				<code>
-
-  				</code>
-
-	        </div>
+	        </section>
 	    </div>
+
+	    <button type="button" id="scroll-top" class="scroll-top" aria-label="Scroll to top" title="Scroll to top" hidden>&#8593;</button>
 
 	    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 	    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
 	    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-	    <script src="../js/index.js"></script>
-	    <script src="../js/view.js"></script>
+	    <script src="../js/commands.js"></script>
 </body>
 </html>
