@@ -18,9 +18,12 @@
     <meta property="og:title" content="">
     <meta property="og:description" content="">
     <meta property="og:image" content="">
-    <title></title>
 
-    <!-- Bootstrap 4 + custom style -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title></title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/temp.css">
     <link rel="stylesheet" href="../css/notes.css">
@@ -99,21 +102,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">200</th><td>OK</td><td>Successful request</td></tr>
-                        <tr><th scope="row">201</th><td>Created</td><td>User created</td></tr>
-                        <tr><th scope="row">204</th><td>No Content</td><td>Successful deletion</td></tr>
-                        <tr><th scope="row">301</th><td>Moved Permanently</td><td>Permanent redirect</td></tr>
-                        <tr><th scope="row">400</th><td>Bad Request</td><td>Invalid request</td></tr>
-                        <tr><th scope="row">401</th><td>Unauthorized</td><td>Missing or invalid authentication</td></tr>
-                        <tr><th scope="row">403</th><td>Forbidden</td><td>Insufficient permissions</td></tr>
-                        <tr><th scope="row">404</th><td>Not Found</td><td>User doesn't exist</td></tr>
-                        <tr><th scope="row">409</th><td>Conflict</td><td>Duplicate resource</td></tr>
-                        <tr><th scope="row">422</th><td>Unprocessable Content</td><td>Validation error</td></tr>
-                        <tr><th scope="row">429</th><td>Too Many Requests</td><td>Rate limit exceeded</td></tr>
-                        <tr><th scope="row">500</th><td>Internal Server Error</td><td>Unexpected server error</td></tr>
-                        <tr><th scope="row">502</th><td>Bad Gateway</td><td>Invalid upstream response</td></tr>
-                        <tr><th scope="row">503</th><td>Service Unavailable</td><td>Service temporarily unavailable</td></tr>
-                        <tr><th scope="row">504</th><td>Gateway Timeout</td><td>Upstream service timed out</td></tr>
+                        <tr class="status-2xx"><th scope="row">200</th><td>OK</td><td>Successful request</td></tr>
+                        <tr class="status-2xx"><th scope="row">201</th><td>Created</td><td>User created</td></tr>
+                        <tr class="status-2xx"><th scope="row">204</th><td>No Content</td><td>Successful deletion</td></tr>
+                        <tr class="status-3xx"><th scope="row">301</th><td>Moved Permanently</td><td>Permanent redirect</td></tr>
+                        <tr class="status-4xx"><th scope="row">400</th><td>Bad Request</td><td>Invalid request</td></tr>
+                        <tr class="status-4xx"><th scope="row">401</th><td>Unauthorized</td><td>Missing or invalid authentication</td></tr>
+                        <tr class="status-4xx"><th scope="row">403</th><td>Forbidden</td><td>Insufficient permissions</td></tr>
+                        <tr class="status-4xx"><th scope="row">404</th><td>Not Found</td><td>User doesn't exist</td></tr>
+                        <tr class="status-4xx"><th scope="row">409</th><td>Conflict</td><td>Duplicate resource</td></tr>
+                        <tr class="status-4xx"><th scope="row">422</th><td>Unprocessable Content</td><td>Validation error</td></tr>
+                        <tr class="status-4xx"><th scope="row">429</th><td>Too Many Requests</td><td>Rate limit exceeded</td></tr>
+                        <tr class="status-5xx"><th scope="row">500</th><td>Internal Server Error</td><td>Unexpected server error</td></tr>
+                        <tr class="status-5xx"><th scope="row">502</th><td>Bad Gateway</td><td>Invalid upstream response</td></tr>
+                        <tr class="status-5xx"><th scope="row">503</th><td>Service Unavailable</td><td>Service temporarily unavailable</td></tr>
+                        <tr class="status-5xx"><th scope="row">504</th><td>Gateway Timeout</td><td>Upstream service timed out</td></tr>
                     </tbody>
                 </table>
             </div>

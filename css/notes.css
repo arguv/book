@@ -1,7 +1,7 @@
 /* Study-notes style for Q&A pages (loaded after temp.css; overrides only) */
-:root { --bg:#F5F5F0; --bg2:#E9E9E3; --text:#252525; --muted:#555555; --blue:#174EA6; --green:#176B37; --orange:#994B00; --blue-soft:#E1E8F3; --green-soft:#E0EDE3; --orange-soft:#F3E8DA; --line:#D3D3CB; --card:#FAFAF7; }
+:root { --bg:#F5F5F0; --bg2:#E9E9E3; --text:#252525; --muted:#555555; --blue:#174EA6; --green:#176B37; --orange:#994B00; --red:#B42318; --blue-soft:#E1E8F3; --green-soft:#E0EDE3; --orange-soft:#F3E8DA; --red-soft:#F5DEDC; --line:#D3D3CB; --card:#FAFAF7; }
 @media (prefers-color-scheme: dark) {
-    :root { --bg:#20242A; --bg2:#2B3038; --text:#E6E6E6; --muted:#B0B4BA; --blue:#8AB4F8; --green:#81C995; --orange:#F2A65A; --blue-soft:#243247; --green-soft:#223829; --orange-soft:#3B2E1F; --line:#3A404A; --card:#262B33; }
+    :root { --bg:#20242A; --bg2:#2B3038; --text:#E6E6E6; --muted:#B0B4BA; --blue:#8AB4F8; --green:#81C995; --orange:#F2A65A; --red:#FF8A80; --blue-soft:#243247; --green-soft:#223829; --orange-soft:#3B2E1F; --red-soft:#452823; --line:#3A404A; --card:#262B33; }
 }
 body { background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 a { color: var(--blue); }
@@ -27,6 +27,20 @@ a { color: var(--blue); }
 .answer-content .table td, .answer-content .table th { border-color: var(--line); vertical-align: top; }
 .answer-content .table thead th { background: var(--bg2); border-bottom: 2px solid var(--blue); }
 .answer-content .table-striped tbody tr:nth-of-type(odd) { background: var(--bg2); }
+
+/* HTTP status-code categories */
+.answer-content .table tr.status-2xx,
+.answer-content .table tr.status-2xx:nth-of-type(odd) { background: var(--green-soft); }
+.answer-content .table tr.status-3xx,
+.answer-content .table tr.status-3xx:nth-of-type(odd) { background: var(--blue-soft); }
+.answer-content .table tr.status-4xx,
+.answer-content .table tr.status-4xx:nth-of-type(odd) { background: var(--orange-soft); }
+.answer-content .table tr.status-5xx,
+.answer-content .table tr.status-5xx:nth-of-type(odd) { background: var(--red-soft); }
+.answer-content .table tr.status-2xx > th { color: var(--green); border-left: 4px solid var(--green); }
+.answer-content .table tr.status-3xx > th { color: var(--blue); border-left: 4px solid var(--blue); }
+.answer-content .table tr.status-4xx > th { color: var(--orange); border-left: 4px solid var(--orange); }
+.answer-content .table tr.status-5xx > th { color: var(--red); border-left: 4px solid var(--red); }
 
 /* Inline code, notes */
 .code-inline, code { font-family: "SF Mono", Menlo, Consolas, monospace; background: var(--bg2); color: var(--text); border-radius: 3px; padding: 1px 6px; }
