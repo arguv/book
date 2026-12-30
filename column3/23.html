@@ -27,7 +27,6 @@
             <h1>uv — Python reference</h1>
             <p class="lead">Compare Python tooling with Node.js and PHP, then find the uv commands for common version and package management tasks.</p>
             <nav aria-label="On this page">
-                <a href="#functionality">Tooling comparison</a>
                 <a href="#versions">Version management</a>
                 <a href="#packages">Package management</a>
                 <a href="#dependency-files">Dependency files</a>
@@ -35,55 +34,6 @@
                 <a href="#project-structure">Project structure</a>
             </nav>
         </header>
-
-        <section class="card" id="functionality" aria-labelledby="functionality-title">
-            <h2 id="functionality-title">Functionality</h2>
-            <div class="table-scroll" role="region" aria-label="Language tooling comparison" tabindex="0">
-                <table>
-                    <caption>Python, Node.js and PHP tooling at a glance</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Functionality</th>
-                            <th scope="col">Python (uv)</th>
-                            <th scope="col">Node.js</th>
-                            <th scope="col">PHP</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Language version management</th>
-                            <td><code>uv</code></td>
-                            <td><code>nvm</code></td>
-                            <td><code>phpenv</code></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Package management</th>
-                            <td><code>uv</code></td>
-                            <td><code>npm</code></td>
-                            <td><code>composer</code></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Dependency locking</th>
-                            <td><code>uv.lock</code></td>
-                            <td><code>package-lock.json</code></td>
-                            <td><code>composer.lock</code></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Version configuration</th>
-                            <td><code>.python-version</code></td>
-                            <td><code>.nvmrc</code></td>
-                            <td><code>.php-version</code></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Environment isolation</th>
-                            <td><code>.venv</code></td>
-                            <td>No direct equivalent</td>
-                            <td>No direct equivalent</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
 
         <h2 class="group-title">What does uv replace?</h2>
         <figure class="uv-replacements">
