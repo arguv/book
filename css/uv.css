@@ -9,7 +9,6 @@
     color: var(--blue);
     font-size: 1.25rem;
 }
-.uv-page nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
 .uv-page .table-scroll { overflow-x: auto; }
 .uv-page .table-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .uv-page table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; }
