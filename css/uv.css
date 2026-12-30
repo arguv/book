@@ -1,5 +1,14 @@
 .uv-page { max-width: 1000px; }
 .uv-page header { margin-bottom: 28px; }
+.uv-page .card > h3 {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--blue);
+    border-radius: 4px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 1.25rem;
+}
 .uv-page nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
 .uv-page .table-scroll { overflow-x: auto; }
 .uv-page .table-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
