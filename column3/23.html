@@ -30,6 +30,9 @@
                 <a href="#functionality">Tooling comparison</a>
                 <a href="#versions">Version management</a>
                 <a href="#packages">Package management</a>
+                <a href="#dependency-files">Dependency files</a>
+                <a href="#dependency-commands">Dependency commands</a>
+                <a href="#project-structure">Project structure</a>
             </nav>
         </header>
 
@@ -164,6 +167,136 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+        <h2 class="group-title">Dependency management across languages</h2>
+        <p>Equivalent dependency management files and commands in Python, PHP and JavaScript (Node.js).</p>
+
+        <section class="card" id="dependency-files" aria-labelledby="dependency-files-title">
+            <h3 id="dependency-files-title">1. File comparison</h3>
+            <div class="table-scroll" role="region" aria-label="Dependency management files" tabindex="0">
+                <table>
+                    <caption>Project configuration, lockfiles and installed dependencies</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Purpose</th>
+                            <th scope="col">Python (uv)</th>
+                            <th scope="col">PHP (Composer)</th>
+                            <th scope="col">JavaScript (npm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Project configuration and dependencies</th>
+                            <td><code>pyproject.toml</code></td>
+                            <td><code>composer.json</code></td>
+                            <td><code>package.json</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Locked dependency versions</th>
+                            <td><code>uv.lock</code></td>
+                            <td><code>composer.lock</code></td>
+                            <td><code>package-lock.json</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Installed dependencies directory</th>
+                            <td><code>.venv/</code></td>
+                            <td><code>vendor/</code></td>
+                            <td><code>node_modules/</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Traditional dependency list</th>
+                            <td><code>requirements.txt</code></td>
+                            <td>No direct equivalent</td>
+                            <td>No direct equivalent</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="dependency-commands" aria-labelledby="dependency-commands-title">
+            <h3 id="dependency-commands-title">2. Command comparison</h3>
+            <div class="table-scroll" role="region" aria-label="Dependency management commands across languages" tabindex="0">
+                <table>
+                    <caption>Common actions with uv, Composer and npm</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Python (uv)</th>
+                            <th scope="col">PHP (Composer)</th>
+                            <th scope="col">JavaScript (npm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Initialize project</th>
+                            <td><code>uv init</code></td>
+                            <td><code>composer init</code></td>
+                            <td><code>npm init</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Add package</th>
+                            <td><code>uv add</code></td>
+                            <td><code>composer require</code></td>
+                            <td><code>npm install</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Remove package</th>
+                            <td><code>uv remove</code></td>
+                            <td><code>composer remove</code></td>
+                            <td><code>npm uninstall</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Install locked dependencies</th>
+                            <td><code>uv sync --locked</code></td>
+                            <td><code>composer install</code></td>
+                            <td><code>npm ci</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Update dependencies</th>
+                            <td><code>uv lock --upgrade</code> + <code>uv sync</code></td>
+                            <td><code>composer update</code></td>
+                            <td><code>npm update</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Run application</th>
+                            <td><code>uv run</code></td>
+                            <td><code>php</code></td>
+                            <td><code>npm run</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="project-structure" aria-labelledby="project-structure-title">
+            <h3 id="project-structure-title">3. Project structure</h3>
+            <div class="project-structures">
+                <div>
+                    <h4>Python (uv)</h4>
+                    <pre><code>project/
+├── .venv/
+├── main.py
+├── pyproject.toml
+└── uv.lock</code></pre>
+                </div>
+                <div>
+                    <h4>PHP (Composer)</h4>
+                    <pre><code>project/
+├── vendor/
+├── index.php
+├── composer.json
+└── composer.lock</code></pre>
+                </div>
+                <div>
+                    <h4>JavaScript (npm)</h4>
+                    <pre><code>project/
+├── node_modules/
+├── index.js
+├── package.json
+└── package-lock.json</code></pre>
+                </div>
             </div>
         </section>
         <a href="#top">Back to top ↑</a>

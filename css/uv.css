@@ -12,6 +12,10 @@
 .uv-page td code { white-space: nowrap; }
 .uv-page .group-title { margin-top: 36px; }
 .uv-page .uv-replacements { margin: 0 0 24px; }
+.uv-page .project-structures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; }
+.uv-page .project-structures h4 { margin: 0 0 12px; }
+.uv-page .project-structures pre { margin: 0; padding: 16px; overflow-x: auto; border-radius: 6px; background: var(--bg2); font-size: .85rem; line-height: 1.7; }
+.uv-page .project-structures code { padding: 0; font-size: inherit; }
 @media (max-width: 560px) {
     .uv-page th, .uv-page td { padding: 12px; }
 }
