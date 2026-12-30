@@ -1,0 +1,18 @@
+/* Shared return link, placed inside each page's content area. */
+a.site-home-link {
+    display: block;
+    width: fit-content;
+    margin: 0 0 20px;
+    padding: 6px 0;
+    color: var(--blue, var(--mcp-accent, var(--accent, #174EA6)));
+    font: 600 .95rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a.site-home-link:hover { text-decoration: underline; }
+a.site-home-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media print {
+    a.site-home-link { display: none; }
+}
