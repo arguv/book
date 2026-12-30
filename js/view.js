@@ -55,7 +55,9 @@
 		document.title = h1.textContent.trim().replace(/\s+/g, ' ') + ' | Book';
 	}
 
-	container.insertBefore(el('a', { class: 'view-back', href: '../index.html' }, '← All notes'), page);
+	if (!container.querySelector('.site-home-link, .view-back')) {
+		container.insertBefore(el('a', { class: 'view-back', href: '../index.html' }, '← All notes'), page);
+	}
 
 	// Contents list for longer pages
 	const headings = [...page.querySelectorAll('h2')].filter(h => h.textContent.trim());
