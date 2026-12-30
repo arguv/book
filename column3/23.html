@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="bingbot" content="noindex, nofollow, noarchive">
+    <meta name="ia_archiver" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>uv — Python reference</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/article.css">
+    <link rel="stylesheet" href="../css/uv.css">
+</head>
+<body>
+    <main class="page uv-page" id="top">
+        <a class="back" href="../index.html#python">← Python notes</a>
+        <header>
+            <h1>uv — Python reference</h1>
+            <p class="lead">Compare Python tooling with Node.js and PHP, then find the uv commands for common version and package management tasks.</p>
+            <nav aria-label="On this page">
+                <a href="#functionality">Tooling comparison</a>
+                <a href="#versions">Version management</a>
+                <a href="#packages">Package management</a>
+            </nav>
+        </header>
+
+        <section class="card" id="functionality" aria-labelledby="functionality-title">
+            <h2 id="functionality-title">Functionality</h2>
+            <div class="table-scroll" role="region" aria-label="Language tooling comparison" tabindex="0">
+                <table>
+                    <caption>Python, Node.js and PHP tooling at a glance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Functionality</th>
+                            <th scope="col">Python (uv)</th>
+                            <th scope="col">Node.js</th>
+                            <th scope="col">PHP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Language version management</th>
+                            <td><code>uv</code></td>
+                            <td><code>nvm</code></td>
+                            <td><code>phpenv</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Package management</th>
+                            <td><code>uv</code></td>
+                            <td><code>npm</code></td>
+                            <td><code>composer</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dependency locking</th>
+                            <td><code>uv.lock</code></td>
+                            <td><code>package-lock.json</code></td>
+                            <td><code>composer.lock</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Version configuration</th>
+                            <td><code>.python-version</code></td>
+                            <td><code>.nvmrc</code></td>
+                            <td><code>.php-version</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Environment isolation</th>
+                            <td><code>.venv</code></td>
+                            <td>No direct equivalent</td>
+                            <td>No direct equivalent</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <h2 class="group-title">What does uv replace?</h2>
+        <section class="card" id="versions" aria-labelledby="versions-title">
+            <h3 id="versions-title">1. uv acting like nvm</h3>
+            <div class="table-scroll" role="region" aria-label="Version management commands" tabindex="0">
+                <table>
+                    <caption>Manage language versions</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Python (uv)</th>
+                            <th scope="col">Node.js (nvm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Install version</th>
+                            <td><code>uv python install 3.13</code></td>
+                            <td><code>nvm install 22</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">List installed versions</th>
+                            <td><code>uv python list --only-installed</code></td>
+                            <td><code>nvm ls</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Set project version</th>
+                            <td><code>uv python pin 3.13</code></td>
+                            <td><code>echo 22 &gt; .nvmrc</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Uninstall version</th>
+                            <td><code>uv python uninstall 3.13</code></td>
+                            <td><code>nvm uninstall 22</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="packages" aria-labelledby="packages-title">
+            <h3 id="packages-title">2. uv acting like npm</h3>
+            <div class="table-scroll" role="region" aria-label="Package management commands" tabindex="0">
+                <table>
+                    <caption>Manage dependencies and run an application</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Python (uv)</th>
+                            <th scope="col">Node.js (npm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Initialize project</th>
+                            <td><code>uv init</code></td>
+                            <td><code>npm init</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Install package</th>
+                            <td><code>uv add requests</code></td>
+                            <td><code>npm install axios</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Remove package</th>
+                            <td><code>uv remove requests</code></td>
+                            <td><code>npm uninstall axios</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Install locked dependencies</th>
+                            <td><code>uv sync --locked</code></td>
+                            <td><code>npm ci</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Run application</th>
+                            <td><code>uv run main.py</code></td>
+                            <td><code>npm run start</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <a href="#top">Back to top ↑</a>
+    </main>
+</body>
+</html>
