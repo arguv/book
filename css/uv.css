@@ -11,6 +11,7 @@
 .uv-page tbody tr:last-child > * { border-bottom: 0; }
 .uv-page td code { white-space: nowrap; }
 .uv-page .group-title { margin-top: 36px; }
+.uv-page .uv-replacements { margin: 0 0 24px; }
 @media (max-width: 560px) {
     .uv-page th, .uv-page td { padding: 12px; }
 }
